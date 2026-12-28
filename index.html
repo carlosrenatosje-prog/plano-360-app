@@ -1347,6 +1347,25 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
 .invoice-total{display:grid;gap:4px;padding:18px 0 14px;text-align:center}.invoice-total small,.invoice-total span{font-size:14px;color:var(--muted);line-height:1.5}.invoice-total strong{font-size:34px;line-height:1.15;overflow-wrap:anywhere}
 .invoice-items summary,.invoice-dates summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}.invoice-dates{border-top:1px solid var(--line);margin-top:12px}.invoice-dates .btn{min-height:44px}
 
+body:has(#undoBar:not([hidden])) #status{margin-bottom:84px}#catLimitCard{margin-bottom:18px}.cat-limit-total{display:grid;gap:6px;padding:4px 0 16px}.cat-limit-total small,.cat-limit-empty{font-size:14px;color:var(--muted);line-height:1.5}.cat-limit-total strong{font-size:32px;line-height:1.15;letter-spacing:-.7px;overflow-wrap:anywhere}.cat-limit-total .limit-bar{display:block}
+.cat-limit-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 26px}.cat-limit{display:grid;grid-template-columns:40px minmax(0,1fr);gap:13px;align-items:center;width:100%;min-height:68px;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}.cat-limit-body{display:grid;gap:7px;min-width:0}.cat-limit-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:15px}.cat-limit-line strong{overflow-wrap:anywhere}.cat-limit-line b{white-space:nowrap;color:var(--green)}.cat-limit-line em{font-style:normal;font-size:14px;font-weight:600;color:var(--primary)}.cat-limit small{font-size:13px;color:var(--muted);line-height:1.45}.cat-limit .limit-bar{display:block}
+[data-tone=warning]>.cat-limit-body b,#catLimitLeft[data-tone=warning]{color:var(--amber)}[data-tone=negative]>.cat-limit-body b,#catLimitLeft[data-tone=negative],.cat-limit-total[data-tone=negative] strong{color:var(--red)}
+.cat-limit[data-tone=warning] .limit-bar i,.cat-limit-total[data-tone=warning] .limit-bar i{background:var(--amber)}.cat-limit[data-tone=negative] .limit-bar i,.cat-limit-total[data-tone=negative] .limit-bar i{background:var(--red)}
+.cat-limit-more{border-top:1px solid var(--line);margin-top:4px}.cat-limit-more summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+#catLimitGroup{font-size:14px;color:var(--muted)}#catLimitName{font-size:18px;display:block}#catLimitLeft{display:block;font-size:30px;line-height:1.2;margin:10px 0 4px;color:var(--green);overflow-wrap:anywhere}#catLimitLeft[data-tone=neutral]{color:var(--text)}#catLimitRange{width:100%;min-height:44px;accent-color:var(--primary);padding:0;border:0;background:none}.cat-limit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.cat-limit-actions .btn{min-height:44px;flex:1 1 200px}
+.limit-pick{display:grid;grid-template-columns:44px minmax(0,1fr) 112px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.limit-pick input[type=checkbox]{width:24px;height:24px;min-height:0;margin:10px}.limit-pick label{min-height:44px;display:grid;align-content:center;margin:0;cursor:pointer;font-size:15px;color:var(--text)}.limit-pick small{font-size:13px;color:var(--muted);font-weight:400;line-height:1.4}.limit-pick input:not([type=checkbox]){min-height:44px;width:100%;text-align:right}
+.home-limits{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;margin-bottom:14px;padding:14px 18px;border:1px solid var(--line);border-radius:20px;background:var(--panel-strong);color:var(--text);font:inherit;text-align:left;cursor:pointer}.home-limits[hidden]{display:none}.home-limits small,.home-limits em{display:block;font-size:13px;font-style:normal;color:var(--muted);line-height:1.45}.home-limits strong{font-size:20px}.home-limits>svg{width:19px;height:19px;color:var(--muted)}.home-limits[data-tone=warning] .limit-icon{color:var(--amber)}.home-limits[data-tone=negative] .limit-icon{color:var(--red)}
+
+#duesModal .modal-card{width:min(940px,100%);max-width:940px}.dues-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.dues-tabs button{min-height:74px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel-soft);color:var(--text);font:inherit;text-align:left;cursor:pointer;min-width:0}.dues-tabs button[aria-pressed=true]{border-color:var(--primary);background:var(--capital-bg)}.dues-tabs small{display:block;font-size:13px;color:var(--muted)}.dues-tabs b{font-size:19px;letter-spacing:-.3px;overflow-wrap:anywhere}
+.dues-board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}.dues-list h3{font-size:14px;color:var(--muted);margin:18px 0 4px}.due-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:66px;padding:10px 8px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}.due-row[aria-pressed=true]{background:var(--capital-bg);border-radius:12px}.due-body{display:grid;gap:2px;min-width:0}.due-body strong{font-size:15px;overflow-wrap:anywhere}.due-body small{font-size:13px;color:var(--muted);line-height:1.4}.due-row[data-when=late] .due-body small:first-of-type{color:var(--red)}.due-row b{font-size:15px;white-space:nowrap}
+.due-done{margin-top:14px;border-top:1px solid var(--line)}.due-done summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}.due-empty{font-size:14px;color:var(--muted);line-height:1.55;padding:18px 0}
+.due-detail{display:grid;gap:8px;margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel-soft);min-width:0}.due-detail>small{font-size:13px;color:var(--muted)}.due-name{font-size:18px;overflow-wrap:anywhere}.due-left{font-size:25px;font-weight:700;letter-spacing:-.5px;line-height:1.25;margin:0;overflow-wrap:anywhere}.due-detail .entry-hint{margin:0 0 6px}.due-detail label{margin:0}.due-detail input:not([type=checkbox]),.due-detail select{width:100%;min-width:0;min-height:46px}.due-detail input[type=range]{min-height:44px;padding:0;border:0;background:none;accent-color:var(--primary)}.due-back{display:none!important;justify-self:start}.due-quick,.due-links{display:flex;gap:10px}.due-quick .btn,.due-links .btn{flex:1;min-height:44px;justify-content:center}.due-links:empty{display:none}.due-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}.due-fields>div{display:grid;gap:6px;min-width:0}.due-pay{min-height:50px!important;justify-content:center;margin-top:4px}.due-detail .check-label{min-height:44px;display:flex;align-items:center;gap:10px}.due-detail [hidden]{display:none!important}.due-editor{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.due-draft strong{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:760px){.dues-board{display:block}.dues-board[data-open=true] .dues-list,.dues-board[data-open=false] .due-detail{display:none}.due-back{display:inline-flex!important}.due-detail{padding:16px 14px;margin-top:10px}.dues-tabs b{font-size:17px}}
+
+/* The undo bar must stay reachable while this window is open. */
+body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area-inset-bottom))}body:has(#duesModal.open) #status{z-index:1201}
+@media(max-width:760px){.dues-board[data-open=true]~.modal-actions{display:none}body:has(#duesModal.open) .dues-board[data-open=true] .due-detail{margin-bottom:6px}}
+
 /* FINANCE_STYLE_END */
 </style>
 </head>
@@ -1452,7 +1471,8 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
  <div class="home-forecast" id="homeForecast" hidden><div><small>Previsão para fechar o mês</small><b id="forecastValue"></b></div><div class="forecast-bar" aria-hidden="true"><i class="paid" id="forecastPaid"></i><i class="due" id="forecastDue"></i></div><small id="forecastNote"></small></div>
  <p id="workflowBalanceHint">Receitas menos despesas. Aportes separados.</p>
 </div>
-<nav class="home-actions" aria-label="Ações principais"><button class="primary" onclick="openMonthlyBills()"><span class="action-symbol"><i data-lucide="calendar-check"></i></span><span>Contas<small>De todo mês</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="openNubank()"><span class="action-symbol"><i data-lucide="credit-card"></i></span><span>Fatura<small>Cartão Nubank</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="nav('investimentos')"><span class="action-symbol"><i data-lucide="landmark"></i></span><span>Carteira<small>Seus investimentos</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="nav('metas')"><span class="action-symbol"><i data-lucide="target"></i></span><span>Metas<small>Acompanhar objetivos</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button></nav>
+<nav class="home-actions" aria-label="Ações principais"><button class="primary" onclick="openDues()"><span class="action-symbol"><i data-lucide="calendar-check"></i></span><span>Contas<small>A pagar e a receber</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="openNubank()"><span class="action-symbol"><i data-lucide="credit-card"></i></span><span>Fatura<small>Cartão Nubank</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="nav('investimentos')"><span class="action-symbol"><i data-lucide="landmark"></i></span><span>Carteira<small>Seus investimentos</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="nav('metas')"><span class="action-symbol"><i data-lucide="target"></i></span><span>Metas<small>Acompanhar objetivos</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button></nav>
+<button type="button" class="home-limits" id="homeLimits" onclick="nav('orcamento')" hidden></button>
 <button class="home-alert" id="homeBudgetAlert" onclick="nav('orcamento')" hidden></button>
 <article class="card home-recent"><div class="card-head"><div><h3>Últimos registros</h3><p class="sub">Do mais recente para o primeiro</p></div><button class="btn" onclick="nav('movimentos')">Ver todos <i data-lucide="arrow-right"></i></button></div><div id="homeRecent"></div></article>
 <details class="home-fold" id="homeMonthDetails"><summary><span class="fold-icon"><i data-lucide="chart-no-axes-combined"></i></span>Entender o resultado do mês</summary><article id="monthlyStoryCard"><div id="monthlyStory"></div></article></details>
@@ -1941,6 +1961,7 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
     </section>
 
     <section id="orcamento" class="section">
+      <div class="card" id="catLimitCard"></div>
       <div class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>Alertas do orçamento</h3><p class="sub">Avise quando o gasto atingir a porcentagem escolhida do limite de cada grupo.</p></div><button class="btn" type="button" onclick="openBudgetAlerts()">Configurar alertas</button></div><div id="budgetAlerts"></div></div>
       <div class="grid two">
         <div class="card">
@@ -2160,6 +2181,18 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
 <p id="xpStatus" class="notice" role="status" hidden></p><div id="xpPreview"></div>
 <div class="modal-actions"><button class="btn" onclick="closeModal('xpModal')">Cancelar</button><button class="btn primary" id="xpSave" onclick="saveXpImport()" disabled>Atualizar carteira</button></div></div></div>
 
+<div class="modal" id="duesModal"><div class="modal-card"><div class="modal-head"><div><h2>Contas</h2><p>O que você tem a pagar e quem te deve.</p></div><button class="close-btn" onclick="closeModal('duesModal')" aria-label="Fechar">×</button></div>
+<div class="dues-tabs"><button type="button" data-dues-tab="pagar"><small>Tenho a pagar</small><b id="duesPayTotal"></b></button><button type="button" data-dues-tab="receber"><small>Tenho a receber</small><b id="duesReceiveTotal"></b></button></div>
+<div class="dues-board" id="duesBoard"><div class="dues-list" id="duesList"></div><div class="due-detail" id="dueDetail"></div></div>
+<div class="modal-actions"><button class="btn" type="button" onclick="closeModal('duesModal');openMonthlyBills()">De todo mês</button><button class="btn primary" type="button" onclick="noteDue()">Anotar</button></div></div></div>
+<div class="modal" id="catLimitModal"><div class="modal-card"><div class="modal-head"><div><h2>Limite do mês</h2><p>Vale para todos os meses, até você mudar.</p></div><button class="close-btn" onclick="closeModal('catLimitModal')" aria-label="Fechar">×</button></div>
+<span id="catLimitGroup"></span><strong id="catLimitName"></strong><strong id="catLimitLeft" aria-live="polite" aria-atomic="true"></strong><p class="entry-hint" id="catLimitHint"></p>
+<div class="form"><div class="full"><label for="catLimitValue">Quanto quero gastar por mês (R$)</label><input id="catLimitValue" inputmode="decimal"></div></div><input type="range" id="catLimitRange" min="0" max="1000" step="10" aria-label="Ajustar o limite">
+<div class="cat-limit-actions"><button type="button" class="btn" id="catLimitUse"></button><button type="button" class="btn" onclick="const c=limitCat;closeModal('catLimitModal');showLedger(c)">Ver gastos</button><button type="button" class="btn" id="catLimitClear" onclick="clearLimit()">Deixar sem limite</button></div>
+<div class="modal-actions"><button class="btn" type="button" onclick="closeModal('catLimitModal')">Cancelar</button><button class="btn primary" type="button" id="catLimitSave" onclick="saveLimit()">Salvar limite</button></div></div></div>
+<div class="modal" id="limitSuggestModal"><div class="modal-card"><div class="modal-head"><div><h2>Limites sugeridos</h2><p>Pelo que você já costuma gastar.</p></div><button class="close-btn" onclick="closeModal('limitSuggestModal')" aria-label="Fechar">×</button></div>
+<p class="entry-hint" id="limitSuggestHint"></p><div id="limitSuggestList"></div><p class="notice" id="limitSuggestTotal" aria-live="polite"></p>
+<div class="modal-actions"><button class="btn" type="button" onclick="closeModal('limitSuggestModal')">Agora não</button><button class="btn primary" type="button" id="limitSuggestSave" onclick="saveLimitSuggestions()"></button></div></div></div>
 <div class="modal" id="invoiceModal"><div class="modal-card"><div class="modal-head"><div><h2>Fatura do Nubank</h2><p>Compras de cada fechamento e o dia do vencimento.</p></div><button class="close-btn" onclick="closeModal('invoiceModal')" aria-label="Fechar">×</button></div>
 <div class="week-nav" id="invoiceNav"><button type="button" onclick="moveInvoice(-1)" aria-label="Fatura anterior"><i data-lucide="chevron-left"></i></button><strong id="invoiceLabel" aria-live="polite"></strong><button type="button" onclick="moveInvoice(1)" aria-label="Próxima fatura"><i data-lucide="chevron-right"></i></button></div>
 <div id="invoiceBody"></div>
@@ -2173,7 +2206,7 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
 <div id="smartQuick" class="smart-chips"></div>
 <div id="smartItems" class="smart-items" aria-live="polite"></div>
 <p id="smartLimit" class="smart-limit" aria-live="polite" hidden></p>
-<div class="smart-examples" id="smartExamples"><button type="button" data-example="cadeira em 6x de 95 no Nubank">cadeira em 6x de 95 no Nubank</button><button type="button" data-example="ontem gasolina 100">ontem gasolina 100</button><button type="button" data-example="recebi 350 de comissão">recebi 350 de comissão</button></div>
+<div class="smart-examples" id="smartExamples"><button type="button" data-example="cadeira em 6x de 95 no Nubank">cadeira em 6x de 95 no Nubank</button><button type="button" data-example="ontem gasolina 100">ontem gasolina 100</button><button type="button" data-example="recebi 350 de comissão">recebi 350 de comissão</button><button type="button" data-example="Paulo me deve 300 para dia 19">Paulo me deve 300 para dia 19</button></div>
 <div class="modal-actions"><button class="btn" type="button" onclick="closeModal('smartModal');openTx()">Formulário completo</button><button class="btn primary" type="button" id="smartSave" onclick="saveSmart()" disabled>Salvar</button></div></div></div>
 <div class="modal" id="billsModal"><div class="modal-card"><div class="modal-head"><div><h2>De todo mês</h2><p>O que costuma se repetir, pelo seu histórico. Marque o que já aconteceu.</p></div><button class="close-btn" onclick="closeModal('billsModal')" aria-label="Fechar">×</button></div><div id="billsList"></div><div class="modal-actions"><button class="btn" onclick="closeModal('billsModal')">Fechar</button><button class="btn primary" id="billsSave" onclick="saveMonthlyBills()" disabled>Registrar</button></div></div></div>
 <div class="modal" id="phoneModal"><div class="modal-card"><div class="modal-head"><div><h2>iPhone lança por você</h2><p>Cada compra no Apple Pay chega aqui sozinha, com valor, loja e cartão.</p></div><button class="close-btn" onclick="closeModal('phoneModal')" aria-label="Fechar">×</button></div><p id="phoneState" class="notice" role="status"></p>
@@ -2450,7 +2483,7 @@ function demoRpc(fn,arg){
   const find=(key,id)=>{const i=s[key].findIndex(x=>x.id===id);if(i<0)throw new Error('Registro não encontrado.');return i;};
   if(fn==='getAppData')generateDemoRecurrences(s);
   else if(['saveQuickCostBatch','saveCategoryRule','deleteCategoryRule','savePortfolioClosing','deletePortfolioClosing','saveMonthReview'].includes(fn)){const result=demoExplore(fn,arg,s);safeSet('p360DemoV1',JSON.stringify(s));return result;}
-  else if(['saveSmartBatch','undoSmartBatch','linkReceipts','dismissInbox','closeWeek','saveCard'].includes(fn)){const result=demoSmart(fn,arg,s);safeSet('p360DemoV1',JSON.stringify(s));return result;}
+  else if(['saveSmartBatch','undoSmartBatch','linkReceipts','dismissInbox','closeWeek','saveCard','saveLimits','saveDues','deleteDue','payDue'].includes(fn)){const result=demoSmart(fn,arg,s);safeSet('p360DemoV1',JSON.stringify(s));return result;}
   else if(fn==='saveAssetBatch')arg.items.forEach(o=>demoFinance('saveAsset',o,s));
   else if(['saveAsset','saveClinic','saveNubankBatch','linkClinicReceipts'].includes(fn)){demoFinance(fn,arg,s);}
   else if(fn==='saveTransaction'){
@@ -2469,7 +2502,7 @@ function demoRpc(fn,arg){
     const old=arg.oldName||arg.name,i=s.categories.findIndex(c=>c.name===old),category={name:arg.name,group:arg.group,type:arg.type};
     if(s.categories.some((c,index)=>c.name===arg.name&&index!==i))throw new Error('Já existe uma categoria com esse nome.');
     if(i>=0)s.categories[i]=category;else s.categories.push(category);
-    if(arg.oldName){[...s.transactions,...s.recurrences].filter(x=>x.cat===old).forEach(x=>{x.cat=arg.name;x.group=arg.group;if(!['Aporte','Resgate'].includes(x.type))x.type=arg.type;});}
+    if(arg.oldName){[...s.transactions,...s.recurrences].filter(x=>x.cat===old).forEach(x=>{x.cat=arg.name;x.group=arg.group;if(!['Aporte','Resgate'].includes(x.type))x.type=arg.type;});(s.limits||[]).forEach(l=>{if(l.cat===old)l.cat=arg.name;});(s.dues||[]).forEach(d=>{if(d.cat===old)d.cat=arg.name;});}
   }else if(fn==='deleteCategory')s.categories=s.categories.filter(c=>c.name!==arg);
   else {
     const methods={saveAsset:'assets',deleteAsset:'assets',saveGoal:'goals',deleteGoal:'goals',savePlan:'plans',deletePlan:'plans',deleteTransaction:'transactions'},key=methods[fn];
@@ -2582,7 +2615,7 @@ function toast(text){
   $('status').classList.add('show');
   refreshIcons();
   clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(()=>$('status').classList.remove('show'),2200);
+  window.__toastTimer = setTimeout(()=>$('status').classList.remove('show'),Math.max(2200,text.length*75));
 }
 
 function rpc(fn,...args){
@@ -3525,7 +3558,7 @@ async function saveTx(another=false){
     rememberCategory(obj.cat);
     closeModal('txModal');
     await load();
-    toast(recurringId?'Recorrência atualizada':obj.mode==='recurring'?'Recorrência cadastrada':'Lançamento salvo');
+    toast(recurringId?'Recorrência atualizada':(obj.mode==='recurring'?'Recorrência cadastrada':'Lançamento salvo')+limitNotice([obj]));
     if(another){openTx();chooseCategory(obj.cat);$('txValue').focus();}
   }catch(e){
     /* O formulário permanece preenchido para tentar novamente. */
@@ -4379,7 +4412,7 @@ $('autoRefreshEnabled').checked=safeGet('p360AutoRefresh')!=='off';
 window.addEventListener('focus',workflowAutoRefresh);document.addEventListener('visibilitychange',workflowAutoRefresh);
 $('workflowAnalytics').ontoggle=()=>{if($('workflowAnalytics').open)requestAnimationFrame(()=>Object.values(charts).forEach(c=>c.resize()));};
 
-const APP_BUILD='2026.12.28.6';
+const APP_BUILD='2026.12.28.8';
 const fastSections=['dashboard','insights','movimentos','orcamento','investimentos','metas','categorias'];
 let sectionDirty=new Set(fastSections),loadTiming=null;
 function renderActiveSection(section=document.querySelector('.section.active')?.id||'dashboard'){
@@ -4613,13 +4646,13 @@ function smHabits(store){
  const monthly=[],frequent=[];
  for(const [id,rows] of groups){
   rows.sort((a,b)=>a.date.localeCompare(b.date));const last=rows.at(-1),counts=past.map(m=>rows.filter(x=>x.date.slice(0,7)===m).length),present=counts.filter(Boolean).length,now=rows.filter(x=>x.date.slice(0,7)===month),base={id,kind:exKind(last),desc:last.desc,cat:last.cat,group:last.group,value:last.value,last:last.date};
-  if(!last.card&&present>=2&&(counts[0]||counts[1])&&counts.reduce((a,b)=>a+b,0)/present<=1.5){const days=rows.map(x=>Number(x.date.slice(8))).sort((a,b)=>a-b),day=days[Math.floor(days.length/2)],due=smMonthly(month+'-01',0).slice(0,8)+String(Math.min(day,new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5)),0)).getUTCDate())).padStart(2,'0');monthly.push({...base,day,due,done:now.length>0,fixed:rows.length>=2&&new Set(rows.slice(-3).map(x=>x.value)).size===1,automatic:auto.has(exKey(last.desc))});}
+  if(!last.card&&present>=2&&(counts[0]||counts[1])&&counts.reduce((a,b)=>a+b,0)/present<=1.5){const days=rows.map(x=>Number(x.date.slice(8))).sort((a,b)=>a-b),day=days[Math.floor(days.length/2)],due=smMonthly(month+'-01',0).slice(0,8)+String(Math.min(day,new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5)),0)).getUTCDate())).padStart(2,'0');const noted=base.kind==='Despesa'?smDueNoted(store,last.desc,month):null;monthly.push({...base,day,due,noted,done:now.length>0||!!noted,fixed:rows.length>=2&&new Set(rows.slice(-3).map(x=>x.value)).size===1,automatic:auto.has(exKey(last.desc))});}
   else{const recent=rows.filter(x=>smDays(x.date,today)<=60);if(recent.length>=2)frequent.push({...base,count:recent.length});}
  }
  return {monthly:monthly.sort((a,b)=>a.day-b.day),frequent:frequent.sort((a,b)=>b.count-a.count||b.last.localeCompare(a.last)).slice(0,8)};
 }
 function smForecast(store,habits=smHabits(store)){
- const month=store.today.slice(0,7),rows=store.transactions.filter(x=>x.date.slice(0,7)===month),total=(kind,future)=>exSum(rows.filter(x=>exKind(x)===kind&&(x.date>store.today)===future)),pending=habits.monthly.filter(h=>!h.done&&!h.automatic),planned=(store.recurrences||[]).filter(r=>r.active&&r.lastMonth!==month&&smMonthly(r.date,(Number(month.slice(0,4))-Number(r.date.slice(0,4)))*12+Number(month.slice(5))-Number(r.date.slice(5,7)))>store.today&&r.date.slice(0,7)<=month);
+ const month=store.today.slice(0,7),rows=store.transactions.filter(x=>x.date.slice(0,7)===month),total=(kind,future)=>exSum(rows.filter(x=>exKind(x)===kind&&(x.date>store.today)===future)),pending=habits.monthly.filter(h=>!h.automatic&&(h.noted?h.noted.left>0:!h.done)).map(h=>h.noted?{...h,value:h.noted.left}:h),planned=(store.recurrences||[]).filter(r=>r.active&&r.lastMonth!==month&&smMonthly(r.date,(Number(month.slice(0,4))-Number(r.date.slice(0,4)))*12+Number(month.slice(5))-Number(r.date.slice(5,7)))>store.today&&r.date.slice(0,7)<=month);
  const received=total('Receita',false),paid=total('Despesa',false),toReceive=exCents(total('Receita',true)+exSum(pending.filter(h=>h.kind==='Receita'))+exSum(planned.filter(r=>r.type==='Receita'))),toPay=exCents(total('Despesa',true)+exSum(pending.filter(h=>h.kind==='Despesa'))+exSum(planned.filter(r=>exKind(r)==='Despesa')));
  return {received,paid,toReceive,toPay,contribution:total('Aporte',false),balance:exCents(received+toReceive-paid-toPay),pending,planned};
 }
@@ -4632,10 +4665,55 @@ function smGoalPace(store,g){
 function smMissingLinks(store){
  return smGoals(store).flatMap(g=>{const names=smAliases(store,g),mine=new Set([...smGoalPace(store,g).rows.map(x=>x.id),...(g.excludedReceiptIds||[])]),others=new Set(smGoals(store).filter(o=>o!==g).flatMap(o=>o.receiptIds||[]));if(!names.length)return [];const rows=store.transactions.filter(x=>x.type==='Receita'&&x.date<=store.today&&names.includes(exKey(smPlain(x.desc)))&&!mine.has(x.id)&&!others.has(x.id)&&(!g.since||x.date>=g.since));return rows.length?[{goal:g,rows}]:[];});
 }
+// Notes of who owes and what is to be paid. The note keeps the ids of its payments, so what was paid is
+// always the sum of entries that still exist.
+const SM_DUE_KINDS={pagar:'Despesa',receber:'Receita'};
+function smDueState(store,d){const ids=new Set(d.payments||[]),rows=store.transactions.filter(x=>ids.has(x.id)),paid=exSum(rows);return {paid,left:Math.max(0,exCents(d.value-paid)),last:rows.map(x=>x.date).sort().at(-1)||''};}
+// A note about a usual bill takes its place in that month, so nothing is counted twice.
+function smDueNoted(store,desc,month){const d=(store.dues||[]).find(d=>d.kind==='pagar'&&d.date&&d.date.slice(0,7)===month&&exKey(d.name)===exKey(desc));return d?smDueState(store,d):null;}
+function smDueBoard(store){
+ const today=store.today,month=today.slice(0,7),next=exOffset(month,1),near=smDate(today,7),rows=[],group=cat=>store.categories.find(c=>c.name===cat)?.group||'',add=r=>rows.push({paid:0,usual:0,last:'',ahead:false,group:group(r.cat),when:!r.left?'done':!r.date?'later':r.date<today?'late':r.date<=near?'soon':'later',...r});
+ (store.dues||[]).forEach(d=>{const s=smDueState(store,d);if(s.left||s.last>=smDate(today,-30))add({id:'nota:'+d.id,ref:d.id,src:'note',kind:d.kind,name:d.name,cat:d.cat||'',date:d.date||'',total:d.value,...s});});
+ smHabits(store).monthly.filter(h=>h.kind==='Despesa'&&!h.automatic).forEach(h=>{const base={src:'habit',kind:'pagar',ref:h.id,name:h.desc,desc:h.desc,cat:h.cat,total:h.value},ahead=smClamp(next,h.day);
+  if(!h.noted)add({...base,id:'mes:'+month+h.id,date:h.due,left:h.done?0:h.value,last:h.done?h.last:''});
+  if(ahead<=near&&!smDueNoted(store,h.desc,next))add({...base,id:'mes:'+next+h.id,date:ahead,left:h.value,ahead:true});});
+ smGoals(store).forEach(g=>{const p=smGoalPace(store,g),last=p.rows.at(-1);if(p.remaining)add({id:'meta:'+g.id,ref:g.id,src:'goal',kind:'receber',name:g.name,desc:last?smPlain(last.desc):g.keyword||g.name,cat:last?.cat||g.category||smCategoryFor(store,'Receita','devolucao emprestimo')?.name||'',date:g.deadline||'',total:g.target,paid:p.received,left:p.remaining,usual:p.usual});});
+ const card=smCard(store);if(card.due){const now=smCloses(today,card.closing),bill=[smCloseShift(now,-1,card.closing),now].map(c=>smInvoice360(store,c,card)).find(i=>i.due>=today&&i.total>0);if(bill)add({id:'fatura:'+bill.close,ref:bill.close,src:'invoice',kind:'pagar',name:'Fatura do Nubank',cat:'',date:bill.due,total:bill.total,left:bill.total});}
+ rows.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||a.name.localeCompare(b.name));const sum=kind=>exSum(rows.filter(r=>r.kind===kind&&r.src!=='invoice'),r=>r.left);return {rows,pagar:sum('pagar'),receber:sum('receber')};
+}
+// "Paulo me deve 300 para dia 19", "pagar dentista 350 dia 22". Here dates look forward.
+const SM_OWES=/\b(?:me\s+devem?|(?:vai|vao|ficou\s+de|ficaram\s+de)\s+me\s+(?:pagar|devolver)|(?:(?:tenho|falta|vou)\s+)?(?:(?:a|que|para|pra)\s+)?receber)\b/;
+const SM_OWED=/\b(?:devo(?:\s+pagar)?|(?:(?:tenho|preciso|falta|vou)\s+)?(?:(?:a|que|de|para|pra)\s+)?pagar|vence)\b/;
+const SM_HAPPENED=/\b(?:paguei|pago|pagou|pagaram|recebi|recebemos|recebido|gastei|comprei|devolveu|caiu|entrou|venceu)\b/;
+const SM_AHEAD=[
+ [/\bdepois\s+de\s+amanha\b/,(m,t)=>smDate(t,2)],[/\bamanha\b/,(m,t)=>smDate(t,1)],[/\bhoje\b/,(m,t)=>t],[/\b(\d{4}-\d{2}-\d{2})\b/,m=>m[1]],
+ [/\b(?:daqui\s+(?:a\s+)?|em\s+)(\d{1,3})\s+dias\b/,(m,t)=>smDate(t,Number(m[1]))],
+ [/\b(?:dia\s+)?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?\b/,(m,t)=>smNext(Number(m[1]),Number(m[2]),m[3],t)],
+ [new RegExp('\\b(?:dia\\s+)?(\\d{1,2})\\s+de\\s+('+SM_MONTHS.join('|')+')\\b'),(m,t)=>smNext(Number(m[1]),SM_MONTHS.indexOf(m[2])+1,'',t)],
+ [/\bdia\s+(\d{1,2})\s+do\s+(?:mes\s+que\s+vem|proximo\s+mes)\b/,(m,t)=>exOffset(t.slice(0,7),1)+'-'+m[1].padStart(2,'0')],
+ [/\bdia\s+(\d{1,2})\b/,(m,t)=>{for(let n=0;n<3;n++){const d=exOffset(t.slice(0,7),n)+'-'+m[1].padStart(2,'0');if(exDay(d)&&d>=t)return d;}return '';}],
+ [/\b(?:fim|final)\s+do\s+mes\b/,(m,t)=>smClamp(t.slice(0,7),31)],[/\bsemana\s+que\s+vem\b/,(m,t)=>smDate(t,7)],[/\bmes\s+que\s+vem\b/,(m,t)=>smMonthly(t,1)],
+ [/\b(domingo|segunda|terca|quarta|quinta|sexta|sabado)(?:[- ]feira)?(?:\s+que\s+vem)?\b/,(m,t)=>smDate(t,(SM_WEEK.indexOf(m[1])-new Date(t+'T12:00:00Z').getUTCDay()+7)%7||7)]
+];
+function smNext(day,month,year,today){const tail='-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');if(year)return (String(year).length===2?'20'+year:year)+tail;const y=Number(today.slice(0,4));return y+tail>=today?y+tail:(y+1)+tail;}
+function smDues(text,store){
+ const dues=[],rest=[],index=smIndex(store);
+ smSplit(text).forEach(source=>{
+  let raw=source.normalize('NFC');const has=re=>re.test(smFold(raw)),cut=re=>{const m=smFold(raw).match(re);if(m)raw=raw.slice(0,m.index)+' '+raw.slice(m.index+m[0].length);return m;},kind=has(SM_HAPPENED)?'':has(SM_OWES)?'receber':has(SM_OWED)?'pagar':'';
+  if(!kind||index.some(e=>e.key===exKey(raw.replace(new RegExp(SM_AMOUNT,'i'),' ')))){rest.push(source);return;}
+  cut(kind==='receber'?SM_OWES:SM_OWED);let date='';for(const [re,fn] of SM_AHEAD){const m=cut(re);if(m){date=fn(m,store.today)||'invalida';break;}}
+  const parts=cut(SM_PARTS),all=[...smFold(raw).matchAll(new RegExp(SM_AMOUNT,'g'))],pick=all.find(m=>m[1]||m[3]||m[4])||all.at(-1);let value=null;if(pick){value=smNumber(pick[2],pick[3]);raw=raw.slice(0,pick.index)+' '+raw.slice(pick.index+pick[0].length);if(value&&parts&&parts[3])value=exCents(value*Number(parts[2]));}
+  const words=raw.replace(/[^\p{L}\p{N}*&+./' -]+/gu,' ').trim().split(/\s+/).filter(Boolean),edge=w=>SM_STOP.has(smFold(w))||/^[-./']+$/.test(w);while(words.length&&edge(words[0]))words.shift();while(words.length&&edge(words.at(-1)))words.pop();
+  const name=smTitle(words.join(' ')).slice(0,120),cat=name?smResolve(name,SM_DUE_KINDS[kind],store,index).cat:'';
+  dues.push({source,kind,name,value,date,cat:cat||(kind==='receber'?smCategoryFor(store,'Receita','devolucao emprestimo')?.name||'':''),parts:!!parts,problem:!(value>0)?'Diga o valor.':!name?(kind==='receber'?'Diga quem deve.':'Diga o que é a conta.'):date&&!exDay(date)?'Data inválida.':''});
+ });
+ return {dues,rest:dues.length?rest.join('\n'):String(text||'')};
+}
 // What is expected on each day: usual entries still missing, scheduled ones and goal deadlines.
 function smAgenda(store){
  const today=store.today,month=today.slice(0,7),out=new Map(),add=(date,x)=>out.set(date,[...(out.get(date)||[]),x]),clamp=smClamp;
- smHabits(store).monthly.filter(h=>!h.automatic).forEach(h=>{const x={type:'bill',desc:h.desc,kind:h.kind,cat:h.cat,group:h.group,value:h.value};if(!h.done)add(h.due,{...x,late:h.due<today});add(clamp(exOffset(month,1),h.day),{...x,late:false});});
+ smHabits(store).monthly.filter(h=>!h.automatic).forEach(h=>{const x={type:'bill',desc:h.desc,kind:h.kind,cat:h.cat,group:h.group,value:h.value};if(!h.done)add(h.due,{...x,late:h.due<today});if(h.kind!=='Despesa'||!smDueNoted(store,h.desc,exOffset(month,1)))add(clamp(exOffset(month,1),h.day),{...x,late:false});});
+ (store.dues||[]).forEach(d=>{const left=smDueState(store,d).left;if(left&&d.date)add(d.date,{type:'due',id:d.id,desc:d.name,kind:SM_DUE_KINDS[d.kind],cat:d.cat||'',group:store.categories.find(c=>c.name===d.cat)?.group||'',value:left,late:d.date<today});});
  (store.recurrences||[]).filter(r=>r.active).forEach(r=>[0,1].forEach(n=>{const m=exOffset(month,n),date=clamp(m,Number(r.date.slice(8)));if(date>today&&date>=r.date&&!(r.lastMonth>=m))add(date,{type:'auto',desc:r.desc,kind:exKind(r),cat:r.cat,group:r.group,value:r.value,late:false});}));
  // The invoice is a payment of purchases already counted on their own days: it is shown, never added up.
  const card=smCard(store);if(card.due){const closes=new Set(store.transactions.filter(x=>x.card==='Nubank'&&exKind(x)==='Despesa').map(x=>smCloses(x.date,card.closing)));closes.forEach(close=>{const i=smInvoice360(store,close,card);add(i.due,{type:'invoice',desc:'Fatura do Nubank',kind:'',value:i.total,count:i.rows.length,close,late:false});});
@@ -4669,6 +4747,18 @@ function smWeek(store,start){
  const closing=smWeekClosing(store,start);
  return {start,end,...t,usual:average(w=>w.spent),cats,days,bills,repeated:[...same.values()].filter(r=>r.length>1).map(r=>({desc:r[0].desc,value:r[0].value,date:r[0].date,count:r.length})),closing,changed:!!closing&&(closing.count!==t.count||closing.spent!==t.spent||closing.received!==t.received||closing.contribution!==t.contribution)};
 }
+// Monthly limit of each spending category, in their original names. The average uses up to three earlier months
+// that have entries; what is already scheduled for this month counts too.
+function smValidLimits(list){return Array.isArray(list)?list.filter(l=>l&&typeof l.cat==='string'&&l.cat&&Number.isFinite(l.value)&&l.value>0&&l.value<=9999999).map(l=>({cat:l.cat,value:exCents(l.value)})):[];}
+function smLimits(store){
+ const today=store.today,month=today.slice(0,7),tx=store.transactions.filter(x=>exKind(x)==='Despesa'),months=[1,2,3].map(n=>exOffset(month,-n)).filter(m=>tx.some(x=>x.date.slice(0,7)===m)),set=new Map(smValidLimits(store.limits).map(l=>[l.cat,l.value])),by=new Map();
+ tx.forEach(x=>by.set(x.cat,[...(by.get(x.cat)||[]),x]));const days=smDays(today,smDate(exOffset(month,1)+'-01',-1))+1,tone=(spent,limit)=>!limit?'neutral':spent>limit?'negative':spent>=limit*.8?'warning':'positive',percent=(spent,limit)=>limit?Math.floor(spent/limit*100):0;
+ const rows=[...new Map(store.categories.filter(c=>exKind(c)==='Despesa').map(c=>[c.name,c])).values()].map(c=>{
+  const all=by.get(c.name)||[],now=all.filter(x=>x.date.slice(0,7)===month),past=months.map(m=>exSum(all.filter(x=>x.date.slice(0,7)===m))),spent=exSum(now),average=months.length?exCents(past.reduce((s,v)=>s+v,0)/months.length):0,limit=set.get(c.name)||0,left=exCents(limit-spent);
+  return {cat:c.name,group:c.group,spent,ahead:exSum(now.filter(x=>x.date>today)),average,suggested:Math.ceil(average/10)*10,usual:past.filter(v=>v>0).length>=Math.min(2,months.length)&&average>0,limit,left,used:percent(spent,limit),perDay:limit&&left>0?exCents(left/days):0,tone:tone(spent,limit)};
+ }).sort((a,b)=>(b.limit>0)-(a.limit>0)||(a.limit?b.spent/b.limit-a.spent/a.limit:0)||b.spent-a.spent||b.average-a.average||a.cat.localeCompare(b.cat));
+ const on=rows.filter(r=>r.limit),limit=exSum(on,r=>r.limit),spent=exSum(on,r=>r.spent);return {rows,months:months.length,limit,spent,left:exCents(limit-spent),used:percent(spent,limit),tone:tone(spent,limit)};
+}
 function smSteps(store,options={}){
  const today=store.today,month=today.slice(0,7),habits=smHabits(store),f=smForecast(store,habits),steps=[],add=(weight,id,tone,icon,title,text,button,action)=>steps.push({weight,id,tone,icon,title,text,button,action}),br=d=>d.split('-').reverse().join('/'),list=(rows,n=3)=>rows.slice(0,n).map(r=>r.desc).join(', ')+(rows.length>n?' e mais '+(rows.length-n):'');
  if(store.inbox?.length)add(100,'inbox','progress','inbox',store.inbox.length+(store.inbox.length>1?' compras chegaram':' compra chegou')+' do celular','Só falta escolher a categoria. Da próxima vez o app já reconhece.','Resolver',{type:'inbox'});
@@ -4678,7 +4768,8 @@ function smSteps(store,options={}){
   else if(left>=0&&left<=5)add(94,'vence-'+close.slice(0,7),'warning','credit-card','A fatura do Nubank vence '+(left?left>1?'em '+left+' dias':'amanhã':'hoje'),smMoney(last.total)+' em '+last.rows.length+(last.rows.length>1?' compras registradas.':' compra registrada.'),'Ver fatura',{type:'card',close});
   if(!card.saved)add(88,'cartao','progress','calendar-clock','Que dia vence a fatura do Nubank?','Informe uma vez e ela aparece na régua de dias, com o valor.','Informar',{type:'card',close:''});}
  const monday=smWeekStart(today);if(!smWeekClosing(store,monday)){const w=smWeek(store,monday);if(w.count||w.bills.length){const check=w.bills.length+w.repeated.length+(store.inbox||[]).length;add(90,'semana-'+monday,'progress','calendar-range','Feche a semana de '+smWeekLabel(monday),'Você gastou '+smMoney(w.spent)+'. '+(check?check+(check>1?' pontos':' ponto')+' para conferir.':'Nada pendente: é só confirmar.'),'Fechar semana',{type:'week'});}}
- const late=f.pending.filter(h=>h.due<=today),coming=f.pending.filter(h=>h.due>today);
+ const late=f.pending.filter(h=>!h.noted&&h.due<=today),coming=f.pending.filter(h=>!h.noted&&h.due>today);
+ (store.dues||[]).map(d=>({d,left:smDueState(store,d).left})).filter(x=>x.left&&x.d.date&&x.d.date<=smDate(today,1)).sort((a,b)=>a.d.date.localeCompare(b.d.date)).slice(0,2).forEach(({d,left})=>{const over=d.date<today,pay=d.kind==='pagar';add(86,'conta-'+d.id+'-'+d.date,over?'negative':'warning',pay?'calendar-clock':'user-round',pay?d.name+(over?' venceu em '+br(d.date).slice(0,5):d.date===today?' vence hoje':' vence amanhã'):d.name+' combinou pagar '+(over?'em '+br(d.date).slice(0,5):d.date===today?'hoje':'amanhã'),(left<d.value?'Faltam '+smMoney(left)+' de '+smMoney(d.value):smMoney(left))+'. Registre tudo ou só uma parte.',pay?'Paguei':'Recebi',{type:'due',id:'nota:'+d.id});});
  if(late.length)add(85,'contas-'+month,'warning','calendar-check',late.length+(late.length>1?' lançamentos de todo mês não apareceram':' lançamento de todo mês não apareceu'),list(late)+'. Se já aconteceram, registre todos de uma vez.','Conferir',{type:'bills'});
  else if(coming.length)add(40,'proximas-'+month,'progress','calendar-clock','Ainda este mês: '+list(coming,2),'Somam '+smMoney(exSum(coming))+' e já entram na previsão do mês.','Ver',{type:'bills'});
  const links=smMissingLinks(store);links.forEach(l=>add(82,'vinculo-'+l.goal.id,'progress','link',l.rows.length+(l.rows.length>1?' recebimentos parecem':' recebimento parece')+' ser de '+l.goal.name,'Mesma descrição dos que você já vinculou, somando '+smMoney(exSum(l.rows))+'.','Vincular',{type:'link',goalId:l.goal.id,ids:l.rows.map(x=>x.id)}));
@@ -4687,8 +4778,10 @@ function smSteps(store,options={}){
   else if(p.quiet>45)add(62,'parada-'+g.id,'warning','bell',g.name+' está sem recebimento há '+p.quiet+' dias','O último foi em '+br(p.last)+'. Faltam '+smMoney(p.remaining)+(p.usual?' e o valor de costume é '+smMoney(p.usual):'')+'.','Recebi',receive);
   else if(p.usual&&p.perMonth&&p.rows.length>=2){const span=Math.max(1,smDays(p.rows[0].date,today)/30.44),pace=exSum(p.rows)/span;if(pace<p.perMonth*.8)add(48,'ritmo-'+g.id,'warning','trending-down',g.name+' está abaixo do ritmo','Vem entrando cerca de '+smMoney(pace)+' por mês; para cumprir o prazo seriam '+smMoney(p.perMonth)+'.','Ver meta',{type:'goal',goalId:g.id});}});
  const fixed=habits.monthly.filter(h=>h.fixed&&!h.automatic);if(fixed.length)add(66,'automatico','progress','repeat',fixed.length+(fixed.length>1?' lançamentos têm':' lançamento tem')+' o mesmo valor todo mês',list(fixed)+'. O app pode lançar sozinho na data de costume.','Automatizar',{type:'bills'});
+ const limits=smLimits(store);limits.rows.filter(r=>r.limit&&r.tone!=='positive').slice(0,2).forEach(r=>{const name=r.cat.replace(/^\([DR]\)\s*/,''),over=r.left<0;add(over?72:50,'limite-'+month+'-'+(over?'passou-':'perto-')+r.cat,over?'negative':'warning','gauge',over?name+' passou do limite':name+' está perto do limite',(over?smMoney(-r.left)+' acima de '+smMoney(r.limit):r.left?'Restam '+smMoney(r.left)+' de '+smMoney(r.limit):'Os '+smMoney(r.limit)+' do mês já foram usados')+'.','Ver limite',{type:'limit',cat:r.cat});});
+ if(!limits.limit&&limits.rows.filter(r=>r.usual).length>=2)add(34,'limites','progress','gauge','Escolha quanto gastar em cada categoria','O app sugere pela sua média e avisa quanto resta a cada lançamento.','Ver sugestões',{type:'limits'});
  const day=Number(today.slice(8)),spent=(m,cat)=>exSum(store.transactions.filter(x=>exKind(x)==='Despesa'&&x.cat===cat&&x.date.slice(0,7)===m&&Number(x.date.slice(8))<=day));
- [...new Set(store.transactions.filter(x=>x.date.slice(0,7)===month&&exKind(x)==='Despesa').map(x=>x.cat))].map(cat=>{const now=spent(month,cat),usual=(spent(exOffset(month,-1),cat)+spent(exOffset(month,-2),cat))/2;return {cat,now,usual,over:now-usual};}).filter(r=>r.usual>0&&r.over>=100&&r.now>=r.usual*1.25).sort((a,b)=>b.over-a.over).slice(0,2).forEach(r=>add(56,'gasto-'+month+'-'+r.cat,'warning','flame',r.cat.replace(/^\([DR]\)\s*/,'')+' acima do seu normal',smMoney(r.now)+' até o dia '+day+', '+smMoney(r.over)+' a mais que a média dos dois meses anteriores.','Ver gastos',{type:'category',cat:r.cat}));
+ [...new Set(store.transactions.filter(x=>x.date.slice(0,7)===month&&exKind(x)==='Despesa').map(x=>x.cat))].map(cat=>{const now=spent(month,cat),usual=(spent(exOffset(month,-1),cat)+spent(exOffset(month,-2),cat))/2;return {cat,now,usual,over:now-usual};}).filter(r=>r.usual>0&&r.over>=100&&r.now>=r.usual*1.25&&!limits.rows.some(l=>l.limit&&l.cat===r.cat)).sort((a,b)=>b.over-a.over).slice(0,2).forEach(r=>add(56,'gasto-'+month+'-'+r.cat,'warning','flame',r.cat.replace(/^\([DR]\)\s*/,'')+' acima do seu normal',smMoney(r.now)+' até o dia '+day+', '+smMoney(r.over)+' a mais que a média dos dois meses anteriores.','Ver gastos',{type:'category',cat:r.cat}));
  if(f.received+f.toReceive>0){if(f.balance<0)add(78,'saldo-'+month,'negative','triangle-alert','O mês caminha para fechar negativo','Previsão de '+smMoney(Math.abs(f.balance))+' a mais em saídas do que em entradas, antes de aportes.','Ver gastos',{type:'nav',to:'orcamento'});
   else{const plan=exCents((f.received+f.toReceive)*.25);if(day>=20&&f.contribution<plan*.95)add(52,'aporte-'+month,'progress','piggy-bank','Aporte do mês: '+smMoney(f.contribution)+' de '+smMoney(plan),'É o que o seu plano de 25% da renda prevê. A previsão de sobra do mês é '+smMoney(f.balance)+'.','Registrar aporte',{type:'text',text:'aporte '});}}
  const dates=(store.assets||[]).map(a=>a.updatedAt).filter(exDay).sort(),old=dates.length?smDays(dates[0],today):0;if(old>=(options.cadence||15))add(54,'carteira','progress','landmark','Carteira sem atualizar há '+old+' dias','Baixe a Posição Detalhada na XP e solte o arquivo no app.','Importar da XP',{type:'xp'});
@@ -4697,7 +4790,7 @@ function smSteps(store,options={}){
 const SM_MONTHS_LABEL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 
 let quickCosts={items:[],requestId:''},quickCostsBusy=false,ruleBusy=false,closingBusy=false,closingId='',closingEvidence='',reviewBusy=false,reviewEvidence='';
-function exploreDefaults(s){s.categoryRules??=[];s.portfolioClosings??=[];s.monthReviews??=[];s.weekClosings??=[];return s;}
+function exploreDefaults(s){s.categoryRules??=[];s.portfolioClosings??=[];s.monthReviews??=[];s.weekClosings??=[];s.dues??=[];return s;}
 function renderExplore(section){exploreDefaults(data);if(section==='dashboard'){setupStoryMonth();renderMonthlyStory();}if(section==='movimentos'){syncCalmFilters();if(!$('nextInvoicesMonth').value)$('nextInvoicesMonth').value=localToday().slice(0,7);renderNextInvoices();}if(section==='investimentos')renderPortfolioClosings();}
 function quickCostsKey(){return isDemo?'p360DemoCostDraft':'p360CostDraft';}
 let costDraftWarned=false;
@@ -4750,7 +4843,7 @@ function renderCalmHome(){
  $('workflowBalanceHint').textContent='Receitas menos despesas · aportes separados'+(month===localToday().slice(0,7)?' · até o dia '+r.cut:'.');
  const rows=data.transactions.filter(x=>x.date.slice(0,7)===month).slice().reverse().slice(0,3),box=$('homeRecent');box.replaceChildren();
  rows.forEach(x=>{const b=document.createElement('button');b.className='home-recent-row';b.dataset.kind=txKind(x);b.append(transactionVisualIcon(x));const info=document.createElement('span'),title=document.createElement('strong'),sub=document.createElement('small'),value=document.createElement('b');title.textContent=x.desc;sub.textContent=dateBR(x.date)+' · '+shortCategory(x.cat)+' · '+txKind(x)+(x.date>localToday()?' · Previsto':'');info.append(title,sub);value.textContent=(txKind(x)==='Receita'?'+ ':txKind(x)==='Despesa'?'− ':'')+BRL.format(x.value);value.className=txColor(x);b.append(info,value);b.onclick=()=>openTx(x.id);box.append(b);});if(!rows.length){const p=document.createElement('p');p.className='entry-hint';p.textContent='Nenhum lançamento neste mês.';box.append(p);}
- const count=$('dashboardAlerts').querySelectorAll('p').length;$('homeBudgetAlert').hidden=!count;$('homeBudgetAlert').textContent=count+' categoria(s) em atenção no orçamento atual →';scheduleMoneyFit();
+ const count=$('dashboardAlerts').querySelectorAll('p').length;$('homeBudgetAlert').hidden=!count;$('homeBudgetAlert').textContent=count+' grupo(s) em atenção no orçamento atual →';scheduleMoneyFit();
 }
 function arrangeCalmSections(){
  const mov=$('movimentos'),ledger=$('txBody').closest('.card'),capture=mov.querySelector('.quick-capture'),rec=$('recurrenceList').closest('.card');
@@ -4893,7 +4986,7 @@ $('xpFile').onchange=e=>readXpFile(e.target.files[0]);
 for(const [type,on] of [['dragover',true],['dragleave',false],['drop',false]])$('xpDrop').addEventListener(type,e=>{e.preventDefault();$('xpDrop').classList.toggle('over',on);if(type==='drop')readXpFile(e.dataTransfer.files[0]);});
 
 // Quick entry composer, monthly habits, next steps and phone capture.
-let smartItems=[],smartLive=[],smartTimer=0,smartBusy=false,smartInbox=[],undoTimer=0,smartVoice=null,smartQuickRows=[];
+let smartItems=[],smartLive=[],smartTimer=0,smartBusy=false,smartInbox=[],undoTimer=0,smartVoice=null,smartQuickRows=[],smartDues=[],smartDueIds={};
 const smartApi='https://script.google.com/macros/s/AKfycbwF0pL6tvzR0XZp-TKbzN1yE6ctZr79o6iqKADhtEL_T5pu_POlzH4vcXpbp-sUpBw/exec';
 function smartStore(){return {...exploreDefaults(data),goals:data.goals||[],recurrences:data.recurrences||[],today:localToday()};}
 function smartNumber(v){return v==null?'':Number(v).toFixed(2).replace('.',',');}
@@ -4906,8 +4999,8 @@ function openSmart(text='',items=[]){
   $('smartTitle').textContent=items.length&&!text?'Confira e salve':'O que aconteceu?';smartQuickRows=smHabits(smartStore()).frequent;renderSmartChips($('smartQuick'),smartQuickRows);
   readSmart();openModal('smartModal');const need=$('smartItems').querySelector('[data-smart=value]');setTimeout(()=>(items.length&&need&&!need.value?need:$('smartText')).focus({preventScroll:true}),30);
 }
-function readSmart(){clearTimeout(smartTimer);smartLive=$('smartText').value.trim()?smParse($('smartText').value,smartStore()):[];renderSmart();}
-function freezeSmart(){if(!smartLive.length)return;smartItems=[...smartItems,...smartLive];smartLive=[];$('smartText').value='';}
+function readSmart(){clearTimeout(smartTimer);const store=smartStore(),seen=smDues($('smartText').value,store);smartDues=seen.dues;smartLive=seen.rest.trim()?smParse(seen.rest,store):[];renderSmart();}
+function freezeSmart(){if(!smartLive.length)return;smartItems=[...smartItems,...smartLive];smartLive=[];$('smartText').value=smartDues.map(d=>d.source).join('\n');}
 function smartFromHabit(h){const last=data.transactions.filter(x=>exKind(x)===h.kind&&exKey(x.desc)===exKey(h.desc)).at(-1),card=h.kind==='Despesa'?last?.card||'':'',goal=h.kind==='Receita'?smGoalFor(smartStore(),h.desc)?.goal.id||'':'',today=localToday();return smFinish({desc:h.desc,kind:h.kind,cat:h.cat,value:h.value,date:today,installments:1,goalId:goal,card,invoiceMonth:card?smInvoice(today,smCard(smartStore())):''},smartStore());}
 function renderSmartChips(box,rows){box.replaceChildren(...rows.map(h=>{const b=document.createElement('button');b.type='button';b.append(h.desc);const v=document.createElement('b');v.textContent=BRL.format(h.value);b.append(v);b.setAttribute('aria-label','Lançar '+h.desc+', '+BRL.format(h.value));b.onclick=()=>{const item=smartFromHabit(h);if($('smartModal').classList.contains('open')){freezeSmart();smartItems.push(item);renderSmart();}else openSmart('',[item]);};return b;}));}
 function smartOptions(rows,value,first){return (first?'<option value="">'+first+'</option>':'')+rows.map(([v,t])=>'<option value="'+esc(v)+'"'+(v===value?' selected':'')+'>'+esc(t)+'</option>').join('');}
@@ -4922,8 +5015,8 @@ function smartHtml(x,i){
     +'<p class="smart-note'+(x.problem||same?' warn':'')+'">'+esc([x.problem,same?'Já existe um igual neste dia. Salve só se for outro.':'',x.installments>1&&x.value>0?x.installments+' parcelas de '+BRL.format(smExpand({...x,id:'x'})[0].value)+', total '+BRL.format(x.value)+'.':'',x.card&&x.invoiceMonth?'Fatura de '+SM_MONTHS_LABEL[Number(x.invoiceMonth.slice(5))-1]+'.':''].filter(Boolean).join(' '))+'</p></article>';
 }
 function renderSmart(){
-  const all=smartAll(),bad=all.filter(x=>x.problem).length;$('smartItems').innerHTML=all.map(smartHtml).join('');$('smartExamples').hidden=all.length>0;
-  renderSmartLimit(all);$('smartSave').disabled=smartBusy||!all.length||bad>0;$('smartSave').textContent=bad?'Falta '+(bad>1?'completar '+bad:'um detalhe'):all.length>1?'Salvar '+all.length+' lançamentos':'Salvar';
+  const all=smartAll(),total=all.length+smartDues.length,bad=[...all,...smartDues].filter(x=>x.problem).length;$('smartItems').innerHTML=all.map(smartHtml).join('')+smartDues.map(dueDraftHtml).join('');$('smartExamples').hidden=total>0;
+  renderSmartLimit(all);$('smartSave').disabled=smartBusy||!total||bad>0;$('smartSave').textContent=bad?'Falta '+(bad>1?'completar '+bad:'um detalhe'):!all.length&&total?'Anotar'+(total>1?' '+total:''):smartDues.length?'Salvar tudo':all.length>1?'Salvar '+all.length+' lançamentos':'Salvar';
 }
 function renderSmartLimit(all){
   const ready=all.filter(x=>!x.problem&&x.kind==='Despesa'&&!data.transactions.some(t=>t.id===x.id)),box=$('smartLimit'),before=ready.length?weekLimit():null,after=before&&weekLimit(ready.flatMap(x=>smExpand({...x,id:x.id||'x'})));
@@ -4943,20 +5036,28 @@ $('smartText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!
 $('smartExamples').onclick=e=>{const b=e.target.closest('[data-example]');if(b){$('smartText').value=b.dataset.example;readSmart();$('smartText').focus();}};
 function mergeSmart(r){
   if(!r)return;if(r.transactions){const have=new Set(data.transactions.map(x=>x.id));r.transactions.forEach(x=>{if(!have.has(x.id))data.transactions.push(x);});}
-  if(r.goals)data.goals=r.goals;if(r.inbox)data.inbox=r.inbox;if(r.weekClosings)data.weekClosings=r.weekClosings;applyReceiptGoals(data);setupFilters();render();if($('weekModal').classList.contains('open')){renderWeek();refreshIcons();}
+  if(r.goals)data.goals=r.goals;if(r.inbox)data.inbox=r.inbox;if(r.weekClosings)data.weekClosings=r.weekClosings;if(r.dues)data.dues=r.dues;applyReceiptGoals(data);setupFilters();render();if($('weekModal').classList.contains('open')){renderWeek();refreshIcons();}
 }
 async function saveSmart(){
-  if(smartBusy)return;readSmart();const all=smartAll();if(!all.length||all.some(x=>x.problem))return;
+  if(smartBusy)return;readSmart();const all=smartAll(),notes=smartDues;if(!all.length&&!notes.length||[...all,...notes].some(x=>x.problem))return;
+  if(notes.length&&!await saveNotes(notes,!all.length)||!all.length)return;
   // IDs stay with the draft: repeating after a lost answer never duplicates.
   freezeSmart();smartItems.forEach(x=>{x.id||='sm-'+newClientId();});const sent=[...smartItems],inboxIds=sent.map(x=>x.inboxId).filter(Boolean);smartBusy=true;$('smartSave').disabled=true;$('smartSave').textContent='Salvando…';
   try{
     const r=await rpc('saveSmartBatch',{allowDuplicates:true,inboxIds,items:sent.map(({id,kind,date,desc,cat,value,installments,card,invoiceMonth,goalId})=>({id,kind,date,desc,cat,value,installments,card,invoiceMonth,goalId}))});
     smartItems=[];smartBusy=false;closeModal('smartModal');sent.forEach(x=>rememberCategory(x.cat));mergeSmart(r);
-    showUndo(sent.length>1?sent.length+' lançamentos salvos':sent[0].desc+' · '+BRL.format(sent[0].value)+' salvo',inboxIds.length?null:()=>undoSmart(sent));
+    showUndo((sent.length>1?sent.length+' lançamentos salvos':sent[0].desc+' · '+BRL.format(sent[0].value)+' salvo')+limitNotice(sent),inboxIds.length?null:()=>undoSmart(sent));
   }catch(e){}finally{smartBusy=false;renderSmart();}
 }
+// Notes go first; if the entries fail afterwards, they stay on the screen and the notes are not sent again.
+async function saveNotes(notes,only){
+  const items=notes.map(d=>({id:smartDueIds[d.source]||='due-'+newClientId(),kind:d.kind,name:d.name,value:d.value,date:d.date,cat:d.cat}));smartBusy=true;$('smartSave').disabled=true;$('smartSave').textContent='Salvando…';
+  try{const r=await rpc('saveDues',{items});smartDues=[];smartDueIds={};freezeSmart();$('smartText').value='';smartBusy=false;if(only)closeModal('smartModal');mergeSmart(r);
+    if(only)showUndo(notes.length>1?notes.length+' contas anotadas':'Anotado: '+dueSummary(notes[0]),async()=>{try{for(const i of items)mergeSmart(await rpc('deleteDue',i.id));toast('Anotação desfeita');}catch(e){}});return true;
+  }catch(e){return false;}finally{smartBusy=false;renderSmart();}
+}
 async function undoSmart(sent){const ids=sent.flatMap(x=>smExpand({...x,group:''}).map(p=>p.id)),gone=new Set(ids);try{const r=await rpc('undoSmartBatch',{ids});data.transactions=data.transactions.filter(x=>!gone.has(x.id));mergeSmart(r);toast('Lançamento desfeito');}catch(e){alert('Não foi possível desfazer: '+(e.message||e));}}
-function showUndo(text,fn){clearTimeout(undoTimer);$('undoText').textContent=text;$('undoBtn').hidden=!fn;$('undoBtn').onclick=()=>{$('undoBar').hidden=true;fn();};$('undoBar').hidden=false;undoTimer=setTimeout(()=>$('undoBar').hidden=true,9000);}
+function showUndo(text,fn){clearTimeout(undoTimer);$('status').classList.remove('show');$('undoText').textContent=text;$('undoBtn').hidden=!fn;$('undoBtn').onclick=()=>{$('undoBar').hidden=true;fn();};$('undoBar').hidden=false;undoTimer=setTimeout(()=>$('undoBar').hidden=true,9000);}
 // Dictation: the phone keyboard microphone always works; this button appears where the browser supports it.
 const SmartSpeech=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SmartSpeech&&window.top===window){$('smartMic').hidden=false;$('smartMic').onclick=()=>{if(smartVoice){smartVoice.stop();return;}const before=$('smartText').value.trim();smartVoice=new SmartSpeech();smartVoice.lang='pt-BR';smartVoice.interimResults=true;smartVoice.onresult=e=>{$('smartText').value=(before?before+', ':'')+[...e.results].map(r=>r[0].transcript).join(' ');readSmart();};smartVoice.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')toast('Use o microfone do teclado para ditar.');};smartVoice.onend=()=>{smartVoice=null;$('smartMic').setAttribute('aria-pressed','false');};try{smartVoice.start();$('smartMic').setAttribute('aria-pressed','true');}catch(e){smartVoice=null;}};}
@@ -4970,7 +5071,7 @@ async function dropInbox(id){try{mergeSmart(await rpc('dismissInbox',id));}catch
 let monthlyRows=[],billsBusy=false;
 function openMonthlyBills(){
   const today=localToday();monthlyRows=smHabits(smartStore()).monthly.filter(h=>!h.automatic).map(h=>({...h,pick:!h.done&&h.due<=today,auto:false}));
-  const row=(h,i)=>'<div class="bill-row"><input type="checkbox" data-bill="'+i+'" '+(h.pick?'checked':'')+(h.done?' disabled':'')+' aria-label="Registrar '+esc(h.desc)+'"><div><strong>'+esc(h.desc)+'</strong><small>'+(h.done?'✓ já lançado este mês':'costuma ser dia '+h.day)+' · '+esc(h.kind==='Despesa'?shortCategory(h.cat):h.kind)+'</small></div><input inputmode="decimal" data-bill-value="'+i+'" value="'+smartNumber(h.value)+'" aria-label="Valor de '+esc(h.desc)+'"'+(h.done?' disabled':'')+'><label class="check-label"><input type="checkbox" data-bill-auto="'+i+'">'+(h.fixed?'Lançar sozinho todo mês neste valor':'Lançar sozinho todo mês (o valor muda; confira depois)')+'</label></div>',wait=monthlyRows.filter(h=>!h.done),done=monthlyRows.filter(h=>h.done);
+  const row=(h,i)=>'<div class="bill-row"><input type="checkbox" data-bill="'+i+'" '+(h.pick?'checked':'')+(h.done?' disabled':'')+' aria-label="Registrar '+esc(h.desc)+'"><div><strong>'+esc(h.desc)+'</strong><small>'+(h.noted?.left?'anotado em Contas':h.done?'✓ já lançado este mês':'costuma ser dia '+h.day)+' · '+esc(h.kind==='Despesa'?shortCategory(h.cat):h.kind)+'</small></div><input inputmode="decimal" data-bill-value="'+i+'" value="'+smartNumber(h.value)+'" aria-label="Valor de '+esc(h.desc)+'"'+(h.done?' disabled':'')+'><label class="check-label"><input type="checkbox" data-bill-auto="'+i+'">'+(h.fixed?'Lançar sozinho todo mês neste valor':'Lançar sozinho todo mês (o valor muda; confira depois)')+'</label></div>',wait=monthlyRows.filter(h=>!h.done),done=monthlyRows.filter(h=>h.done);
   $('billsList').innerHTML=(wait.map(h=>row(h,monthlyRows.indexOf(h))).join('')||'<p class="entry-hint">'+(done.length?'Tudo o que se repete já está lançado este mês.':'Ainda não há histórico suficiente. O app aprende com dois meses de lançamentos.')+'</p>')+(done.length?'<h3 style="margin-top:20px">Já lançados este mês</h3>'+done.map(h=>row(h,monthlyRows.indexOf(h))).join(''):'');
   renderBillsButton();openModal('billsModal');
 }
@@ -4983,7 +5084,7 @@ async function saveMonthlyBills(){
   try{
     if(items.length)mergeSmart(await rpc('saveSmartBatch',{allowDuplicates:true,items}));
     for(const h of auto){const kind=h.kind,date=!h.done&&!h.pick&&h.due>today?h.due:smMonthly(h.due,1);await rpc('saveTransaction',{mode:'recurring',requestId:h.autoId||='auto-'+newClientId(),date,desc:h.desc,type:kind,cat:h.cat,group:h.group,value:h.value});}
-    billsBusy=false;closeModal('billsModal');if(auto.length)await load();showUndo([items.length?items.length+' registrado(s)':'',auto.length?auto.length+' no automático':''].filter(Boolean).join(' e '),items.length&&!auto.length?()=>undoSmart(items):null);
+    billsBusy=false;closeModal('billsModal');if(auto.length)await load();showUndo([items.length?items.length+' registrado(s)':'',auto.length?auto.length+' no automático':''].filter(Boolean).join(' e ')+limitNotice(items),items.length&&!auto.length?()=>undoSmart(items):null);
   }catch(e){}finally{billsBusy=false;renderBillsButton();}
 }
 
@@ -5000,7 +5101,7 @@ function renderSteps(){
 async function runStep(a){
   if(a.type==='week')openWeek();else if(a.type==='inbox')openInbox();else if(a.type==='bills')openMonthlyBills();else if(a.type==='xp')openXpImport();else if(a.type==='phone')openPhone();else if(a.type==='nav')nav(a.to);else if(a.type==='text')openSmart(a.text);else if(a.type==='receive')receiveGoal(a.goalId);else if(a.type==='goal'){nav('metas');openGoal(a.goalId);}
   else if(a.type==='invoice')startInvoice(a.month);
-  else if(a.type==='card')openInvoice(a.close);
+  else if(a.type==='due')openDues(a.id);else if(a.type==='card')openInvoice(a.close);else if(a.type==='limit'){nav('orcamento');openLimit(a.cat);}else if(a.type==='limits'){nav('orcamento');openLimitSuggestions();}
   else if(a.type==='category')showLedger(a.cat);
   else if(a.type==='link'){try{mergeSmart(await rpc('linkReceipts',{goalId:a.goalId,ids:a.ids}));toast('Recebimento vinculado à meta');}catch(e){alert(e.message||e);}}
 }
@@ -5075,6 +5176,11 @@ async function removePhoneKey(){if(!confirm('Parar de receber compras do iPhone?
 $('phoneModal').addEventListener('click',async e=>{const id=e.target.dataset.copy;if(!id)return;const el=$(id);try{await navigator.clipboard.writeText(el.value);}catch(err){el.select();document.execCommand('copy');}e.target.textContent='Copiado';setTimeout(()=>e.target.textContent='Copiar',1500);});
 
 function demoSmart(fn,o,s){
+  if(fn==='saveLimits'){const now=new Map((s.limits||[]).map(l=>[l.cat,l.value]));o.items.forEach(i=>{if(i.value)now.set(i.cat,i.value);else now.delete(i.cat);});s.limits=[...now].map(([cat,value])=>({cat,value}));return JSON.parse(JSON.stringify(s.limits));}
+  s.dues??=[];const copyDues=()=>JSON.parse(JSON.stringify(s.dues)),putDue=i=>{const old=s.dues.find(d=>d.id===i.id);if(old)Object.assign(old,i);else s.dues.push({...i,payments:[]});return s.dues.find(d=>d.id===i.id);};
+  if(fn==='saveDues'){o.items.forEach(putDue);return {dues:copyDues()};}
+  if(fn==='deleteDue'){s.dues=s.dues.filter(d=>d.id!==o);return {dues:copyDues()};}
+  if(fn==='payDue'){const due=o.note?putDue(o.note):s.dues.find(d=>d.id===o.dueId),r=demoSmart('saveSmartBatch',{items:[o.entry]},s);due.payments=[...new Set([...due.payments,o.entry.id])];return {...r,dues:copyDues()};}
   s.inbox??=[];if(fn==='saveCard'){s.card={closing:o.closing,due:o.due};return {...s.card};}
   if(fn==='saveSmartBatch'){const rows=[];o.items.forEach(x=>{const c=s.categories.find(c=>c.name===x.cat);smExpand({...x,group:c.group}).forEach(p=>{if(!s.transactions.some(t=>t.id===p.id)){s.transactions.push(p);rows.push(p);}});if(x.goalId){const g=s.goals.find(g=>g.id===x.goalId);g.receiptIds=[...new Set([...(g.receiptIds||[]),x.id])];}});s.inbox=s.inbox.filter(x=>!(o.inboxIds||[]).includes(x.id));return JSON.parse(JSON.stringify({transactions:rows,goals:s.goals,inbox:s.inbox}));}
   if(fn==='closeWeek'){exploreDefaults(s);const r=o.items.length?demoSmart('saveSmartBatch',{items:o.items},s):{transactions:[],goals:s.goals},t=smWeekTotals(s,o.week);s.weekClosings=s.weekClosings.filter(w=>w.week!==o.week);s.weekClosings.push({id:'semana-'+o.week,week:o.week,received:t.received,spent:t.spent,contribution:t.contribution,count:t.count});return JSON.parse(JSON.stringify({transactions:r.transactions,goals:r.goals,weekClosings:s.weekClosings}));}
@@ -5152,12 +5258,12 @@ function placeTail(){const el=$('dayRail').querySelector('[aria-pressed=true]'),
 function shiftDay(n){const list=[...$('dayRail').querySelectorAll('.day')],i=list.findIndex(b=>b.dataset.day===dayPick);pickDay(list[Math.max(0,Math.min(list.length-1,i+n))].dataset.day);}
 function renderDay(){
   const d=dayPick,today=localToday(),rows=dayRows(d),t=dayTotals(rows),wait=dayAgenda.get(d)||[],box=$('dayBalloon'),shown=rows.slice(0,5),short=d.slice(8)+'/'+d.slice(5,7),signs={Receita:'+ ',Despesa:'− '};
-  const head='<header><div><strong>'+esc((d===today?'Hoje, ':d===smDate(today,-1)?'Ontem, ':d===smDate(today,1)?'Amanhã, ':'')+longDay(d))+'</strong><small>'+([t.spent?(d>today?'Vai sair ':'Saiu ')+BRL.format(t.spent):'',t.received?'Entrou '+BRL.format(t.received):'',t.invested?'Aportou '+BRL.format(t.invested):''].filter(Boolean).join(' · ')||(wait.some(a=>a.type==='invoice')?'Vencimento da fatura':wait.length&&wait.every(a=>a.type==='closing')?'Último dia desta fatura':wait.length?'Previsto pelo seu histórico':d>today?'Nada previsto':'Nada lançado'))+'</small></div>'+(d<=today?'<button type="button" class="btn" data-day-add><i data-lucide="plus"></i>Lançar</button>':'')+'</header>';
+  const head='<header><div><strong>'+esc((d===today?'Hoje, ':d===smDate(today,-1)?'Ontem, ':d===smDate(today,1)?'Amanhã, ':'')+longDay(d))+'</strong><small>'+([t.spent?(d>today?'Vai sair ':'Saiu ')+BRL.format(t.spent):'',t.received?'Entrou '+BRL.format(t.received):'',t.invested?'Aportou '+BRL.format(t.invested):''].filter(Boolean).join(' · ')||(wait.some(a=>a.type==='invoice')?'Vencimento da fatura':wait.length&&wait.every(a=>a.type==='closing')?'Último dia desta fatura':wait.length?(wait.every(a=>a.type==='due')?'Anotado por você':'Previsto pelo seu histórico'):d>today?'Nada previsto':'Nada lançado'))+'</small></div>'+(d<=today?'<button type="button" class="btn" data-day-add><i data-lucide="plus"></i>Lançar</button>':'')+'</header>';
   const list=shown.map(x=>dayItem(x)).join('')+(rows.length>5?'<button type="button" class="btn day-more" data-day-all>Ver os '+rows.length+' lançamentos</button>':'');
-  const next=wait.map((a,i)=>'<button type="button" class="day-item day-wait" data-day-wait="'+i+'"><span class="tx-symbol" data-g="'+(a.type==='goal'||a.close?'c':groupTone(a))+'" aria-hidden="true"><i data-lucide="'+(a.type==='goal'?'flag':a.close?'credit-card':a.type==='auto'?'repeat':transactionIconName({...a,type:a.kind}))+'"></i></span><span><strong>'+esc(a.desc)+'</strong><small>'+(a.type==='goal'?'Prazo da meta':a.close?(a.type==='closing'?'Até agora':d<today?'Venceu neste dia':a.close>=today?'Vence neste dia · ainda aberta':'Vence neste dia')+' · '+a.count+(a.count===1?' compra':' compras'):a.type==='auto'?'Entra sozinho neste dia':a.late?'Costuma cair neste dia e ainda não foi registrado':'Costuma cair neste dia')+'</small></span><b>'+(signs[a.kind]||'')+BRL.format(a.value)+'</b></button>').join('');
+  const next=wait.map((a,i)=>'<button type="button" class="day-item day-wait" data-day-wait="'+i+'"><span class="tx-symbol" data-g="'+(a.type==='goal'||a.close?'c':groupTone(a))+'" aria-hidden="true"><i data-lucide="'+(a.type==='goal'?'flag':a.close?'credit-card':a.type==='auto'?'repeat':transactionIconName({...a,type:a.kind}))+'"></i></span><span><strong>'+esc(a.desc)+'</strong><small>'+(a.type==='goal'?'Prazo da meta':a.type==='due'?(a.kind==='Receita'?'Combinado para este dia':a.late?'Venceu e ainda está em aberto':'Vence neste dia')+' · anotado por você':a.close?(a.type==='closing'?'Até agora':d<today?'Venceu neste dia':a.close>=today?'Vence neste dia · ainda aberta':'Vence neste dia')+' · '+a.count+(a.count===1?' compra':' compras'):a.type==='auto'?'Entra sozinho neste dia':a.late?'Costuma cair neste dia e ainda não foi registrado':'Costuma cair neste dia')+'</small></span><b>'+(signs[a.kind]||'')+BRL.format(a.value)+'</b></button>').join('');
   const art='<svg viewBox="0 0 120 84" fill="none" aria-hidden="true"><ellipse cx="60" cy="76" rx="40" ry="5" fill="currentColor" opacity=".12"/><rect x="30" y="16" width="60" height="54" rx="12" fill="#8E7CF3"/><path d="M30 28a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v5H30Z" fill="#6B58D7"/><path d="M45 10v12M75 10v12" stroke="#C7BEFF" stroke-width="5" stroke-linecap="round"/><path d="m48 51 8 8 16-17" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="101" cy="24" r="9" fill="#F5CC84"/><path d="m16 44 2-6 2 6 6 2-6 2-2 6-2-6-6-2Z" fill="#7CDEBA"/></svg>';
   box.innerHTML=head+(list||next?'<div class="day-list">'+list+next+'</div>':'<div class="day-empty">'+art+'<p>'+(d>today?'Dia livre até agora.':d===today?'Seu dia ainda está em branco. Teve algum gasto?':'Nenhum registro neste dia.')+'</p></div>');
-  box.onclick=e=>{const tx=e.target.closest('[data-day-tx]'),w=e.target.closest('[data-day-wait]');if(tx)openTx(tx.dataset.dayTx);else if(e.target.closest('[data-day-add]'))openSmart(d===today?'':short+' ');else if(e.target.closest('[data-day-all]'))showLedger(dateBR(d));else if(w){const a=wait[w.dataset.dayWait];if(a.close)openInvoice(a.close);else if(a.type==='goal')nav('metas');else if(a.type==='auto')nav('movimentos');else if(d<=today||d.slice(0,7)===today.slice(0,7))openMonthlyBills();else toast('Essa conta poderá ser registrada em '+new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{month:'long'})+'.');}};
+  box.onclick=e=>{const tx=e.target.closest('[data-day-tx]'),w=e.target.closest('[data-day-wait]');if(tx)openTx(tx.dataset.dayTx);else if(e.target.closest('[data-day-add]'))openSmart(d===today?'':short+' ');else if(e.target.closest('[data-day-all]'))showLedger(dateBR(d));else if(w){const a=wait[w.dataset.dayWait];if(a.close)openInvoice(a.close);else if(a.type==='due')openDues('nota:'+a.id);else if(a.type==='goal')nav('metas');else if(a.type==='auto')nav('movimentos');else if(d<=today||d.slice(0,7)===today.slice(0,7))openMonthlyBills();else toast('Essa conta poderá ser registrada em '+new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{month:'long'})+'.');}};
   refreshIcons();
 }
 function renderCalmSteps(){$('stepsCalm').hidden=!$('homeSteps').hidden;}
@@ -5169,6 +5275,144 @@ addEventListener('resize',()=>requestAnimationFrame(placeTail));
 if('IntersectionObserver' in window){const seen=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.time-nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.chapter===e.target.id)));}),{rootMargin:'-25% 0px -65% 0px'});document.querySelectorAll('.chapter').forEach(c=>seen.observe(c));}
 const timelineHomeBase=renderCalmHome;renderCalmHome=function(){timelineHomeBase();renderTimeline();renderCalmSteps();};
 $('stepList').addEventListener('click',()=>setTimeout(renderCalmSteps));
+
+// How much is still free in each category this month. Limits are suggested from the history and only saved when confirmed.
+let limitCat='',limitPicks=[];
+const limitMonthName=()=>new Date(localToday()+'T12:00:00').toLocaleDateString('pt-BR',{month:'long'});
+function limitText(r){return r.left<0?'Passou '+BRL.format(-r.left):r.left===0?'Limite atingido':'Restam '+BRL.format(r.left);}
+function limitIcon(r){return transactionIconName({type:'Despesa',cat:r.cat,group:r.group,desc:''});}
+function limitRow(r){
+  const head='<button type="button" class="cat-limit" data-limit-cat="'+esc(r.cat)+'" data-tone="'+r.tone+'"><span class="tx-symbol" data-g="'+groupTone({type:'Despesa',cat:r.cat,group:r.group})+'" aria-hidden="true"><i data-lucide="'+limitIcon(r)+'"></i></span><span class="cat-limit-body"><span class="cat-limit-line"><strong>'+esc(shortCategory(r.cat))+'</strong>';
+  if(!r.limit)return head+'<em>Definir</em></span><small>'+(r.spent?BRL.format(r.spent)+' neste mês':'Sem gastos neste mês')+(r.average?' · média '+BRL.format(r.average):'')+'</small></span></button>';
+  return head+'<b>'+limitText(r)+'</b></span><span class="limit-bar" aria-hidden="true"><i style="width:'+Math.min(100,r.used)+'%"></i></span><small>'+BRL.format(r.spent)+' de '+BRL.format(r.limit)+' · '+r.used+'% usado'+(r.ahead?' · '+BRL.format(r.ahead)+' ainda vão cair':'')+'</small></span></button>';
+}
+function renderLimits(){
+  const box=$('catLimitCard');if(!box)return;const l=smLimits(smartStore()),on=l.rows.filter(r=>r.limit),off=l.rows.filter(r=>!r.limit),open=box.querySelector('details')?.open;
+  const top=on.length?'<div class="cat-limit-total" data-tone="'+l.tone+'"><small>'+(l.left<0?'Passou do total dos limites de ':'Ainda posso gastar em ')+limitMonthName()+'</small><strong>'+BRL.format(Math.abs(l.left))+'</strong><span class="limit-bar" aria-hidden="true"><i style="width:'+Math.min(100,l.used)+'%"></i></span><small>'+BRL.format(l.spent)+' de '+BRL.format(l.limit)+' em '+on.length+(on.length>1?' categorias com limite':' categoria com limite')+'</small></div>'
+    :'<p class="cat-limit-empty">Escolha quanto quer gastar por mês. Depois de cada lançamento, o app mostra quanto ainda resta.</p>';
+  const suggest=l.rows.some(r=>!r.limit&&r.suggested);
+  box.innerHTML='<div class="card-head"><div><h3>Limite por categoria</h3><p class="sub">Recomeça todo dia 1º. Vale para '+esc(limitMonthName())+', sem depender dos filtros.</p></div>'+(suggest?'<button type="button" class="btn'+(on.length?'':' primary')+'" onclick="openLimitSuggestions()">'+(on.length?'Sugerir outros':'Sugerir pela minha média')+'</button>':'')+'</div>'+top
+    +'<div class="cat-limit-list">'+on.map(limitRow).join('')+'</div>'+(off.length?'<details class="cat-limit-more"'+(open?' open':'')+'><summary>Sem limite ('+off.length+')</summary><div class="cat-limit-list">'+off.map(limitRow).join('')+'</div></details>':'');
+}
+function renderHomeLimits(){
+  const b=$('homeLimits');if(!b)return;const l=smLimits(smartStore()),on=l.rows.filter(r=>r.limit),over=on.filter(r=>r.tone==='negative').length,near=on.filter(r=>r.tone==='warning').length;b.hidden=!on.length;if(b.hidden)return;b.dataset.tone=over?'negative':near?'warning':'positive';
+  b.innerHTML='<span class="limit-icon"><i data-lucide="gauge"></i></span><span><small>Limites por categoria · '+esc(limitMonthName())+'</small><strong>'+(l.left<0?'Passou '+BRL.format(-l.left):'Restam '+BRL.format(l.left))+'</strong><em>'+([over?over+(over>1?' passaram':' passou'):'',near?near+' perto do limite':''].filter(Boolean).join(' · ')||'Tudo dentro do limite')+'</em></span><i data-lucide="arrow-right"></i>';
+}
+function openLimit(cat){
+  const r=smLimits(smartStore()).rows.find(r=>r.cat===cat);if(!r)return;limitCat=cat;
+  $('catLimitGroup').textContent=shortGroup(r.group);$('catLimitName').textContent=shortCategory(cat);$('catLimitRange').max=Math.max(500,Math.ceil(Math.max(r.limit,r.spent,r.average)*2/100)*100);
+  $('catLimitUse').hidden=!r.suggested;$('catLimitUse').textContent='Usar minha média: '+BRL.format(r.suggested);$('catLimitUse').onclick=()=>setLimitValue(r.suggested);$('catLimitClear').hidden=!r.limit;
+  setLimitValue(r.limit||r.suggested||0);openModal('catLimitModal');
+}
+function setLimitValue(v,typing){if(!typing)$('catLimitValue').value=v?smartNumber(v):'';$('catLimitRange').value=v||0;previewLimit(v);}
+function previewLimit(v){
+  const store=smartStore(),others=(store.limits||[]).filter(l=>l.cat!==limitCat),r=smLimits({...store,limits:v>0?[...others,{cat:limitCat,value:v}]:others}).rows.find(r=>r.cat===limitCat);
+  $('catLimitLeft').textContent=r.limit?limitText(r):'Sem limite';$('catLimitLeft').dataset.tone=r.tone;
+  $('catLimitHint').textContent=BRL.format(r.spent)+' gastos em '+limitMonthName()+(r.limit&&r.left>0?' · cerca de '+BRL.format(r.perDay)+' por dia até o fim do mês':'')+(r.average?' · média de '+BRL.format(r.average)+' por mês':'')+'.';
+}
+// rpc locks the window while sending, joins repeated taps and shows the error inside it.
+async function sendLimits(items,modal,text){try{data.limits=await rpc('saveLimits',{items});}catch(e){return;}closeModal(modal);render();refreshIcons();toast(text);}
+function saveLimit(){
+  const v=smNumber($('catLimitValue').value);if(!(v>0)||v>9999999)return alert('Informe um limite maior que zero.');
+  return sendLimits([{cat:limitCat,value:exCents(v)}],'catLimitModal','Limite de '+shortCategory(limitCat)+' salvo');
+}
+function clearLimit(){return sendLimits([{cat:limitCat,value:0}],'catLimitModal',shortCategory(limitCat)+' ficou sem limite');}
+function openLimitSuggestions(){
+  const l=smLimits(smartStore());limitPicks=l.rows.filter(r=>!r.limit&&r.suggested).sort((a,b)=>b.average-a.average).map(r=>({...r,on:r.usual,value:r.suggested}));
+  $('limitSuggestHint').textContent='Média de '+(l.months>1?'seus últimos '+l.months+' meses':'seu último mês')+' com gastos, arredondada para cima. Desmarque ou ajuste; nada é salvo sem a sua confirmação.';
+  $('limitSuggestList').innerHTML=limitPicks.map((r,i)=>'<div class="limit-pick"><input type="checkbox" id="limitPick'+i+'" data-pick="'+i+'"'+(r.on?' checked':'')+'><label for="limitPick'+i+'"><strong>'+esc(shortCategory(r.cat))+'</strong><small>'+esc(shortGroup(r.group))+' · média '+BRL.format(r.average)+(r.usual?'':' · não aparece todo mês')+'</small></label><input inputmode="decimal" data-pick-value="'+i+'" value="'+smartNumber(r.value)+'" aria-label="Limite de '+esc(shortCategory(r.cat))+'"></div>').join('')||'<p class="entry-hint">Ainda não há um mês anterior com gastos para calcular a média.</p>';
+  renderLimitPicks();openModal('limitSuggestModal');
+}
+function renderLimitPicks(){const on=limitPicks.filter(p=>p.on),b=$('limitSuggestSave');b.disabled=!on.length;b.textContent=on.length?'Salvar '+on.length+(on.length>1?' limites':' limite'):'Salvar limites';$('limitSuggestTotal').textContent=on.length?'Soma: '+BRL.format(exSum(on.filter(p=>p.value>0)))+' por mês':'Nenhum marcado';}
+function saveLimitSuggestions(){
+  const on=limitPicks.filter(p=>p.on);if(!on.length)return;if(on.some(p=>!(p.value>0)||p.value>9999999))return alert('Confira os valores marcados.');
+  return sendLimits(on.map(p=>({cat:p.cat,value:exCents(p.value)})),'limitSuggestModal',on.length>1?on.length+' limites salvos':'Limite salvo');
+}
+// After an entry: what is left in the most critical category touched by it.
+function limitNotice(items){
+  const month=localToday().slice(0,7),cats=new Set(items.filter(x=>x.date?.slice(0,7)===month).map(x=>x.cat)),rows=smLimits(smartStore()).rows.filter(r=>r.limit&&cats.has(r.cat));if(!rows.length)return '';
+  const r=rows[0];return '. '+(r.left<0?shortCategory(r.cat)+' passou '+BRL.format(-r.left)+' do limite':r.left===0?shortCategory(r.cat)+' chegou ao limite':'Restam '+BRL.format(r.left)+' em '+shortCategory(r.cat));
+}
+$('catLimitCard').addEventListener('click',e=>{const b=e.target.closest('[data-limit-cat]');if(b)openLimit(b.dataset.limitCat);});
+$('catLimitRange').addEventListener('input',e=>setLimitValue(Number(e.target.value)));
+$('catLimitValue').addEventListener('input',e=>setLimitValue(smNumber(e.target.value)||0,true));
+$('limitSuggestList').addEventListener('input',e=>{const d=e.target.dataset;if(d.pick!==undefined)limitPicks[d.pick].on=e.target.checked;else if(d.pickValue!==undefined)limitPicks[d.pickValue].value=smNumber(e.target.value);renderLimitPicks();});
+const limitBudgetBase=renderBudget;renderBudget=function(){limitBudgetBase();renderLimits();};
+const limitHomeBase=renderCalmHome;renderCalmHome=function(){limitHomeBase();renderHomeLimits();};
+
+// Who owes and what is to be paid, in one window. Only a payment becomes an entry; a note never changes the balance.
+let duesTab='pagar',duesPick='',dueSend='';
+const dueWords=r=>r.kind==='pagar'?{left:'Falta pagar',done:'Pago',did:'Paguei',ask:'Quanto paguei agora (R$)'}:{left:'Falta receber',done:'Recebido',did:'Recebi',ask:'Quanto recebi agora (R$)'};
+const dueIcon=r=>r.src==='invoice'?'credit-card':r.kind==='receber'?'user-round':transactionIconName({type:'Despesa',cat:r.cat,group:r.group,desc:r.name});
+function dueWhen(r){
+  if(!r.left)return (r.kind==='pagar'?'pago':'recebido')+(r.last?' em '+dayShort(r.last):'');
+  if(!r.date)return 'sem data combinada';const day=dayShort(r.date)+(r.date.slice(0,4)===localToday().slice(0,4)?'':'/'+r.date.slice(0,4)),late=r.when==='late';
+  return r.src==='habit'?(late?'costuma ser dia '+Number(r.date.slice(8))+' e ainda não apareceu':'costuma ser em '+day):r.src==='goal'?'meta com prazo em '+day:r.kind==='receber'?'combinado para '+day:(late?'venceu em ':'vence em ')+day;
+}
+function openDues(id=''){
+  if(!data.categories.length)return toast('Aguarde os dados carregarem.');
+  const board=smDueBoard(smartStore()),row=board.rows.find(r=>r.id===id);if(row)duesTab=row.kind;duesPick=row?id:'';dueSend='';renderDues();openModal('duesModal');
+}
+function renderDues(){
+  const board=smDueBoard(smartStore()),mine=board.rows.filter(r=>r.kind===duesTab),row=mine.find(r=>r.id===duesPick);if(!row)duesPick='';
+  $('duesPayTotal').textContent=BRL.format(board.pagar);$('duesReceiveTotal').textContent=BRL.format(board.receber);document.querySelectorAll('[data-dues-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.duesTab===duesTab)));
+  $('duesList').innerHTML=[['late','Atrasado'],['soon','Próximos 7 dias'],['later','Depois'],['done','Concluído']].map(([when,title])=>{
+    const rows=mine.filter(r=>r.when===when);if(!rows.length)return '';
+    const body=rows.map(r=>'<button type="button" class="due-row" data-due="'+esc(r.id)+'" data-when="'+when+'" aria-pressed="'+(r.id===duesPick)+'"><span class="tx-symbol" data-g="'+(r.src==='invoice'?'c':groupTone({type:SM_DUE_KINDS[r.kind],cat:r.cat,group:r.group}))+'" aria-hidden="true"><i data-lucide="'+(r.left?dueIcon(r):'check')+'"></i></span><span class="due-body"><strong>'+esc(r.name)+'</strong><small>'+esc(dueWhen(r))+(r.src==='invoice'?' · não entra na soma':'')+'</small>'+(r.paid&&r.left?'<small>'+(r.kind==='pagar'?'pago ':'recebido ')+BRL.format(r.paid)+' de '+BRL.format(r.total)+'</small>':'')+'</span><b>'+BRL.format(r.left||r.total)+'</b></button>').join('');
+    return when==='done'?'<details class="due-done"><summary>'+title+' ('+rows.length+')</summary>'+body+'</details>':'<h3>'+title+'</h3>'+body;
+  }).join('')||'<p class="due-empty">'+(duesTab==='pagar'?'Nenhuma conta em aberto.':'Ninguém te deve nada anotado aqui.')+' Toque em Anotar e escreva, por exemplo, “'+(duesTab==='pagar'?'pagar dentista 350 dia 22':'Paulo me deve 300 para dia 19')+'”.</p>';
+  $('duesBoard').dataset.open=String(!!row);renderDueDetail(row);refreshIcons();
+}
+function renderDueDetail(r){
+  const box=$('dueDetail');if(!r){box.innerHTML='<p class="due-empty">Toque em uma linha para registrar o pagamento.</p>';return;}
+  const w=dueWords(r),cats=smartCats(SM_DUE_KINDS[r.kind]),known=cats.some(c=>c.name===r.cat),note=r.src==='note';
+  const about=r.src==='invoice'?'As compras já contaram no dia de cada uma. Aqui é só o lembrete do vencimento.':r.src==='goal'?'Vem da sua meta de recebimento. O que você registrar aqui conta nela.':r.src==='habit'?'Vem do seu histórico'+(r.ahead?', já do próximo mês.':'.'):'Anotado por você. O saldo só muda quando você registrar.';
+  box.innerHTML='<button type="button" class="btn due-back" data-due-back><i data-lucide="arrow-left"></i>Voltar</button><small>'+esc([r.cat?shortCategory(r.cat):'',dueWhen(r)].filter(Boolean).join(' · '))+'</small><strong class="due-name">'+esc(r.name)+'</strong><p class="due-left">'+(r.left?w.left+' '+BRL.format(r.left):w.done+' '+BRL.format(r.total))+'</p><p class="entry-hint">'+(r.paid&&r.left?w.done+' '+BRL.format(r.paid)+' de '+BRL.format(r.total)+'. ':'')+about+'</p>'
+    +(r.src==='invoice'||!r.left?'':'<label for="dueAmount">'+w.ask+'</label><input id="dueAmount" inputmode="decimal" value="'+smartNumber(r.usual&&r.usual<r.left?r.usual:r.left)+'"><input type="range" id="dueRange" min="0" max="'+Math.ceil(r.left)+'" step="1" aria-label="Ajustar o valor"><div class="due-quick"><button type="button" class="btn" data-due-part="2">Metade</button><button type="button" class="btn" data-due-part="1">Tudo</button></div>'
+      +'<label class="check-label" id="dueRestLine" hidden><input type="checkbox" id="dueRest"><span id="dueRestText"></span></label>'
+      +'<div class="due-fields"><div><label for="dueDate">Quando</label><input type="date" id="dueDate" max="'+localToday()+'" value="'+localToday()+'"></div><div><label for="dueCat">Categoria</label><select id="dueCat">'+smartOptions(cats.map(c=>[c.name,shortCategory(c.name)]),known?r.cat:'',known?'':'Escolha…')+'</select></div></div><button type="button" class="btn primary due-pay" id="duePay" data-due-pay></button>')
+    +'<div class="due-links">'+(r.src==='invoice'?'<button type="button" class="btn" data-due-invoice>Ver fatura</button>':r.src==='goal'?'<button type="button" class="btn" data-due-goal>Abrir meta</button>':note?'<button type="button" class="btn" data-due-edit>Editar</button><button type="button" class="btn" data-due-delete>Excluir anotação</button>':'')+'</div>'
+    +(note?'<div id="dueEditor" class="due-editor" hidden><label for="dueName">'+(r.kind==='pagar'?'O que é':'Quem deve')+'</label><input id="dueName" maxlength="120" value="'+esc(r.name)+'"><label for="dueValue">Valor total (R$)</label><input id="dueValue" inputmode="decimal" value="'+smartNumber(r.total)+'"><label for="dueDay">'+(r.kind==='pagar'?'Vencimento':'Combinado para')+' (pode ficar vazio)</label><input type="date" id="dueDay" value="'+esc(r.date)+'"><button type="button" class="btn primary" data-due-save>Salvar anotação</button></div>':'');
+  if($('dueAmount'))showDueAmount(r);
+}
+function dueRow(){return smDueBoard(smartStore()).rows.find(r=>r.id===duesPick);}
+function showDueAmount(r=dueRow()){
+  const v=smNumber($('dueAmount').value)||0,rest=exCents(r.left-v);$('dueRange').value=v;$('duePay').textContent=v>0?dueWords(r).did+' '+BRL.format(v):'Informe o valor';
+  // A usual bill may just have come cheaper: the rest is only kept when the user says so.
+  $('dueRestLine').hidden=r.src!=='habit'||!(v>0)||rest<=0;$('dueRestText').textContent='Foi só uma parte: deixar '+BRL.format(Math.max(0,rest))+' em aberto';
+}
+function setDueAmount(v){$('dueAmount').value=smartNumber(exCents(v));showDueAmount();}
+async function payDue(){
+  const r=dueRow();if(!r)return;const value=smNumber($('dueAmount').value),date=$('dueDate').value,cat=$('dueCat').value,part=r.src==='habit'&&!$('dueRestLine').hidden&&$('dueRest').checked;
+  if(!(value>0))return alert('Informe um valor maior que zero.');if(r.src!=='habit'&&value>r.left)return alert(dueWords(r).left+' '+BRL.format(r.left)+'.'+(r.src==='note'?' Se houve juros ou acréscimo, aumente o valor em Editar.':' Se veio mais, use Lançar.'));
+  if(!exDay(date)||date>localToday())return alert('Informe uma data até hoje.');if(!cat)return alert('Escolha a categoria.');
+  const entry={id:dueSend||='sm-'+newClientId(),kind:SM_DUE_KINDS[r.kind],date,desc:r.desc||r.name,cat,value,installments:1,card:'',invoiceMonth:'',goalId:r.src==='goal'?r.ref:''};
+  const make=r.src==='habit'&&(part||r.ahead)?{id:'due-'+entry.id,kind:r.kind,name:r.name,value:part?r.left:value,date:r.date,cat}:null;let answer;
+  try{answer=make||r.src==='note'?await rpc('payDue',{entry,dueId:make?make.id:r.ref,note:make}):await rpc('saveSmartBatch',{allowDuplicates:true,items:[entry]});}catch(e){return;}
+  dueSend='';rememberCategory(cat);mergeSmart(answer);duesPick='';renderDues();const now=smDueBoard(smartStore()).rows.find(x=>x.id===(make?'nota:'+make.id:r.id)),left=r.src==='habit'&&!make?0:now?.left||0;
+  showUndo(r.name+': '+BRL.format(value)+(r.kind==='pagar'?' pago':' recebido')+(left?'. '+(r.kind==='pagar'?'Faltam ':'Ainda faltam ')+BRL.format(left):'')+(r.kind==='pagar'?limitNotice([entry]):''),async()=>{await undoSmart([entry]);if(make)try{mergeSmart(await rpc('deleteDue',make.id));}catch(e){}if($('duesModal').classList.contains('open'))renderDues();});
+}
+async function saveDueEdit(){
+  const r=dueRow(),name=$('dueName').value.trim(),value=smNumber($('dueValue').value),date=$('dueDay').value;if(!name)return alert('Informe o nome.');if(!(value>0))return alert('Informe um valor maior que zero.');if(value<r.paid)return alert(dueWords(r).done+' '+BRL.format(r.paid)+' até agora. O total não pode ser menor.');
+  try{mergeSmart(await rpc('saveDues',{items:[{id:r.ref,kind:r.kind,name,value,date,cat:$('dueCat')?.value||r.cat}]}));}catch(e){return;}renderDues();toast('Anotação salva');
+}
+async function deleteDueNote(){
+  const r=dueRow();if(!confirm('Excluir a anotação de '+r.name+'?'+(r.paid?' Os '+BRL.format(r.paid)+' já registrados continuam nos seus lançamentos.':'')))return;
+  try{mergeSmart(await rpc('deleteDue',r.ref));}catch(e){return;}duesPick='';renderDues();toast('Anotação excluída');
+}
+function noteDue(){closeModal('duesModal');openSmart();}
+function dueSummary(d){return [d.kind==='pagar'?'A pagar':'A receber',d.name,d.value?BRL.format(d.value):'',d.date?dateBR(d.date):'sem data'].filter(Boolean).join(' · ');}
+function dueDraftHtml(d){const goal=d.kind==='receber'&&d.name?smGoalFor(smartStore(),d.name)?.goal:null;return '<article class="smart-item due-draft" data-ready="'+!d.problem+'"><strong>'+esc(dueSummary(d))+'</strong><p class="smart-note'+(d.problem||goal?' warn':'')+'">'+esc(d.problem||(goal?'Já existe a meta '+goal.name+', que aparece em A receber. Anote só se for outra dívida.':'Fica anotado em Contas. O saldo só muda quando for pago.')+(d.parts?' Anotado pelo total, sem separar as parcelas.':''))+'</p></article>';}
+$('duesModal').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.duesTab){duesTab=d.duesTab;duesPick='';dueSend='';renderDues();}
+  else if(d.due){duesPick=d.due;dueSend='';renderDues();($('dueAmount')&&innerWidth>760?$('dueAmount'):$('dueDetail').querySelector('button'))?.focus({preventScroll:true});$('duesModal').querySelector('.modal-card').scrollTop=0;}
+  else if('dueBack' in d){const id=duesPick;duesPick='';renderDues();[...$('duesList').querySelectorAll('[data-due]')].find(b=>b.dataset.due===id)?.focus();}
+  else if(d.duePart)setDueAmount(dueRow().left/Number(d.duePart));else if('duePay' in d)payDue();
+  else if('dueEdit' in d){$('dueEditor').hidden=!$('dueEditor').hidden;if(!$('dueEditor').hidden)$('dueName').focus();}else if('dueSave' in d)saveDueEdit();else if('dueDelete' in d)deleteDueNote();
+  else if('dueInvoice' in d){const close=dueRow().ref;closeModal('duesModal');openInvoice(close);}else if('dueGoal' in d){const id=dueRow().ref;closeModal('duesModal');nav('metas');openGoal(id);}
+});
+$('duesModal').addEventListener('input',e=>{if(e.target.id==='dueAmount')showDueAmount();else if(e.target.id==='dueRange'){const r=dueRow();setDueAmount(Math.min(r.left,Number(e.target.value)));}});
 
 // Access: the password is turned into a key on the device; only that key is sent.
 const AUTH_ITER=600000;let authToken=safeGet('p360Sessao','')||sessionGet(),authMode='entrar',authInfo=null,authBusy=false;
