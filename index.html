@@ -4431,7 +4431,7 @@ const SM_WORDS=[
  [/\b(escola|creche|mensalidade)\b/,['escola / creche']],[/\b(livros?)\b/,['livros']],[/\b(cursos?)\b/,['cursos']],[/\b(seguro)\b/,['seguro']],
  [/\b(cadeira|mesa|sofa|geladeira|fogao|televisao|tv|celular|iphone|notebook|eletrodomestico)\b/,['equipamentos residenciais']]
 ];
-const SM_INCOME_WORDS=[[/\b(salario|adiantamento)\b/,['salario']],[/\b(comissao|comissoes)\b/,['comissao']],[/\b(freela\w*|bico)\b/,['freelance']],[/\b(dividendos?|rendimentos?|cashback|juros|jcp)\b/,['dividendos','rendimentos de fundos']],[/\b(vale|vr|va|ticket)\b/,['vale alimentacao']],[/\b(bonus|premio)\b/,['bonus']],[/\b(aluguel)\b/,['aluguel']],[/\b(vendi|venda)\b/,['venda de produtos']],[/\b(devolveu|devolucao|emprestimo)\b/,['devolucao emprestimo']]];
+const SM_INCOME_WORDS=[[/\b(salario|adiantamento)\b/,['salario']],[/\b(comissao|comissoes)\b/,['comissao']],[/\b(freela\w*|bico)\b/,['freelance']],[/\b(dividendos?|rendimentos?|cashback|juros|jcp)\b/,['dividendos','rendimentos de fundos']],[/\b(vale|vr|va|ticket)\b/,['vale alimentacao']],[/\b(bonus|premio)\b/,['bonus']],[/\b(aluguel)\b/,['aluguel']],[/\b(vendi|venda)\b/,['venda de produtos']],[/\b(devolveu|devolucao|emprestimo|divida)\b/,['devolucao emprestimo']]];
 
 // Same length as the source, so a match on the folded text cuts the original too.
 function smFold(s){return [...String(s||'').normalize('NFC')].map(c=>{const f=c.normalize('NFD')[0].toLowerCase();return f.length===c.length?f:c;}).join('');}
@@ -4514,7 +4514,8 @@ function smResolve(desc,kind,store,index){
  const known=c=>c&&store.categories.some(x=>x.name===c&&exKind(x)===(['Aporte','Resgate'].includes(out.kind)?'Aporte':out.kind));
  if(!out.cat&&hit&&known(hit.last.cat)){out.cat=hit.last.cat;out.why='histórico';}
  if(!out.cat&&['Aporte','Resgate'].includes(out.kind)){const last=store.transactions.filter(x=>exKind(x)===out.kind||exKind(x)==='Aporte').at(-1),c=known(last?.cat)?last.cat:(smCategoryFor(store,'Aporte','outros investimentos')||store.categories.find(c=>exKind(c)==='Aporte'))?.name;out.cat=c||'';}
- if(!out.cat){for(const [re,names] of out.kind==='Receita'?SM_INCOME_WORDS:SM_WORDS){if(!re.test(folded))continue;const options=names.map(n=>smCategoryFor(store,out.kind,n)).filter(Boolean).sort((a,b)=>store.transactions.filter(x=>x.cat===b.name).length-store.transactions.filter(x=>x.cat===a.name).length);if(options[0]){out.cat=options[0].name;out.why='palavra';break;}}}
+ const goalName=out.goalId?' '+smFold(store.goals.find(g=>g.id===out.goalId).name):'';
+ if(!out.cat){for(const [re,names] of out.kind==='Receita'?SM_INCOME_WORDS:SM_WORDS){if(!re.test(folded+goalName))continue;const options=names.map(n=>smCategoryFor(store,out.kind,n)).filter(Boolean).sort((a,b)=>store.transactions.filter(x=>x.cat===b.name).length-store.transactions.filter(x=>x.cat===a.name).length);if(options[0]){out.cat=options[0].name;out.why='palavra';break;}}}
  if(!out.cat){const direct=store.categories.filter(c=>exKind(c)===out.kind&&tokens.length&&tokens.every(t=>smTokens(c.name).includes(t)));if(direct.length===1)out.cat=direct[0].name;}
  if(!out.cat&&covering[0]&&known(covering[0].last.cat)){out.cat=covering[0].last.cat;out.why='parecido';}
  return out;
@@ -4539,11 +4540,13 @@ function smParse(text,store){
   let words=raw.replace(/[^\p{L}\p{N}*&+./' -]+/gu,' ').trim().split(/\s+/).filter(Boolean);const edge=w=>SM_STOP.has(smFold(w))||/^[-./']+$/.test(w);while(words.length&&edge(words[0]))words.shift();while(words.length&&smFold(words.at(-1))!=='pro'&&edge(words.at(-1)))words.pop();
   const r=smResolve(words.join(' '),kind,store,index);if(['Aporte','Resgate'].includes(r.kind)&&!words.length)r.desc=r.kind==='Aporte'?index.filter(e=>e.kind==='Aporte').sort((a,b)=>b.count-a.count)[0]?.desc||'Aporte do mês':'Resgate';
   if(!words.length&&!r.desc)r.desc='';if(paid!==null)card={own:true,value:paid};
-  return {source,date:date||store.today,desc:r.desc,kind:r.kind,cat:r.cat,goalId:r.goalId,why:r.why,value:value===null?null:exCents(count>1&&per?value*count:value),installments:r.kind==='Despesa'?count:1,card:r.kind==='Despesa'?paid:''};
+  return {source,dated:!!own,date:date||store.today,desc:r.desc,kind:r.kind,cat:r.cat,goalId:r.goalId,why:r.why,value:value===null?null:exCents(count>1&&per?value*count:value),installments:r.kind==='Despesa'?count:1,card:r.kind==='Despesa'?paid:''};
  });
  // "…, 30 farmácia no Nubank": a single mention at the end or at the start covers the whole sentence.
  const said=items.filter(i=>i.card!==null&&i.kind==='Despesa'),all=said.length===1&&(items[0]===said[0]||items.at(-1)===said[0])?said[0].card:'';
- return items.map(i=>{i.card=i.kind==='Despesa'?(i.card===null?all:i.card)||'':'';i.invoiceMonth=i.card&&exDay(i.date)?smInvoice(i.date,closing):'';return smFinish(i,store);});
+ // The same for a single date said at the end: "cinema 60 e pipoca 30 ontem".
+ const dated=items.filter(i=>i.dated);if(dated.length===1&&items.at(-1)===dated[0])items.forEach(i=>i.date=dated[0].date);
+ return items.map(i=>{delete i.dated;i.card=i.kind==='Despesa'?(i.card===null?all:i.card)||'':'';i.invoiceMonth=i.card&&exDay(i.date)?smInvoice(i.date,closing):'';return smFinish(i,store);});
 }
 function smSameAs(item,store){return store.transactions.filter(x=>x.date===item.date&&exKey(smPlain(x.desc))===exKey(item.desc)&&exKind(x)===item.kind&&Math.round(x.value*100)===Math.round(item.value*100)).length;}
 function smExpand(item){
