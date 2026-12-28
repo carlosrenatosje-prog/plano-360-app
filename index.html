@@ -1356,6 +1356,7 @@ body:has(#undoBar:not([hidden])) #status{margin-bottom:84px}#catLimitCard{margin
 .limit-pick{display:grid;grid-template-columns:44px minmax(0,1fr) 112px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.limit-pick input[type=checkbox]{width:24px;height:24px;min-height:0;margin:10px}.limit-pick label{min-height:44px;display:grid;align-content:center;margin:0;cursor:pointer;font-size:15px;color:var(--text)}.limit-pick small{font-size:13px;color:var(--muted);font-weight:400;line-height:1.4}.limit-pick input:not([type=checkbox]){min-height:44px;width:100%;text-align:right}
 .home-limits{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;margin-bottom:14px;padding:14px 18px;border:1px solid var(--line);border-radius:20px;background:var(--panel-strong);color:var(--text);font:inherit;text-align:left;cursor:pointer}.home-limits[hidden]{display:none}.home-limits small,.home-limits em{display:block;font-size:13px;font-style:normal;color:var(--muted);line-height:1.45}.home-limits strong{font-size:20px}.home-limits>svg{width:19px;height:19px;color:var(--muted)}.home-limits[data-tone=warning] .limit-icon{color:var(--amber)}.home-limits[data-tone=negative] .limit-icon{color:var(--red)}
 .smart-cap{--cap:var(--green);display:grid;gap:7px;margin-top:10px;padding-top:11px;border-top:1px solid var(--line)}.smart-cap[hidden]{display:none}.smart-cap[data-tone=warning]{--cap:var(--amber)}.smart-cap[data-tone=negative]{--cap:var(--red)}.smart-cap strong{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cap)}.smart-cap strong svg{width:18px;height:18px;flex:none}.smart-cap .limit-bar{display:flex}.smart-cap .limit-bar i{flex:none;border-radius:0;background:var(--muted)}.smart-cap .limit-bar i+i{background:var(--cap)}.smart-cap small{font-size:12.5px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.bill-limits{--cap:var(--green);border:1px solid var(--line);border-radius:16px;background:var(--panel-soft);padding:14px;margin:14px 0}.bill-limits[data-tone=warning]{--cap:var(--amber)}.bill-limits[data-tone=negative]{--cap:var(--red)}.bill-limits-head{display:flex;align-items:center;gap:9px}.bill-limits-head p{margin:0;font-size:15px;font-weight:600;line-height:1.4;color:var(--text)}.bill-limits-head span{display:flex;flex:none;color:var(--cap)}.bill-limits-head svg{width:20px;height:20px}.bill-limit{margin-top:12px}.bill-limit strong{flex-wrap:wrap;justify-content:space-between;gap:2px 12px;color:var(--text)}.bill-limit strong span{overflow-wrap:anywhere;min-width:0}.bill-limit b{font-weight:600;color:var(--cap)}.bill-limits summary{font-size:13px;color:var(--muted);margin-top:6px}.bill-limit-note{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--muted)}
 
 #duesModal .modal-card{width:min(940px,100%);max-width:940px}.dues-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.dues-tabs button{min-height:74px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel-soft);color:var(--text);font:inherit;text-align:left;cursor:pointer;min-width:0}.dues-tabs button[aria-pressed=true]{border-color:var(--primary);background:var(--capital-bg)}.dues-tabs small{display:block;font-size:13px;color:var(--muted)}.dues-tabs b{font-size:19px;letter-spacing:-.3px;overflow-wrap:anywhere}
 .dues-board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}.dues-list h3{font-size:14px;color:var(--muted);margin:18px 0 4px}.due-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:66px;padding:10px 8px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}.due-row[aria-pressed=true]{background:var(--capital-bg);border-radius:12px}.due-body{display:grid;gap:2px;min-width:0}.due-body strong{font-size:15px;overflow-wrap:anywhere}.due-body small{font-size:13px;color:var(--muted);line-height:1.4}.due-row[data-when=late] .due-body small:first-of-type{color:var(--red)}.due-row b{font-size:15px;white-space:nowrap}
@@ -2192,6 +2193,7 @@ body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area
 <p class="entry-hint">Créditos, pagamentos e estornos ficam fora desta importação de despesas. Cada linha entra só nesta fatura: não gera parcelas futuras automaticamente.</p>
 <div class="form"><div class="full"><label for="billImportCategory">Categoria para os itens selecionados</label><select id="billImportCategory"></select></div></div>
 <div class="actions"><button class="btn" onclick="applyBillImportCategory()">Aplicar categoria</button><button class="btn" onclick="selectBillImport(true)">Selecionar válidos</button><button class="btn" onclick="selectBillImport(false)">Desmarcar todos</button></div>
+<div id="billLimits" class="bill-limits" hidden><div class="bill-limits-head"><span id="billLimitsIcon" aria-hidden="true"></span><p id="billLimitsHead" aria-live="polite"></p></div><div id="billLimitsList"></div></div>
 <p id="billImportTotals" class="notice" aria-live="polite"></p><div id="billImportRows" class="bill-import-rows"></div>
 <details><summary>Conferir conteúdo lido do arquivo</summary><p class="entry-hint">No PDF, confira também o original: a leitura pode não reconhecer todas as compras.</p><pre id="billImportRaw"></pre></details>
 
@@ -4263,14 +4265,22 @@ function renderBillImport(){
   $('billImportRows').querySelectorAll('[data-import-row]').forEach(el=>el.oninput=()=>{const r=billImport.rows[Number(el.dataset.importRow)];r[el.dataset.field]=el.dataset.field==='value'?importAmount(el.value):el.value;billImport.dirty=true;updateBillImportTotals();});
   updateBillImportTotals();
 }
+// Purchases that already arrived from the phone or a sentence are not repeated by the invoice.
+function billFresh(rows){
+  const hits=new Set(),taken=new Set(),known=billExisting().filter(t=>/^(sm|cap)-/.test(t.id));
+  rows.forEach(r=>{const hit=known.find(t=>!hits.has(t.id)&&Math.abs(t.value-r.value)<.011&&(t.installments>1||Math.abs(smDays(t.date,r.date))<=2));if(hit){hits.add(hit.id);taken.add(r);}});
+  return {fresh:rows.filter(r=>!taken.has(r)),taken};
+}
 function updateBillImportTotals(){
+  const readable=billImport.rows.filter(r=>!billImportIssue(r,false)),chosen=billFresh(readable.filter(r=>r.selected)),every=billFresh(readable).taken;
   let sumCents=0,selected=0,invalid=0,credits=0;
   billImport.rows.forEach((r,i)=>{
-    const issue=billImportIssue(r),same=billImportDuplicate(r,i);if(r.credit)credits++;
+    const issue=billImportIssue(r),known=(r.selected?chosen.taken:every).has(r),same=!known&&billImportDuplicate(r,i);if(r.credit)credits++;
     if(r.selected){selected++;if(issue)invalid++;else sumCents+=Math.round(r.value*100);}
-    $('bir-note-'+i).textContent=[issue,same?'Possível repetição: confira antes de incluir.':'',r.note,r.problem].filter(Boolean).join(' ');
+    $('bir-note-'+i).textContent=[issue,known?'Já lançada: não será repetida.':'',same?'Possível repetição: confira antes de incluir.':'',r.note,r.problem].filter(Boolean).join(' ');
   });
   $('billImportTotals').textContent=selected+' selecionado(s) · Despesas válidas: '+BRL.format(sumCents/100)+' · '+invalid+' pendência(s) nos selecionados · '+credits+' crédito(s)/resumo(s) excluído(s). Nada gravado na planilha.';
+  renderBillLimits(chosen);
 }
 function selectBillImport(all){billImport.rows.forEach((r,i)=>r.selected=all&&!billImportIssue(r,false)&&!billImportDuplicate(r,i)&&!r.problem);renderBillImport();}
 function applyBillImportCategory(){const cat=$('billImportCategory').value;if(!cat)return alert('Escolha a categoria para aplicar.');billImport.rows.filter(r=>r.selected&&!r.credit).forEach(r=>r.cat=cat);renderBillImport();}
@@ -4287,8 +4297,7 @@ function acceptBillImport(){
   if(selected.some(r=>billImportIssue(r)))return alert('Corrija as pendências de data, descrição, valor e categoria dos itens selecionados.');
   if(billDraft.items.length+selected.length>100)return alert('A revisão comporta 100 itens por envio. Selecione menos itens.');
   const items=selected.map(r=>({date:r.date,desc:r.desc.trim(),value:r.value,cat:r.cat,mode:'single',installment:0,installments:0}));
-  // Purchases that already arrived from the phone or a sentence are not repeated by the invoice.
-  const taken=new Set(),known=billExisting().filter(t=>/^(sm|cap)-/.test(t.id)),fresh=items.filter(r=>{const hit=known.find(t=>!taken.has(t.id)&&Math.abs(t.value-r.value)<.011&&(t.installments>1||Math.abs(smDays(t.date,r.date))<=2));if(hit)taken.add(hit.id);return !hit;}),loose=fresh.filter(r=>data.transactions.some(t=>!t.card&&exKind(t)==='Despesa'&&Math.abs(t.value-r.value)<.005&&Math.abs(smDays(t.date,r.date))<=1));
+  const {fresh,taken}=billFresh(items),loose=fresh.filter(r=>data.transactions.some(t=>!t.card&&exKind(t)==='Despesa'&&Math.abs(t.value-r.value)<.005&&Math.abs(smDays(t.date,r.date))<=1));
   items.splice(0,items.length,...fresh);
   try{if(items.length||billDraft.items.length)nubankSchedule({requestId:billDraft.requestId,invoiceMonth:$('billMonth').value,items:[...billDraft.items,...items]});}catch(e){return alert(e.message);}
   billDraft.items.push(...items);$('billDuplicates').checked=false;saveBillDraft();renderBill();clearBillImport();$('billImportStatus').textContent=items.length+' item(ns) no rascunho. Confira o total e use Salvar itens revisados para gravar.'+(taken.size?' '+taken.size+' já estavam lançados e não foram repetidos.':'')+(loose.length?' Confira se você já lançou sem marcar o cartão: '+loose.slice(0,4).map(r=>r.desc+' '+BRL.format(r.value)).join(', ')+'.':'');
@@ -4449,7 +4458,7 @@ $('autoRefreshEnabled').checked=safeGet('p360AutoRefresh')!=='off';
 window.addEventListener('focus',workflowAutoRefresh);document.addEventListener('visibilitychange',workflowAutoRefresh);
 $('workflowAnalytics').ontoggle=()=>{if($('workflowAnalytics').open)requestAnimationFrame(()=>Object.values(charts).forEach(c=>c.resize()));};
 
-const APP_BUILD='2026.12.28.14';
+const APP_BUILD='2026.12.28.15';
 const fastSections=['dashboard','insights','movimentos','orcamento','investimentos','metas','categorias'];
 let sectionDirty=new Set(fastSections),loadTiming=null;
 function renderActiveSection(section=document.querySelector('.section.active')?.id||'dashboard'){
@@ -4863,6 +4872,12 @@ function smLimitPreview(store,items){
   const before=rows.get(x.cat),spent=exCents(before+part),limit=limits.get(x.cat),left=exCents(limit-spent);rows.set(x.cat,spent);
   return {cat:x.cat,limit,before,part,spent,left,split:x.installments>1,tone:left<0?'negative':spent>=limit*.8?'warning':'positive'};
  });
+}
+// The same limits against a whole invoice: one line per category, the tightest first. The purchase date decides the month.
+function smLimitBatch(store,items){
+ const month=store.today.slice(0,7),now=items.filter(x=>x.date.slice(0,7)===month),away=items.filter(x=>x.date.slice(0,7)!==month),limits=smLimits(store).rows.filter(r=>r.limit),has=new Set(limits.map(r=>r.cat));
+ const rows=limits.map(r=>{const list=now.filter(x=>x.cat===r.cat),part=exSum(list),spent=exCents(r.spent+part);return {cat:r.cat,limit:r.limit,before:r.spent,part,count:list.length,spent,left:exCents(r.limit-spent),tone:spent>r.limit?'negative':spent>=r.limit*.8?'warning':'positive'};}).filter(r=>r.count).sort((a,b)=>b.spent/b.limit-a.spent/a.limit||a.cat.localeCompare(b.cat));
+ return {rows,limits:limits.length,free:now.filter(x=>!has.has(x.cat)).length,away:away.length,awayMonths:[...new Set(away.map(x=>x.date.slice(0,7)))]};
 }
 function smSteps(store,options={}){
  const today=store.today,month=today.slice(0,7),habits=smHabits(store),f=smForecast(store,habits),steps=[],add=(weight,id,tone,icon,title,text,button,action)=>steps.push({weight,id,tone,icon,title,text,button,action}),br=d=>d.split('-').reverse().join('/'),list=(rows,n=3)=>rows.slice(0,n).map(r=>r.desc).join(', ')+(rows.length>n?' e mais '+(rows.length-n):'');
@@ -5441,6 +5456,22 @@ function saveLimitSuggestions(){
 function limitNotice(items){
   const month=localToday().slice(0,7),cats=new Set(items.filter(x=>x.date?.slice(0,7)===month).map(x=>x.cat)),rows=smLimits(smartStore()).rows.filter(r=>r.limit&&cats.has(r.cat));if(!rows.length)return '';
   const r=rows[0];return '. '+(r.left<0?shortCategory(r.cat)+' passou '+BRL.format(-r.left)+' do limite':r.left===0?shortCategory(r.cat)+' chegou ao limite':'Restam '+BRL.format(r.left)+' em '+shortCategory(r.cat));
+}
+// Invoice being checked: what each limit becomes with the marked purchases, plus the ones already in the draft.
+function billLimitLine(r){
+  const full=Math.max(r.limit,r.spent);
+  return '<div class="smart-cap bill-limit" data-tone="'+r.tone+'"><strong><span>'+esc(shortCategory(r.cat))+'</span><b>'+(r.left<0?'Passa '+BRL.format(-r.left):r.left===0?'Usa todo o limite':'Restam '+BRL.format(r.left))+'</b></strong><span class="limit-bar" aria-hidden="true"><i style="width:'+r.before/full*100+'%"></i><i style="width:'+r.part/full*100+'%"></i></span><small>'+BRL.format(r.part)+' em '+r.count+(r.count>1?' compras':' compra')+' desta fatura · '+BRL.format(r.spent)+' de '+BRL.format(r.limit)+'</small></div>';
+}
+function renderBillLimits({fresh,taken}){
+  const box=$('billLimits'),head=$('billLimitsHead'),list=$('billLimitsList'),month=limitMonthName(),cats=new Set(data.categories.filter(c=>exKind(c)==='Despesa').map(c=>c.name)),ready=fresh.filter(r=>cats.has(r.cat)),pending=fresh.length-ready.length;let draft=[];
+  try{if(billDraft.items.length)draft=nubankSchedule({requestId:billDraft.requestId||'x',invoiceMonth:billImport.month,items:billDraft.items}).filter(x=>x.invoiceMonth===billImport.month);}catch(e){}
+  const l=smLimitBatch(smartStore(),[...draft,...ready]);box.hidden=!l.limits;if(box.hidden)return;
+  const over=l.rows.filter(r=>r.tone==='negative').length,near=l.rows.filter(r=>r.tone==='warning').length,some=fresh.length+taken.size+draft.length,open=list.querySelector('details')?.open;box.dataset.tone=over?'negative':near?'warning':'positive';
+  const text=!some?'Marque as compras para ver os limites de '+month:!l.rows.length?'Nenhum limite muda com as compras marcadas':over?over+(over>1?' categorias passam':' categoria passa')+' do limite'+(near?' e '+near+(near>1?' ficam perto':' fica perto'):''):near?near+(near>1?' categorias ficam':' categoria fica')+' perto do limite':'Tudo dentro do limite';
+  if(head.textContent!==text)head.textContent=text;$('billLimitsIcon').replaceChildren(lucide.createElement(lucide.icons[over?'TriangleAlert':'Gauge']));
+  const top=Math.max(3,over+near),rest=l.rows.slice(top),away=l.awayMonths.length===1?new Date(l.awayMonths[0]+'-15T12:00:00').toLocaleDateString('pt-BR',{month:'long'}):'outros meses',many=(n,one,more)=>n?n+(n>1?more:one):'';
+  const notes=[many(pending,' compra marcada ainda sem categoria fica fora da conta.',' compras marcadas ainda sem categoria ficam fora da conta.'),many(taken.size,' compra já está lançada e não conta de novo.',' compras já estão lançadas e não contam de novo.'),many(l.away,' compra é de '+away+' e não mexe nos limites de '+month+'.',' compras são de '+away+' e não mexem nos limites de '+month+'.'),many(l.free,' compra está em categoria sem limite.',' compras estão em categorias sem limite.')].filter(Boolean);
+  list.innerHTML=l.rows.slice(0,top).map(billLimitLine).join('')+(rest.length?'<details'+(open?' open':'')+'><summary>Mais '+rest.length+' dentro do limite</summary>'+rest.map(billLimitLine).join('')+'</details>':'')+(notes.length?'<p class="bill-limit-note">'+esc(notes.join(' '))+'</p>':'');
 }
 // Before saving: the same limit, inside each spending that is being typed. It informs and never blocks.
 function renderSmartCaps(all){
