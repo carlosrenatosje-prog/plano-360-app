@@ -1366,6 +1366,12 @@ body:has(#undoBar:not([hidden])) #status{margin-bottom:84px}#catLimitCard{margin
 body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area-inset-bottom))}body:has(#duesModal.open) #status{z-index:1201}
 @media(max-width:760px){.dues-board[data-open=true]~.modal-actions{display:none}body:has(#duesModal.open) .dues-board[data-open=true] .due-detail{margin-bottom:6px}}
 
+.home-forecast .forecast-open{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 16px;border:1px solid #ffffff33;border-radius:12px;background:#ffffff14;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.home-forecast .forecast-open svg{width:17px;height:17px}.calm-ui .home-forecast #forecastNote{display:block;line-height:1.5}
+.forecast-total{padding:4px 0 16px}.forecast-total small{display:block;font-size:14px;color:var(--muted)}.forecast-total strong{font-size:33px;line-height:1.2;letter-spacing:-.7px;color:var(--green);overflow-wrap:anywhere}.forecast-total[data-tone=negative] strong{color:var(--red)}
+.forecast-line,.forecast-part>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}.forecast-part>summary{cursor:pointer;list-style:none}.forecast-part>summary::-webkit-details-marker{display:none}.forecast-part>summary>span::after{content:"▾";display:inline-block;margin-left:7px;color:var(--muted);transition:transform .15s}.forecast-part:not([open])>summary>span::after{transform:rotate(-90deg)}.forecast-line small,.forecast-part>summary small{font-size:13px;color:var(--muted)}.forecast-line b,.forecast-part>summary b,.forecast-item b{white-space:nowrap;font-variant-numeric:tabular-nums}.forecast-after{font-weight:700}
+.forecast-item{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:56px;padding:8px 10px 8px 14px;margin-bottom:6px;border:0;border-radius:12px;background:var(--panel-soft);color:var(--text);font:inherit;text-align:left;cursor:pointer}.forecast-item span{min-width:0}.forecast-item strong{display:block;font-size:14.5px;overflow-wrap:anywhere}.forecast-item small{font-size:13px;color:var(--muted);line-height:1.4}.forecast-item b{font-size:14.5px}#forecastBody h3{font-size:14px;color:var(--muted);margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}#forecastBody .entry-hint{margin-top:14px}@media(prefers-reduced-motion:reduce){.forecast-part>summary>span::after{transition:none}}
+#forecastModal .modal-actions{bottom:-24px;padding-bottom:24px;margin-bottom:-24px}@media(max-width:760px){#forecastModal .modal-actions{bottom:-18px;padding-bottom:18px;margin-bottom:-18px}}
+
 /* FINANCE_STYLE_END */
 </style>
 </head>
@@ -1468,7 +1474,7 @@ body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area
  <span id="workflowBalanceState"></span>
  <span class="balance-health" id="balanceHealth"></span>
  <div class="home-in-out"><div class="income-tile"><span class="flow-symbol"><i data-lucide="arrow-down-left"></i></span><div><small>Receitas</small><b id="workflowIncome"></b></div></div><div class="expense-tile"><span class="flow-symbol"><i data-lucide="arrow-up-right"></i></span><div><small>Despesas</small><b id="workflowExpense"></b></div></div></div>
- <div class="home-forecast" id="homeForecast" hidden><div><small>Previsão para fechar o mês</small><b id="forecastValue"></b></div><div class="forecast-bar" aria-hidden="true"><i class="paid" id="forecastPaid"></i><i class="due" id="forecastDue"></i></div><small id="forecastNote"></small></div>
+ <div class="home-forecast" id="homeForecast" hidden><div><small>Previsão para fechar o mês</small><b id="forecastValue"></b></div><div class="forecast-bar" aria-hidden="true"><i class="paid" id="forecastPaid"></i><i class="due" id="forecastDue"></i></div><small id="forecastNote"></small><button type="button" class="forecast-open" onclick="openForecast()">Ver detalhes<i data-lucide="arrow-right"></i></button></div>
  <p id="workflowBalanceHint">Receitas menos despesas. Aportes separados.</p>
 </div>
 <nav class="home-actions" aria-label="Ações principais"><button class="primary" onclick="openDues()"><span class="action-symbol"><i data-lucide="calendar-check"></i></span><span>Contas<small>A pagar e a receber</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="openNubank()"><span class="action-symbol"><i data-lucide="credit-card"></i></span><span>Fatura<small>Cartão Nubank</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="nav('investimentos')"><span class="action-symbol"><i data-lucide="landmark"></i></span><span>Carteira<small>Seus investimentos</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="nav('metas')"><span class="action-symbol"><i data-lucide="target"></i></span><span>Metas<small>Acompanhar objetivos</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button></nav>
@@ -2181,6 +2187,9 @@ body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area
 <p id="xpStatus" class="notice" role="status" hidden></p><div id="xpPreview"></div>
 <div class="modal-actions"><button class="btn" onclick="closeModal('xpModal')">Cancelar</button><button class="btn primary" id="xpSave" onclick="saveXpImport()" disabled>Atualizar carteira</button></div></div></div>
 
+<div class="modal" id="forecastModal"><div class="modal-card"><div class="modal-head"><div><h2 id="forecastTitle">Previsão do mês</h2><p>De onde vem cada valor.</p></div><button class="close-btn" onclick="closeModal('forecastModal')" aria-label="Fechar">×</button></div>
+<div id="forecastBody"></div>
+<div class="modal-actions"><button class="btn" type="button" onclick="closeModal('forecastModal')">Fechar</button><button class="btn primary" type="button" onclick="closeModal('forecastModal');openDues()">Abrir Contas</button></div></div></div>
 <div class="modal" id="duesModal"><div class="modal-card"><div class="modal-head"><div><h2>Contas</h2><p>O que você tem a pagar e quem te deve.</p></div><button class="close-btn" onclick="closeModal('duesModal')" aria-label="Fechar">×</button></div>
 <div class="dues-tabs"><button type="button" data-dues-tab="pagar"><small>Tenho a pagar</small><b id="duesPayTotal"></b></button><button type="button" data-dues-tab="receber"><small>Tenho a receber</small><b id="duesReceiveTotal"></b></button></div>
 <div class="dues-board" id="duesBoard"><div class="dues-list" id="duesList"></div><div class="due-detail" id="dueDetail"></div></div>
@@ -4412,7 +4421,7 @@ $('autoRefreshEnabled').checked=safeGet('p360AutoRefresh')!=='off';
 window.addEventListener('focus',workflowAutoRefresh);document.addEventListener('visibilitychange',workflowAutoRefresh);
 $('workflowAnalytics').ontoggle=()=>{if($('workflowAnalytics').open)requestAnimationFrame(()=>Object.values(charts).forEach(c=>c.resize()));};
 
-const APP_BUILD='2026.12.28.8';
+const APP_BUILD='2026.12.28.9';
 const fastSections=['dashboard','insights','movimentos','orcamento','investimentos','metas','categorias'];
 let sectionDirty=new Set(fastSections),loadTiming=null;
 function renderActiveSection(section=document.querySelector('.section.active')?.id||'dashboard'){
@@ -4646,15 +4655,25 @@ function smHabits(store){
  const monthly=[],frequent=[];
  for(const [id,rows] of groups){
   rows.sort((a,b)=>a.date.localeCompare(b.date));const last=rows.at(-1),counts=past.map(m=>rows.filter(x=>x.date.slice(0,7)===m).length),present=counts.filter(Boolean).length,now=rows.filter(x=>x.date.slice(0,7)===month),base={id,kind:exKind(last),desc:last.desc,cat:last.cat,group:last.group,value:last.value,last:last.date};
-  if(!last.card&&present>=2&&(counts[0]||counts[1])&&counts.reduce((a,b)=>a+b,0)/present<=1.5){const days=rows.map(x=>Number(x.date.slice(8))).sort((a,b)=>a-b),day=days[Math.floor(days.length/2)],due=smMonthly(month+'-01',0).slice(0,8)+String(Math.min(day,new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5)),0)).getUTCDate())).padStart(2,'0');const noted=base.kind==='Despesa'?smDueNoted(store,last.desc,month):null;monthly.push({...base,day,due,noted,done:now.length>0||!!noted,fixed:rows.length>=2&&new Set(rows.slice(-3).map(x=>x.value)).size===1,automatic:auto.has(exKey(last.desc))});}
+  if(!last.card&&present>=2&&(counts[0]||counts[1])&&counts.reduce((a,b)=>a+b,0)/present<=1.5){const days=rows.map(x=>Number(x.date.slice(8))).sort((a,b)=>a-b),day=days[Math.floor(days.length/2)],due=smMonthly(month+'-01',0).slice(0,8)+String(Math.min(day,new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5)),0)).getUTCDate())).padStart(2,'0');const noted=['Despesa','Receita'].includes(base.kind)?smDueNoted(store,last.desc,month,base.kind==='Receita'?'receber':'pagar'):null;monthly.push({...base,day,due,noted,done:now.length>0||!!noted,fixed:rows.length>=2&&new Set(rows.slice(-3).map(x=>x.value)).size===1,automatic:auto.has(exKey(last.desc))});}
   else{const recent=rows.filter(x=>smDays(x.date,today)<=60);if(recent.length>=2)frequent.push({...base,count:recent.length});}
  }
  return {monthly:monthly.sort((a,b)=>a.day-b.day),frequent:frequent.sort((a,b)=>b.count-a.count||b.last.localeCompare(a.last)).slice(0,8)};
 }
+// One list explains the whole forecast: scheduled entries, usual ones still missing, automatic ones and notes with a
+// date up to this month. A receivable already late is left out, so the month does not count on uncertain money.
 function smForecast(store,habits=smHabits(store)){
- const month=store.today.slice(0,7),rows=store.transactions.filter(x=>x.date.slice(0,7)===month),total=(kind,future)=>exSum(rows.filter(x=>exKind(x)===kind&&(x.date>store.today)===future)),pending=habits.monthly.filter(h=>!h.automatic&&(h.noted?h.noted.left>0:!h.done)).map(h=>h.noted?{...h,value:h.noted.left}:h),planned=(store.recurrences||[]).filter(r=>r.active&&r.lastMonth!==month&&smMonthly(r.date,(Number(month.slice(0,4))-Number(r.date.slice(0,4)))*12+Number(month.slice(5))-Number(r.date.slice(5,7)))>store.today&&r.date.slice(0,7)<=month);
- const received=total('Receita',false),paid=total('Despesa',false),toReceive=exCents(total('Receita',true)+exSum(pending.filter(h=>h.kind==='Receita'))+exSum(planned.filter(r=>r.type==='Receita'))),toPay=exCents(total('Despesa',true)+exSum(pending.filter(h=>h.kind==='Despesa'))+exSum(planned.filter(r=>exKind(r)==='Despesa')));
- return {received,paid,toReceive,toPay,contribution:total('Aporte',false),balance:exCents(received+toReceive-paid-toPay),pending,planned};
+ const today=store.today,month=today.slice(0,7),rows=store.transactions.filter(x=>x.date.slice(0,7)===month),total=kind=>exSum(rows.filter(x=>exKind(x)===kind&&x.date<=today)),pending=habits.monthly.filter(h=>!h.automatic&&!h.done),planned=(store.recurrences||[]).filter(r=>r.active&&r.lastMonth!==month&&smMonthly(r.date,(Number(month.slice(0,4))-Number(r.date.slice(0,4)))*12+Number(month.slice(5))-Number(r.date.slice(5,7)))>today&&r.date.slice(0,7)<=month),lines=[],away=[];
+ rows.filter(x=>x.date>today&&['Receita','Despesa'].includes(exKind(x))).forEach(x=>lines.push({src:'dated',id:x.id,kind:exKind(x),name:x.desc,cat:x.cat,group:x.group,date:x.date,value:x.value}));
+ pending.filter(h=>['Receita','Despesa'].includes(h.kind)).forEach(h=>lines.push({src:'usual',id:h.id,kind:h.kind,name:h.desc,cat:h.cat,group:h.group,date:h.due,value:h.value,usual:true}));
+ planned.filter(r=>['Receita','Despesa'].includes(exKind(r))).forEach(r=>lines.push({src:'auto',id:r.id,kind:exKind(r),name:r.desc,cat:r.cat,group:r.group,date:smClamp(month,Number(r.date.slice(8))),value:r.value,usual:true}));
+ (store.dues||[]).forEach(d=>{
+  const value=smDueState(store,d).left,kind=SM_DUE_KINDS[d.kind];if(!value||d.date&&d.date.slice(0,7)>month)return;
+  const why=!d.date?'undated':planned.some(r=>exKind(r)===kind&&exKey(r.desc)===exKey(d.name))?'auto':kind==='Receita'&&d.date<today?'late':'';
+  if(why)away.push({id:d.id,kind,name:d.name,value,why});else lines.push({src:'note',id:d.id,kind,name:d.name,cat:d.cat||'',group:store.categories.find(c=>c.name===d.cat)?.group||'',date:d.date,value,usual:habits.monthly.some(h=>h.noted?.id===d.id)});
+ });
+ lines.sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name));const ahead=kind=>exSum(lines.filter(l=>l.kind===kind)),received=total('Receita'),paid=total('Despesa'),toReceive=ahead('Receita'),toPay=ahead('Despesa');
+ return {received,paid,toReceive,toPay,contribution:total('Aporte'),balance:exCents(received+toReceive-paid-toPay),pending,planned,lines,away};
 }
 function smGoalPace(store,g){
  const ids=new Set(g.receiptIds||[]),out=new Set(g.excludedReceiptIds||[]),term=exKey(g.keyword),rule=term||g.category||g.since,rows=store.transactions.filter(x=>x.type==='Receita'&&x.date<=store.today&&!out.has(x.id)&&(ids.has(x.id)||rule&&(!term||exKey(x.desc).includes(term))&&(!g.category||exKey(x.cat)===exKey(g.category))&&(!g.since||x.date>=g.since))).sort((a,b)=>a.date.localeCompare(b.date));
@@ -4670,7 +4689,7 @@ function smMissingLinks(store){
 const SM_DUE_KINDS={pagar:'Despesa',receber:'Receita'};
 function smDueState(store,d){const ids=new Set(d.payments||[]),rows=store.transactions.filter(x=>ids.has(x.id)),paid=exSum(rows);return {paid,left:Math.max(0,exCents(d.value-paid)),last:rows.map(x=>x.date).sort().at(-1)||''};}
 // A note about a usual bill takes its place in that month, so nothing is counted twice.
-function smDueNoted(store,desc,month){const d=(store.dues||[]).find(d=>d.kind==='pagar'&&d.date&&d.date.slice(0,7)===month&&exKey(d.name)===exKey(desc));return d?smDueState(store,d):null;}
+function smDueNoted(store,desc,month,kind='pagar'){const d=(store.dues||[]).find(d=>d.kind===kind&&d.date&&d.date.slice(0,7)===month&&exKey(d.name)===exKey(desc));return d?{id:d.id,...smDueState(store,d)}:null;}
 function smDueBoard(store){
  const today=store.today,month=today.slice(0,7),next=exOffset(month,1),near=smDate(today,7),rows=[],group=cat=>store.categories.find(c=>c.name===cat)?.group||'',add=r=>rows.push({paid:0,usual:0,last:'',ahead:false,group:group(r.cat),when:!r.left?'done':!r.date?'later':r.date<today?'late':r.date<=near?'soon':'later',...r});
  (store.dues||[]).forEach(d=>{const s=smDueState(store,d);if(s.left||s.last>=smDate(today,-30))add({id:'nota:'+d.id,ref:d.id,src:'note',kind:d.kind,name:d.name,cat:d.cat||'',date:d.date||'',total:d.value,...s});});
@@ -4712,7 +4731,7 @@ function smDues(text,store){
 // What is expected on each day: usual entries still missing, scheduled ones and goal deadlines.
 function smAgenda(store){
  const today=store.today,month=today.slice(0,7),out=new Map(),add=(date,x)=>out.set(date,[...(out.get(date)||[]),x]),clamp=smClamp;
- smHabits(store).monthly.filter(h=>!h.automatic).forEach(h=>{const x={type:'bill',desc:h.desc,kind:h.kind,cat:h.cat,group:h.group,value:h.value};if(!h.done)add(h.due,{...x,late:h.due<today});if(h.kind!=='Despesa'||!smDueNoted(store,h.desc,exOffset(month,1)))add(clamp(exOffset(month,1),h.day),{...x,late:false});});
+ smHabits(store).monthly.filter(h=>!h.automatic).forEach(h=>{const x={type:'bill',desc:h.desc,kind:h.kind,cat:h.cat,group:h.group,value:h.value};if(!h.done)add(h.due,{...x,late:h.due<today});if(!smDueNoted(store,h.desc,exOffset(month,1),h.kind==='Receita'?'receber':'pagar'))add(clamp(exOffset(month,1),h.day),{...x,late:false});});
  (store.dues||[]).forEach(d=>{const left=smDueState(store,d).left;if(left&&d.date)add(d.date,{type:'due',id:d.id,desc:d.name,kind:SM_DUE_KINDS[d.kind],cat:d.cat||'',group:store.categories.find(c=>c.name===d.cat)?.group||'',value:left,late:d.date<today});});
  (store.recurrences||[]).filter(r=>r.active).forEach(r=>[0,1].forEach(n=>{const m=exOffset(month,n),date=clamp(m,Number(r.date.slice(8)));if(date>today&&date>=r.date&&!(r.lastMonth>=m))add(date,{type:'auto',desc:r.desc,kind:exKind(r),cat:r.cat,group:r.group,value:r.value,late:false});}));
  // The invoice is a payment of purchases already counted on their own days: it is shown, never added up.
@@ -4726,9 +4745,9 @@ function smAgenda(store){
 // The week's limit is set on its first day, so it does not move while the week goes by.
 function smWeekLimit(store,options){
  const today=store.today,month=today.slice(0,7),first=month+'-01',last=smDate(exOffset(month,1)+'-01',-1),dow=new Date(today+'T12:00:00Z').getUTCDay(),monday=smDate(today,-((dow+6)%7)),from=monday<first?first:monday,sunday=smDate(monday,6),to=sunday>last?last:sunday;
- const habits=smHabits(store),f=smForecast(store,habits),income=options.income>0?options.income:exCents(f.received+f.toReceive);if(!(income>0))return null;
- const daily=x=>exKind(x)==='Despesa'&&options.groups.includes(x.group),usual=new Set(habits.monthly.filter(h=>h.kind==='Despesa').map(h=>exKey(h.desc))),bill=x=>x.installments>1||x.origin==='recurring'||x.date>today||!x.card&&usual.has(exKey(x.desc)),rows=store.transactions.filter(x=>x.date.slice(0,7)===month&&daily(x)),free=rows.filter(x=>!bill(x));
- const cap=exCents(income*options.share/100),committed=exCents(exSum(rows.filter(bill))+exSum(f.pending.filter(h=>h.kind==='Despesa'&&options.groups.includes(h.group)))+exSum(f.planned.filter(daily))),before=exSum(free.filter(x=>x.date<from)),spent=exSum(free.filter(x=>x.date>=from)),open=exCents(cap-committed-before),days=smDays(from,last)+1,limit=exCents(Math.max(0,open)*(smDays(from,to)+1)/days),left=exCents(limit-spent),remaining=smDays(today,to)+1;
+ const habits=smHabits(store),f=smForecast(store,habits),income=options.income>0?options.income:exCents(f.received+f.toReceive-exSum(f.lines.filter(l=>l.kind==='Receita'&&!l.usual))+exSum(f.lines.filter(l=>l.kind==='Receita'&&l.src==='dated')));if(!(income>0))return null;
+ const daily=x=>exKind(x)==='Despesa'&&options.groups.includes(x.group),usual=new Set(habits.monthly.filter(h=>h.kind==='Despesa').map(h=>exKey(h.desc))),paidNotes=new Set((store.dues||[]).flatMap(d=>d.payments||[])),bill=x=>x.installments>1||paidNotes.has(x.id)||x.origin==='recurring'||x.date>today||!x.card&&usual.has(exKey(x.desc)),rows=store.transactions.filter(x=>x.date.slice(0,7)===month&&daily(x)),free=rows.filter(x=>!bill(x));
+ const cap=exCents(income*options.share/100),committed=exCents(exSum(rows.filter(bill))+exSum(f.lines.filter(l=>l.kind==='Despesa'&&l.src!=='dated'&&options.groups.includes(l.group)))),before=exSum(free.filter(x=>x.date<from)),spent=exSum(free.filter(x=>x.date>=from)),open=exCents(cap-committed-before),days=smDays(from,last)+1,limit=exCents(Math.max(0,open)*(smDays(from,to)+1)/days),left=exCents(limit-spent),remaining=smDays(today,to)+1;
  return {from,to,income,cap,committed,before,open,limit,spent,left,remaining,perDay:exCents(Math.max(0,left)/remaining),turns:to<sunday};
 }
 // Weekly closing. Weeks go from Monday to Sunday; the one to close is the last that has ended (Sunday counts).
@@ -4768,7 +4787,7 @@ function smSteps(store,options={}){
   else if(left>=0&&left<=5)add(94,'vence-'+close.slice(0,7),'warning','credit-card','A fatura do Nubank vence '+(left?left>1?'em '+left+' dias':'amanhã':'hoje'),smMoney(last.total)+' em '+last.rows.length+(last.rows.length>1?' compras registradas.':' compra registrada.'),'Ver fatura',{type:'card',close});
   if(!card.saved)add(88,'cartao','progress','calendar-clock','Que dia vence a fatura do Nubank?','Informe uma vez e ela aparece na régua de dias, com o valor.','Informar',{type:'card',close:''});}
  const monday=smWeekStart(today);if(!smWeekClosing(store,monday)){const w=smWeek(store,monday);if(w.count||w.bills.length){const check=w.bills.length+w.repeated.length+(store.inbox||[]).length;add(90,'semana-'+monday,'progress','calendar-range','Feche a semana de '+smWeekLabel(monday),'Você gastou '+smMoney(w.spent)+'. '+(check?check+(check>1?' pontos':' ponto')+' para conferir.':'Nada pendente: é só confirmar.'),'Fechar semana',{type:'week'});}}
- const late=f.pending.filter(h=>!h.noted&&h.due<=today),coming=f.pending.filter(h=>!h.noted&&h.due>today);
+ const late=f.pending.filter(h=>h.due<=today),coming=f.pending.filter(h=>h.due>today);
  (store.dues||[]).map(d=>({d,left:smDueState(store,d).left})).filter(x=>x.left&&x.d.date&&x.d.date<=smDate(today,1)).sort((a,b)=>a.d.date.localeCompare(b.d.date)).slice(0,2).forEach(({d,left})=>{const over=d.date<today,pay=d.kind==='pagar';add(86,'conta-'+d.id+'-'+d.date,over?'negative':'warning',pay?'calendar-clock':'user-round',pay?d.name+(over?' venceu em '+br(d.date).slice(0,5):d.date===today?' vence hoje':' vence amanhã'):d.name+' combinou pagar '+(over?'em '+br(d.date).slice(0,5):d.date===today?'hoje':'amanhã'),(left<d.value?'Faltam '+smMoney(left)+' de '+smMoney(d.value):smMoney(left))+'. Registre tudo ou só uma parte.',pay?'Paguei':'Recebi',{type:'due',id:'nota:'+d.id});});
  if(late.length)add(85,'contas-'+month,'warning','calendar-check',late.length+(late.length>1?' lançamentos de todo mês não apareceram':' lançamento de todo mês não apareceu'),list(late)+'. Se já aconteceram, registre todos de uma vez.','Conferir',{type:'bills'});
  else if(coming.length)add(40,'proximas-'+month,'progress','calendar-clock','Ainda este mês: '+list(coming,2),'Somam '+smMoney(exSum(coming))+' e já entram na previsão do mês.','Ver',{type:'bills'});
@@ -5109,8 +5128,8 @@ function renderSmartHome(){
   if(!$('smartHomeChips'))return;const store=smartStore(),habits=smHabits(store),f=smForecast(store,habits),box=$('homeForecast'),current=$('storyMonth').value===localToday().slice(0,7);
   renderSmartChips($('smartHomeChips'),habits.frequent.slice(0,6));renderSteps();renderWeekLimit();
   const all=f.received+f.toReceive;box.hidden=!current||!(all+f.paid+f.toPay>0);if(box.hidden)return;
-  const base=Math.max(all,f.paid+f.toPay,1);$('forecastValue').textContent=BRL.format(f.balance);$('forecastPaid').style.width=f.paid/base*100+'%';$('forecastDue').style.width=f.toPay/base*100+'%';
-  $('forecastNote').textContent=[f.toReceive?'Ainda deve entrar '+BRL.format(f.toReceive):'',f.toPay?'ainda deve sair '+BRL.format(f.toPay):'',!f.toReceive&&!f.toPay?'Nada mais previsto pelo seu histórico':''].filter(Boolean).join(' · ')+'. Antes de aportes.';
+  const base=Math.max(all,f.paid+f.toPay,1),notes=f.lines.filter(l=>l.src==='note').length;$('forecastValue').textContent=BRL.format(f.balance);$('forecastPaid').style.width=f.paid/base*100+'%';$('forecastDue').style.width=f.toPay/base*100+'%';
+  $('forecastNote').textContent=[f.toReceive?'Ainda deve entrar '+BRL.format(f.toReceive):'',f.toPay?'ainda deve sair '+BRL.format(f.toPay):'',!f.toReceive&&!f.toPay?'Nada mais previsto este mês':''].filter(Boolean).join(' · ')+'. '+(notes?'Inclui '+(notes>1?notes+' contas anotadas':'1 conta anotada')+'. ':'')+'Antes de aportes.';
 }
 const calmHomeBase=renderCalmHome;renderCalmHome=function(){calmHomeBase();renderSmartHome();};
 
@@ -5123,7 +5142,7 @@ function renderWeekLimit(){
   $('limitLabel').textContent=over?'Passou do limite da semana':'Livre para gastar até '+limitUntil(w);$('limitValue').textContent=BRL.format(Math.abs(w.left));
   $('limitNote').textContent=w.open<=0?'O dia a dia deste mês já está todo comprometido.':over?'O limite era '+BRL.format(w.limit)+'.':w.remaining>1?'Cerca de '+BRL.format(w.perDay)+' por dia.':'De um limite de '+BRL.format(w.limit)+'.';$('limitBar').style.width=used+'%';
   const line=(t,v,s='')=>'<div class="week-cat"><span>'+esc(t)+(s?'<small>'+esc(s)+'</small>':'')+'</span><b>'+(v<0?'− ':'')+BRL.format(Math.abs(v))+'</b></div>';
-  $('limitMath').innerHTML=line('Receita do mês',w.income,'o que entrou e costuma entrar, ou o valor que você informou')+line('Parte do dia a dia',w.cap,Math.round(w.cap/w.income*100)+'% do seu plano: '+consumptionGroups.join(', '))+line('Contas do mês e parcelas',-w.committed,'pagas ou ainda a vencer')+line('Já gasto antes desta semana',-w.before)+line('Limite desta semana',w.limit,'o que sobra, dividido pelos dias até o fim do mês')+line('Gasto nesta semana',-w.spent);
+  $('limitMath').innerHTML=line('Receita do mês',w.income,'o que entrou e costuma entrar, ou o valor que você informou')+line('Parte do dia a dia',w.cap,Math.round(w.cap/w.income*100)+'% do seu plano: '+consumptionGroups.join(', '))+line('Contas do mês e parcelas',-w.committed,'pagas, anotadas ou ainda a vencer')+line('Já gasto antes desta semana',-w.before)+line('Limite desta semana',w.limit,'o que sobra, dividido pelos dias até o fim do mês')+line('Gasto nesta semana',-w.spent);
 }
 function adjustWeekIncome(){$('period').value='all';openMonthSettings();}
 
@@ -5366,7 +5385,7 @@ function renderDues(){
 function renderDueDetail(r){
   const box=$('dueDetail');if(!r){box.innerHTML='<p class="due-empty">Toque em uma linha para registrar o pagamento.</p>';return;}
   const w=dueWords(r),cats=smartCats(SM_DUE_KINDS[r.kind]),known=cats.some(c=>c.name===r.cat),note=r.src==='note';
-  const about=r.src==='invoice'?'As compras já contaram no dia de cada uma. Aqui é só o lembrete do vencimento.':r.src==='goal'?'Vem da sua meta de recebimento. O que você registrar aqui conta nela.':r.src==='habit'?'Vem do seu histórico'+(r.ahead?', já do próximo mês.':'.'):'Anotado por você. O saldo só muda quando você registrar.';
+  const about=r.src==='invoice'?'As compras já contaram no dia de cada uma. Aqui é só o lembrete do vencimento.':r.src==='goal'?'Vem da sua meta de recebimento. O que você registrar aqui conta nela.':r.src==='habit'?'Vem do seu histórico'+(r.ahead?', já do próximo mês.':'.'):'Anotado por você. O saldo só muda quando você registrar.'+(!r.left?'':!r.date?' Sem data, fica fora da previsão do mês.':r.kind==='receber'&&r.when==='late'?' Como passou da data, fica fora da previsão até você combinar outra.':'');
   box.innerHTML='<button type="button" class="btn due-back" data-due-back><i data-lucide="arrow-left"></i>Voltar</button><small>'+esc([r.cat?shortCategory(r.cat):'',dueWhen(r)].filter(Boolean).join(' · '))+'</small><strong class="due-name">'+esc(r.name)+'</strong><p class="due-left">'+(r.left?w.left+' '+BRL.format(r.left):w.done+' '+BRL.format(r.total))+'</p><p class="entry-hint">'+(r.paid&&r.left?w.done+' '+BRL.format(r.paid)+' de '+BRL.format(r.total)+'. ':'')+about+'</p>'
     +(r.src==='invoice'||!r.left?'':'<label for="dueAmount">'+w.ask+'</label><input id="dueAmount" inputmode="decimal" value="'+smartNumber(r.usual&&r.usual<r.left?r.usual:r.left)+'"><input type="range" id="dueRange" min="0" max="'+Math.ceil(r.left)+'" step="1" aria-label="Ajustar o valor"><div class="due-quick"><button type="button" class="btn" data-due-part="2">Metade</button><button type="button" class="btn" data-due-part="1">Tudo</button></div>'
       +'<label class="check-label" id="dueRestLine" hidden><input type="checkbox" id="dueRest"><span id="dueRestText"></span></label>'
@@ -5413,6 +5432,31 @@ $('duesModal').addEventListener('click',e=>{
   else if('dueInvoice' in d){const close=dueRow().ref;closeModal('duesModal');openInvoice(close);}else if('dueGoal' in d){const id=dueRow().ref;closeModal('duesModal');nav('metas');openGoal(id);}
 });
 $('duesModal').addEventListener('input',e=>{if(e.target.id==='dueAmount')showDueAmount();else if(e.target.id==='dueRange'){const r=dueRow();setDueAmount(Math.min(r.left,Number(e.target.value)));}});
+
+// The month forecast, line by line: what already happened, what is still expected and what was left out.
+function forecastWhen(l){
+  const day=dayShort(l.date),late=l.date<localToday();
+  return l.src==='note'?(l.kind==='Receita'?'combinado para '+day:(late?'venceu em ':'vence em ')+day)+' · anotado em Contas':l.src==='usual'?(late?'costuma ser dia '+Number(l.date.slice(8))+' e ainda não apareceu':'costuma ser em '+day):l.src==='auto'?(l.kind==='Receita'?'entra':'sai')+' sozinho em '+day:'já lançado para '+day;
+}
+function forecastSection(title,total,sign,lines){
+  const rows=lines.map(l=>'<button type="button" class="forecast-item" '+(l.src==='note'?'data-forecast-due="'+esc(l.id)+'"':l.src==='dated'?'data-forecast-tx="'+esc(l.id)+'"':l.src==='usual'&&l.kind==='Despesa'?'data-forecast-usual="'+esc(l.id)+'"':'data-forecast-month="'+l.src+'"')+'><span><strong>'+esc(l.name)+'</strong><small>'+esc(forecastWhen(l))+'</small></span><b>'+BRL.format(l.value)+'</b></button>').join('');
+  const head='<span>'+title+(lines.length?' <small>'+lines.length+(lines.length>1?' itens':' item')+'</small>':'')+'</span><b>'+(total?sign+' ':'')+BRL.format(total)+'</b>';
+  return lines.length?'<details class="forecast-part"'+(lines.length<=6?' open':'')+'><summary>'+head+'</summary>'+rows+'</details>':'<div class="forecast-line">'+head+'</div>';
+}
+function openForecast(){renderForecast();openModal('forecastModal');}
+function renderForecast(){
+  const f=smForecast(smartStore()),line=(t,v,sign)=>'<div class="forecast-line"><span>'+t+'</span><b>'+(v?sign+' ':'')+BRL.format(v)+'</b></div>',after=exCents(f.balance-f.contribution),why={undated:'sem data combinada',late:'já passou da data combinada',auto:'já conta como lançamento automático'};
+  $('forecastTitle').textContent='Previsão de '+limitMonthName();
+  $('forecastBody').innerHTML='<div class="forecast-total" data-tone="'+(f.balance<0?'negative':'positive')+'"><small>'+(f.balance<0?'Deve faltar no fim do mês':'Deve sobrar no fim do mês')+'</small><strong>'+BRL.format(Math.abs(f.balance))+'</strong></div>'
+    +line('Já entrou',f.received,'+')+forecastSection('Ainda deve entrar',f.toReceive,'+',f.lines.filter(l=>l.kind==='Receita'))+line('Já saiu',f.paid,'−')+forecastSection('Ainda deve sair',f.toPay,'−',f.lines.filter(l=>l.kind==='Despesa'))
+    +(f.contribution?line('Aportes já feitos',f.contribution,'−')+'<div class="forecast-line forecast-after"><span>'+(after<0?'Falta depois dos aportes':'Sobra depois dos aportes')+'</span><b>'+BRL.format(Math.abs(after))+'</b></div>':'')
+    +(f.away.length?'<h3>Fora desta previsão</h3>'+f.away.map(a=>'<button type="button" class="forecast-item" data-forecast-due="'+esc(a.id)+'"><span><strong>'+esc(a.name)+'</strong><small>'+why[a.why]+(a.why==='auto'?'':' · toque para '+(a.why==='undated'?'pôr uma data':'combinar outra'))+'</small></span><b>'+BRL.format(a.value)+'</b></button>').join(''):'')
+    +'<p class="entry-hint">Usa o que está lançado, o que costuma se repetir e o que você anotou em Contas. Gastos novos do dia a dia ainda vão diminuir este valor, e o saldo do banco não entra aqui.</p>';
+}
+$('forecastBody').addEventListener('click',e=>{
+  const d=e.target.closest('.forecast-item')?.dataset;if(!d)return;closeModal('forecastModal');
+  if(d.forecastDue)openDues('nota:'+d.forecastDue);else if(d.forecastTx)openTx(d.forecastTx);else if(d.forecastUsual)openDues('mes:'+localToday().slice(0,7)+d.forecastUsual);else if(d.forecastMonth==='auto')nav('movimentos');else openMonthlyBills();
+});
 
 // Access: the password is turned into a key on the device; only that key is sent.
 const AUTH_ITER=600000;let authToken=safeGet('p360Sessao','')||sessionGet(),authMode='entrar',authInfo=null,authBusy=false;
