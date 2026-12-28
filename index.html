@@ -1378,6 +1378,15 @@ body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area
 .turn-item{padding:12px 14px;margin-bottom:8px;border-radius:14px;background:var(--panel-soft)}.turn-row{display:flex;justify-content:space-between;gap:14px;align-items:center}.turn-row>span{min-width:0}.turn-row strong{display:block;font-size:15px;overflow-wrap:anywhere}.turn-row small{font-size:13px;color:var(--muted);line-height:1.4}.turn-row b{white-space:nowrap;font-variant-numeric:tabular-nums}.turn-ask{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.turn-ask .btn{min-height:44px;padding:0 13px;font-size:14px}.turn-ask .btn[aria-pressed=true]{border-color:var(--primary);background:var(--capital-bg);color:var(--text);font-weight:700}.turn-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.turn-more label{font-size:13px;color:var(--muted)}.calm-ui .turn-more input,.calm-ui .turn-more select{display:block;width:100%;min-height:44px;margin-top:4px;font-size:16px}
 #turnModal .modal-actions{bottom:-24px;padding-bottom:24px;margin-bottom:-24px}@media(max-width:760px){#turnModal .modal-actions{bottom:-18px;padding-bottom:18px;margin-bottom:-18px}.turn-card{grid-template-columns:auto minmax(0,1fr)}.turn-card>div:last-child{grid-column:1/-1}.turn-card>div:last-child .primary{flex:1;justify-content:center;text-align:center}}
 
+.year-card{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin-top:12px;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:var(--panel-strong);color:var(--text);font:inherit;text-align:left;cursor:pointer}.year-card[hidden]{display:none}.year-card svg{flex:none;width:22px;height:22px;color:var(--primary)}.year-card span{flex:1;min-width:0}.year-card strong{display:block;font-size:16px}.year-card small{font-size:13.5px;color:var(--muted)}.year-card svg:last-child{width:18px;height:18px;color:var(--muted)}
+.year-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.year-pick[hidden]{display:none}.year-pick .btn{min-width:76px;justify-content:center}.year-pick .btn[aria-pressed=true]{background:var(--capital-bg);border-color:var(--primary);color:var(--text);font-weight:700}
+.year-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px}.year-cards>div{padding:12px 14px;border-radius:14px;background:var(--panel-soft)}.year-cards small{display:block;font-size:13px;color:var(--muted)}.year-cards b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}#yearBody h3{font-size:16px;margin:24px 0 8px}#yearBody .entry-hint{margin:10px 0 0}
+.year-legend{display:flex;gap:16px;font-size:13px;color:var(--muted)}.year-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.year-legend .in,.year-bars .in{background:var(--green)}.year-legend .out,.year-bars .out{background:var(--primary)}
+.year-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:8px}.year-bars button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:8px 0 6px;border:0;border-radius:10px;background:none;color:var(--muted);font:inherit;cursor:pointer}.year-bars button[aria-pressed=true]{background:var(--panel-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--primary)}.year-bars span{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;height:128px}.year-bars i{display:block;width:32%;max-width:14px;border-radius:4px 4px 0 0}.year-bars em{width:50%;height:2px;background:var(--line-strong)}.year-bars small{font-size:12px}.year-month{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--panel-soft);font-size:14.5px;line-height:1.5}
+.year-row{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:42px;font-size:15px}.year-row>span{min-width:0;overflow-wrap:anywhere}.year-row small{font-size:13px;color:var(--muted)}.year-row .year-about{display:block}.year-row b{text-align:right;font-variant-numeric:tabular-nums}.year-track{height:6px;margin-bottom:6px;border-radius:3px;background:var(--panel-soft)}.year-track i{display:block;height:6px;border-radius:3px;background:var(--primary)}.year-track[data-others] i{background:var(--muted)}
+#yearModal .modal-actions{bottom:-24px;padding-bottom:24px;margin-bottom:-24px}#yearPrint{display:none}@media(max-width:760px){#yearModal .modal-actions{bottom:-18px;padding-bottom:18px;margin-bottom:-18px}}@media(max-width:560px){#yearBody .year-cards{grid-template-columns:1fr 1fr}#yearBody .year-cards>div{padding:12px}#yearBody .year-cards>div:last-child{grid-column:1/-1}}@media(max-width:400px){#yearBody .year-cards b{font-size:16px;letter-spacing:-.3px}.year-bars small{font-size:12px;letter-spacing:-.4px}}
+@media print{body:has(#yearModal.open){background:#fff!important}body:has(#yearModal.open)>*{display:none!important}body:has(#yearModal.open)>#yearPrint{--text:#1d1930;--muted:#5d5870;--line:#ddd9e8;--panel-soft:#f3f1f8;--green:#0b7a55;--red:#b3261e;--primary:#6a4ce2;display:block!important;color:#1d1930;font-size:13px;print-color-adjust:exact;-webkit-print-color-adjust:exact}#yearPrint h1{font-size:24px;margin:0}#yearPrint h2{font-size:16px;margin:16px 0 6px}#yearPrint p{margin:2px 0 8px;color:var(--muted)}#yearPrint table{width:100%;border-collapse:collapse}#yearPrint th,#yearPrint td{padding:5px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}#yearPrint th:first-child,#yearPrint td:first-child{text-align:left}#yearPrint .year-row{min-height:26px;font-size:13px;break-inside:avoid}#yearPrint .forecast-total{padding-bottom:8px}#yearPrint .forecast-total strong{font-size:28px}@page{margin:14mm}}
+
 /* FINANCE_STYLE_END */
 </style>
 </head>
@@ -1496,6 +1505,7 @@ body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area
 </section>
 <section class="chapter" id="chapterLong"><header class="chapter-head"><span class="chapter-node"><i data-lucide="sprout"></i></span><div><h2 tabindex="-1">Longo prazo</h2><small>Patrimônio e metas</small></div></header>
 <button class="home-wealth" onclick="nav('investimentos')"><span class="wealth-heading"><i data-lucide="layers"></i><small>Patrimônio na carteira</small></span><svg class="wealth-art" viewBox="0 0 160 125" fill="none" aria-hidden="true" focusable="false"><ellipse cx="84" cy="111" rx="61" ry="9" fill="#8471CE" fill-opacity=".12"/><path d="M97 95V47" stroke="#469B86" stroke-width="4" stroke-linecap="round"/><path d="M96 71c-24 0-34-14-31-31 21-1 34 10 31 31Z" fill="#73C7AD"/><path d="M98 55c-1-24 10-36 29-35 1 21-8 35-29 35Z" fill="#A3E3C7"/><path d="m78 83 7 25h24l7-25H78Z" fill="#A299E3"/><path d="M32 89h44v17H32z" fill="#E9B65C"/><ellipse cx="54" cy="106" rx="22" ry="7" fill="#D39C47"/><ellipse cx="54" cy="89" rx="22" ry="7" fill="#FFE2A4"/><path d="M28 75h44v16H28z" fill="#E9B65C"/><ellipse cx="50" cy="91" rx="22" ry="7" fill="#D39C47"/><ellipse cx="50" cy="75" rx="22" ry="7" fill="#FFE2A4"/><path d="M34 61h44v15H34z" fill="#E9B65C"/><ellipse cx="56" cy="76" rx="22" ry="7" fill="#D39C47"/><ellipse cx="56" cy="61" rx="22" ry="7" fill="#FFE9BA"/><path d="m28 25 2-6 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#A299E3"/></svg><strong id="workflowWealth"></strong><span id="workflowWealthHint"></span><span class="home-open">Explorar carteira <i data-lucide="arrow-right"></i></span></button>
+<button type="button" class="year-card" id="yearCard" onclick="openYear()" hidden><i data-lucide="chart-column"></i><span><strong id="yearCardTitle"></strong><small id="yearCardText"></small></span><i data-lucide="chevron-right"></i></button>
 <details class="home-fold" id="homeFollowup"><summary><span class="fold-icon"><i data-lucide="flag"></i></span>Metas e conferência</summary><div class="home-followup"><article><div class="card-head"><h3>Metas</h3><button class="btn" onclick="nav('metas')">Abrir metas</button></div><p class="entry-hint" id="workflowGoalsCount"></p><div id="overviewGoals" class="overview-goals"></div></article><article id="monthlyReviewCard"><h3>Conferência opcional</h3><div id="monthlyReviewSummary"></div><button class="btn" onclick="openMonthReview()">Abrir conferência</button></article></div></details>
 </section>
 </div>
@@ -2195,6 +2205,9 @@ body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area
 <p id="xpStatus" class="notice" role="status" hidden></p><div id="xpPreview"></div>
 <div class="modal-actions"><button class="btn" onclick="closeModal('xpModal')">Cancelar</button><button class="btn primary" id="xpSave" onclick="saveXpImport()" disabled>Atualizar carteira</button></div></div></div>
 
+<div class="modal" id="yearModal"><div class="modal-card"><div class="modal-head"><div><h2 id="yearTitle">Resumo do ano</h2><p id="yearSub"></p></div><button class="close-btn" onclick="closeModal('yearModal')" aria-label="Fechar">×</button></div>
+<div class="year-pick" id="yearPick" role="group" aria-label="Escolha o ano" hidden></div><div id="yearBody"></div>
+<div class="modal-actions"><button class="btn" type="button" onclick="closeModal('yearModal')">Fechar</button><button class="btn primary" type="button" onclick="printYear()">Salvar em PDF</button></div></div></div>
 <div class="modal" id="turnModal"><div class="modal-card"><div class="modal-head"><div><h2>Virada do mês</h2><p id="turnSub"></p></div><button class="close-btn" onclick="closeModal('turnModal')" aria-label="Fechar">×</button></div>
 <div id="turnBody"></div>
 <div class="modal-actions"><button class="btn" type="button" onclick="closeModal('turnModal')">Agora não</button><button class="btn primary" type="button" id="turnSave" onclick="saveTurn()">Concluir a virada</button></div></div></div>
@@ -4433,7 +4446,7 @@ $('autoRefreshEnabled').checked=safeGet('p360AutoRefresh')!=='off';
 window.addEventListener('focus',workflowAutoRefresh);document.addEventListener('visibilitychange',workflowAutoRefresh);
 $('workflowAnalytics').ontoggle=()=>{if($('workflowAnalytics').open)requestAnimationFrame(()=>Object.values(charts).forEach(c=>c.resize()));};
 
-const APP_BUILD='2026.12.28.11';
+const APP_BUILD='2026.12.28.12';
 const fastSections=['dashboard','insights','movimentos','orcamento','investimentos','metas','categorias'];
 let sectionDirty=new Set(fastSections),loadTiming=null;
 function renderActiveSection(section=document.querySelector('.section.active')?.id||'dashboard'){
@@ -4700,6 +4713,17 @@ function smNextMonth(store,habits=smHabits(store)){
  const bills=new Set(habits.monthly.filter(h=>h.kind==='Despesa').map(h=>exKey(h.desc))),paid=new Set((store.dues||[]).flatMap(d=>d.payments||[])),spent=store.transactions.filter(x=>exKind(x)==='Despesa'),past=[1,2,3].map(n=>exOffset(month,-n)).filter(m=>spent.some(x=>x.date.slice(0,7)===m)),usual=past.length?exCents(exSum(spent.filter(x=>past.includes(x.date.slice(0,7))&&!(x.installments>1)&&x.origin!=='recurring'&&!paid.has(x.id)&&(x.card||!bills.has(exKey(x.desc)))))/past.length):0;
  const income=exSum(lines.filter(l=>l.kind==='Receita')),committed=exSum(lines.filter(l=>l.kind==='Despesa')),free=exCents(income-committed);
  return {month:next,days,income,committed,free,perDay:exCents(Math.max(0,free)/days),usual,months:past.length,after:exCents(free-usual),lines,away};
+}
+// The year, month by month. Only what already happened counts. Averages use whole months that have income and expenses.
+function smYears(store){return [...new Set(store.transactions.filter(x=>exDay(x.date)&&x.date<=store.today).map(x=>Number(x.date.slice(0,4))))].sort((a,b)=>a-b);}
+function smYear(store,year,alone=false){
+ const today=store.today,now=today.slice(0,7),ended=smClamp(now,31)===today,rows=store.transactions.filter(x=>exDay(x.date)&&x.date<=today&&Number(x.date.slice(0,4))===year),total=(list,kind)=>exSum(list.filter(x=>exKind(x)===kind));
+ const months=Array.from({length:12},(_,i)=>{const month=exOffset(year+'-01',i),list=rows.filter(x=>x.date.slice(0,7)===month),received=total(list,'Receita'),spent=total(list,'Despesa'),open=month===now&&!ended;return {month,count:list.length,received,spent,left:exCents(received-spent),invested:total(list,'Aporte'),future:month>now,open,full:received>0&&spent>0&&!open};});
+ const received=total(rows,'Receita'),spent=total(rows,'Despesa'),full=months.filter(m=>m.full),average=full.length?exCents(exSum(full,m=>m.spent)/full.length):0,pick=better=>full.length>1?full.reduce((a,m)=>better(m,a)?m:a):null,by=new Map();
+ rows.filter(x=>exKind(x)==='Despesa').forEach(x=>{const k=x.cat||'Sem categoria';by.set(k,exCents((by.get(k)||0)+x.value));});
+ const all=[...by].map(([cat,value])=>({cat,value,share:value/spent*100})).sort((a,b)=>b.value-a.value||a.cat.localeCompare(b.cat)),rest=all.slice(5),cats=rest.length>1?all.slice(0,5).concat({others:rest.length,value:exSum(rest),share:exSum(rest)/spent*100}):all;
+ const before=alone?null:smYear(store,year-1,true),best=pick((m,a)=>m.left>a.left);
+ return {year,current:year===Number(today.slice(0,4))&&today.slice(5)!=='12-31',months,received,spent,left:exCents(received-spent),invested:total(rows,'Aporte'),withdrawn:total(rows,'Resgate'),full:full.length,average,best:best&&best.left>0?best:null,worst:pick((m,a)=>m.spent>a.spent),cats,versus:before&&before.full>1&&full.length>1?{average:before.average,delta:exCents(average-before.average)}:null};
 }
 // The turn of the month: how the last one closed, what stayed open in it and the usual bills of the new one.
 function smMonthTurn(store){
@@ -5161,13 +5185,14 @@ function renderSteps(){
   if(!$('homeSteps'))return;const store=smartStore(),steps=smSteps(store,{hidden:stepsHidden(),cadence:Number($('assetCadence').value)||15});
   if(!isDemo&&data.capture&&!data.capture.ativa&&!(stepsHidden().iphone>=localToday()))steps.splice(1,0,{id:'iphone',tone:'progress',icon:'smartphone',title:'Deixe o iPhone lançar por você',text:'Cada compra no Apple Pay entra aqui sozinha. Leva uns 5 minutos para ligar, uma vez só.',button:'Ligar',action:{type:'phone'}});
   const turn=$('turnCard').hidden&&Number(store.today.slice(8))<=20?smMonthTurn(store):null;if(turn?.ready&&!turn.closing&&!(stepsHidden()['virada-'+turn.month]>=store.today))steps.unshift({id:'virada-'+turn.month,tone:'progress',icon:'calendar-check',title:'Vire o mês',text:'Veja como '+monthLabel(-1).toLowerCase()+' fechou, resolva o que ficou pendente e anote as contas de '+monthLabel().toLowerCase()+'.',button:'Virar o mês',action:{type:'turn'}});
+  const year=yearStep(store);if(year)steps.splice(2,0,year);
   const shown=stepsOpen?steps:steps.slice(0,3);$('homeSteps').hidden=!steps.length;
   $('stepList').innerHTML=shown.map((s,i)=>'<article class="step-card" data-tone="'+s.tone+'"><span class="step-icon"><i data-lucide="'+s.icon+'"></i></span><button type="button" class="step-later" data-step-later="'+i+'" aria-label="Agora não: '+esc(s.title)+'" title="Agora não">×</button><strong>'+esc(s.title)+'</strong><p>'+esc(s.text)+'</p><button type="button" class="btn" data-step="'+i+'">'+esc(s.button)+'</button></article>').join('');
   $('stepsMore').hidden=steps.length<=3;$('stepsMore').textContent=stepsOpen?'Mostrar menos':'Ver mais '+(steps.length-3);$('stepsMore').onclick=()=>{stepsOpen=!stepsOpen;renderSteps();refreshIcons();};
   $('stepList').onclick=e=>{const go=e.target.closest('[data-step]'),later=e.target.closest('[data-step-later]');if(go)runStep(shown[go.dataset.step].action);else if(later){const h=Object.fromEntries(Object.entries(stepsHidden()).filter(([,d])=>d>=localToday()));h[shown[later.dataset.stepLater].id]=smDate(localToday(),7);safeSet('p360StepsHidden',JSON.stringify(h));renderSteps();refreshIcons();}};
 }
 async function runStep(a){
-  if(a.type==='week')openWeek();else if(a.type==='turn')openTurn();else if(a.type==='inbox')openInbox();else if(a.type==='bills')openMonthlyBills();else if(a.type==='xp')openXpImport();else if(a.type==='phone')openPhone();else if(a.type==='nav')nav(a.to);else if(a.type==='text')openSmart(a.text);else if(a.type==='receive')receiveGoal(a.goalId);else if(a.type==='goal'){nav('metas');openGoal(a.goalId);}
+  if(a.type==='week')openWeek();else if(a.type==='turn')openTurn();else if(a.type==='year')openYear(a.year);else if(a.type==='inbox')openInbox();else if(a.type==='bills')openMonthlyBills();else if(a.type==='xp')openXpImport();else if(a.type==='phone')openPhone();else if(a.type==='nav')nav(a.to);else if(a.type==='text')openSmart(a.text);else if(a.type==='receive')receiveGoal(a.goalId);else if(a.type==='goal'){nav('metas');openGoal(a.goalId);}
   else if(a.type==='invoice')startInvoice(a.month);
   else if(a.type==='due')openDues(a.id);else if(a.type==='card')openInvoice(a.close);else if(a.type==='limit'){nav('orcamento');openLimit(a.cat);}else if(a.type==='limits'){nav('orcamento');openLimitSuggestions();}
   else if(a.type==='category')showLedger(a.cat);
@@ -5175,7 +5200,7 @@ async function runStep(a){
 }
 function renderSmartHome(){
   if(!$('smartHomeChips'))return;const store=smartStore(),habits=smHabits(store),f=smForecast(store,habits),box=$('homeForecast'),current=$('storyMonth').value===localToday().slice(0,7);
-  renderSmartChips($('smartHomeChips'),habits.frequent.slice(0,6));renderTurnCard(current);renderSteps();renderWeekLimit();renderNextCard(current);
+  renderSmartChips($('smartHomeChips'),habits.frequent.slice(0,6));renderTurnCard(current);renderYearCard();renderSteps();renderWeekLimit();renderNextCard(current);
   const all=f.received+f.toReceive;box.hidden=!current||!(all+f.paid+f.toPay>0);if(box.hidden)return;
   const base=Math.max(all,f.paid+f.toPay,1),notes=f.lines.filter(l=>l.src==='note').length;$('forecastValue').textContent=BRL.format(f.balance);$('forecastPaid').style.width=f.paid/base*100+'%';$('forecastDue').style.width=f.toPay/base*100+'%';
   const note=[f.toReceive?'Ainda deve entrar '+BRL.format(f.toReceive):'',f.toPay?'ainda deve sair '+BRL.format(f.toPay):'',!f.toReceive&&!f.toPay?'Nada mais previsto este mês':''].filter(Boolean).join(' · ');$('forecastNote').textContent=note[0].toUpperCase()+note.slice(1)+'. '+(notes?'Inclui '+(notes>1?notes+' contas anotadas':'1 conta anotada')+'. ':'')+'Antes de aportes.';
@@ -5598,6 +5623,58 @@ function demoTurn(fn,o,s){
     s.monthTurns=s.monthTurns.filter(t=>t.month!==o.month).concat({month:o.month,requestId:o.requestId,undo:{entries:ids,created:plan.notes.map(n=>n.id),before}});
   }else{const t=s.monthTurns.find(t=>t.requestId===o.requestId);undone=t.undo.entries;demoSmart('undoSmartBatch',{ids:undone},s);const back=new Set([...t.undo.created,...t.undo.before.map(d=>d.id)]);s.dues=s.dues.filter(d=>!back.has(d.id)).concat(t.undo.before);s.monthTurns=s.monthTurns.filter(x=>x!==t);}
   return copy({transactions:s.transactions,goals:s.goals,dues:s.dues,monthTurns:s.monthTurns,undone});
+}
+
+// The year in one window. It only reads: nothing here writes to the sheet.
+let yearShown=0,yearMonth=0,yearTitle='';
+const yearName=m=>SM_MONTHS_LABEL[Number(m.slice(5))-1],yearCap=s=>s[0].toUpperCase()+s.slice(1);
+// In January the year that has just ended is the interesting one.
+function yearDefault(store=smartStore()){const years=smYears(store),y=Number(store.today.slice(0,4));return store.today.slice(5,7)==='01'&&years.includes(y-1)?y-1:years.at(-1)||0;}
+function yearSpan(y){
+  const used=y.months.filter(m=>m.count),a=used[0],b=used.at(-1),run=used.length===y.months.indexOf(b)-y.months.indexOf(a)+1;
+  return (used.length===12&&!y.current?'Os doze meses do ano':used.length===1?'Só '+yearName(a.month)+' tem lançamentos':run?'De '+yearName(a.month)+' a '+yearName(b.month)+', os meses com lançamentos':used.length+' meses com lançamentos')+(y.current?', até '+dayShort(localToday()):'')+'.';
+}
+function yearMonthText(m){
+  const name=yearCap(yearName(m.month));if(m.future)return name+' ainda não chegou.';if(!m.count)return name+': sem lançamentos no app.';
+  const inv=m.invested?' Investido: '+BRL.format(m.invested)+'.':'',now=m.open?' até hoje':'';if(!m.received&&!m.spent)return name+now+': sem receitas nem gastos.'+inv;
+  if(!m.received)return name+now+': só gastos lançados, '+BRL.format(m.spent)+'. Fica fora da média.'+inv;return name+now+': entrou '+BRL.format(m.received)+', saiu '+BRL.format(m.spent)+', '+(m.left<0?'faltou ':'sobrou ')+BRL.format(Math.abs(m.left))+'.'+inv;
+}
+function yearHighlights(y){
+  const rows=[],put=(a,b)=>rows.push('<div class="year-row"><span>'+a+'</span><b>'+b+'</b></div>');
+  if(y.best)put('Mês em que mais sobrou',yearCap(yearName(y.best.month))+', '+BRL.format(y.best.left));if(y.worst)put('Mês com mais gastos',yearCap(yearName(y.worst.month))+', '+BRL.format(y.worst.spent));
+  if(y.average)put('Gasto médio por mês <small class="year-about">'+(y.full>1?y.full+' meses completos':'1 mês completo')+'</small>',BRL.format(y.average));
+  if(y.versus)put('Comparado com a média de '+(y.year-1),Math.abs(y.versus.delta)<1?'Praticamente igual':BRL.format(Math.abs(y.versus.delta))+(y.versus.delta<0?' a menos':' a mais')+' por mês');
+  return rows.join('');
+}
+function yearHead(y){return '<div class="forecast-total" data-tone="'+(y.left<0?'negative':'positive')+'"><small>'+(y.left<0?'Faltou':'Sobrou')+(y.current?' até agora':' no ano')+'</small><strong>'+BRL.format(Math.abs(y.left))+'</strong></div><div class="year-cards"><div><small>Entrou</small><b>'+BRL.format(y.received)+'</b></div><div><small>Saiu</small><b>'+BRL.format(y.spent)+'</b></div><div><small>Investido</small><b>'+BRL.format(y.invested)+'</b></div></div>'+(y.withdrawn?'<p class="entry-hint">Também houve '+BRL.format(y.withdrawn)+' em resgates. Aportes e resgates não entram na conta do que sobrou.</p>':'');}
+function yearCats(y){return y.cats.map(c=>'<div class="year-row"><span>'+esc(c.others?'Outras '+c.others+' categorias':shortCategory(c.cat))+' <small>'+(c.share<1?'menos de 1':Math.round(c.share))+'%</small></span><b>'+BRL.format(c.value)+'</b></div><div class="year-track" aria-hidden="true"'+(c.others?' data-others':'')+'><i style="width:'+Math.min(100,Math.max(1,Math.round(c.value/y.cats[0].value*100)))+'%"></i></div>').join('');}
+function openYear(year){
+  const store=smartStore();yearShown=year||yearDefault(store);if(!yearShown)return toast('Ainda não há lançamentos para resumir.');yearMonth=-1;renderYear();openModal('yearModal');
+  safeSet('p360StepsHidden',JSON.stringify({...stepsHidden(),['ano-'+yearShown]:(yearShown+1)+'-01-31'}));renderSteps();refreshIcons();
+}
+function renderYear(){
+  const store=smartStore(),years=smYears(store),y=smYear(store,yearShown),max=Math.max(1,...y.months.map(m=>Math.max(m.received,m.spent))),bar=(v,c)=>'<i class="'+c+'" style="height:'+(v?Math.max(2,Math.round(v/max*100)):0)+'%"></i>';if(yearMonth<0)yearMonth=y.months.findLastIndex(m=>m.count);
+  $('yearSub').textContent=yearSpan(y);$('yearPick').hidden=years.length<2;$('yearPick').innerHTML=years.map(n=>'<button type="button" class="btn" data-year="'+n+'" aria-pressed="'+(n===yearShown)+'">'+n+'</button>').join('');$('yearTitle').textContent='Resumo de '+yearShown;
+  $('yearBody').innerHTML=yearHead(y)+'<h3>Mês a mês</h3><div class="year-legend"><span><i class="in"></i>Entrou</span><span><i class="out"></i>Saiu</span></div><div class="year-bars">'+y.months.map((m,i)=>'<button type="button" data-year-month="'+i+'" aria-pressed="'+(i===yearMonth)+'" aria-label="'+esc(yearMonthText(m))+'"><span>'+(m.count?bar(m.received,'in')+bar(m.spent,'out'):'<em></em>')+'</span><small aria-hidden="true">'+yearName(m.month).slice(0,3)+'</small></button>').join('')+'</div><p id="yearMonthText" class="year-month" aria-live="polite" aria-atomic="true">'+esc(yearMonthText(y.months[yearMonth]))+'</p>'
+    +(y.cats.length?'<h3>Onde mais pesou</h3>'+yearCats(y):'')+(yearHighlights(y)?'<h3>O que chamou atenção</h3>'+yearHighlights(y):'')+(y.current&&y.full<2?'<p class="entry-hint">Com dois meses completos aparecem o melhor mês e o de mais gastos.</p>':'');
+}
+$('yearModal').addEventListener('click',e=>{
+  const year=e.target.closest('[data-year]'),month=e.target.closest('[data-year-month]');
+  if(year){yearShown=Number(year.dataset.year);yearMonth=-1;renderYear();$('yearPick').querySelector('[aria-pressed=true]').focus();}
+  else if(month){yearMonth=Number(month.dataset.yearMonth);document.querySelectorAll('[data-year-month]').forEach(b=>b.setAttribute('aria-pressed',String(b===month)));$('yearMonthText').textContent=yearMonthText(smYear(smartStore(),yearShown).months[yearMonth]);}
+});
+// The printed page is a light copy with the values of each month written out.
+function yearPaper(){
+  if(!$('yearModal').classList.contains('open'))return;const y=smYear(smartStore(),yearShown),box=$('yearPrint')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'yearPrint'}));
+  box.innerHTML='<h1>Resumo de '+yearShown+'</h1><p>'+esc(yearSpan(y))+' Plano 360, '+dateBR(localToday())+'.</p>'+yearHead(y)+'<h2>Mês a mês</h2><table><thead><tr><th>Mês</th><th>Entrou</th><th>Saiu</th><th>Sobrou ou faltou</th><th>Investido</th></tr></thead><tbody>'+y.months.filter(m=>m.count).map(m=>'<tr><td>'+yearCap(yearName(m.month))+(m.open?' (até hoje)':'')+'</td>'+[m.received,m.spent,m.left,m.invested].map(v=>'<td>'+BRL.format(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(y.cats.length?'<h2>Onde mais pesou</h2>'+yearCats(y):'')+(yearHighlights(y)?'<h2>O que chamou atenção</h2>'+yearHighlights(y):'');
+}
+function printYear(){yearPaper();yearTitle=document.title;document.title='Resumo de '+yearShown+' - Plano 360';window.print();}
+addEventListener('beforeprint',yearPaper);addEventListener('afterprint',()=>{if(yearTitle)document.title=yearTitle;yearTitle='';});
+function renderYearCard(){const store=smartStore(),year=yearDefault(store),box=$('yearCard');box.hidden=!year;if(!year)return;const y=smYear(store,year);$('yearCardTitle').textContent='Resumo de '+year;$('yearCardText').textContent=(y.left<0?'Faltou ':'Sobrou ')+BRL.format(Math.abs(y.left))+(y.current?' até agora':' no ano');}
+// From December 20th to January 31st the summary is also offered in the next steps, until it is opened.
+function yearStep(store){
+  const day=store.today.slice(5),year=yearDefault(store),wanted=Number(store.today.slice(0,4))-(day<'02'?1:0);if(!(day>='12-20'||day<'02')||year!==wanted||stepsHidden()['ano-'+year]>=store.today)return null;
+  return {id:'ano-'+year,tone:'progress',icon:'chart-column',title:'Veja como foi o seu '+year,text:'O que entrou, saiu e foi investido, mês a mês, e onde o dinheiro mais pesou.',button:'Ver o ano',action:{type:'year',year}};
 }
 
 // Access: the password is turned into a key on the device; only that key is sent.
