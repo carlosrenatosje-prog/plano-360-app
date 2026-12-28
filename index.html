@@ -1355,6 +1355,7 @@ body:has(#undoBar:not([hidden])) #status{margin-bottom:84px}#catLimitCard{margin
 #catLimitGroup{font-size:14px;color:var(--muted)}#catLimitName{font-size:18px;display:block}#catLimitLeft{display:block;font-size:30px;line-height:1.2;margin:10px 0 4px;color:var(--green);overflow-wrap:anywhere}#catLimitLeft[data-tone=neutral]{color:var(--text)}#catLimitRange{width:100%;min-height:44px;accent-color:var(--primary);padding:0;border:0;background:none}.cat-limit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.cat-limit-actions .btn{min-height:44px;flex:1 1 200px}
 .limit-pick{display:grid;grid-template-columns:44px minmax(0,1fr) 112px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.limit-pick input[type=checkbox]{width:24px;height:24px;min-height:0;margin:10px}.limit-pick label{min-height:44px;display:grid;align-content:center;margin:0;cursor:pointer;font-size:15px;color:var(--text)}.limit-pick small{font-size:13px;color:var(--muted);font-weight:400;line-height:1.4}.limit-pick input:not([type=checkbox]){min-height:44px;width:100%;text-align:right}
 .home-limits{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;margin-bottom:14px;padding:14px 18px;border:1px solid var(--line);border-radius:20px;background:var(--panel-strong);color:var(--text);font:inherit;text-align:left;cursor:pointer}.home-limits[hidden]{display:none}.home-limits small,.home-limits em{display:block;font-size:13px;font-style:normal;color:var(--muted);line-height:1.45}.home-limits strong{font-size:20px}.home-limits>svg{width:19px;height:19px;color:var(--muted)}.home-limits[data-tone=warning] .limit-icon{color:var(--amber)}.home-limits[data-tone=negative] .limit-icon{color:var(--red)}
+.smart-cap{--cap:var(--green);display:grid;gap:7px;margin-top:10px;padding-top:11px;border-top:1px solid var(--line)}.smart-cap[hidden]{display:none}.smart-cap[data-tone=warning]{--cap:var(--amber)}.smart-cap[data-tone=negative]{--cap:var(--red)}.smart-cap strong{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cap)}.smart-cap strong svg{width:18px;height:18px;flex:none}.smart-cap .limit-bar{display:flex}.smart-cap .limit-bar i{flex:none;border-radius:0;background:var(--muted)}.smart-cap .limit-bar i+i{background:var(--cap)}.smart-cap small{font-size:12.5px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 
 #duesModal .modal-card{width:min(940px,100%);max-width:940px}.dues-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.dues-tabs button{min-height:74px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel-soft);color:var(--text);font:inherit;text-align:left;cursor:pointer;min-width:0}.dues-tabs button[aria-pressed=true]{border-color:var(--primary);background:var(--capital-bg)}.dues-tabs small{display:block;font-size:13px;color:var(--muted)}.dues-tabs b{font-size:19px;letter-spacing:-.3px;overflow-wrap:anywhere}
 .dues-board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}.dues-list h3{font-size:14px;color:var(--muted);margin:18px 0 4px}.due-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:66px;padding:10px 8px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}.due-row[aria-pressed=true]{background:var(--capital-bg);border-radius:12px}.due-body{display:grid;gap:2px;min-width:0}.due-body strong{font-size:15px;overflow-wrap:anywhere}.due-body small{font-size:13px;color:var(--muted);line-height:1.4}.due-row[data-when=late] .due-body small:first-of-type{color:var(--red)}.due-row b{font-size:15px;white-space:nowrap}
@@ -4448,7 +4449,7 @@ $('autoRefreshEnabled').checked=safeGet('p360AutoRefresh')!=='off';
 window.addEventListener('focus',workflowAutoRefresh);document.addEventListener('visibilitychange',workflowAutoRefresh);
 $('workflowAnalytics').ontoggle=()=>{if($('workflowAnalytics').open)requestAnimationFrame(()=>Object.values(charts).forEach(c=>c.resize()));};
 
-const APP_BUILD='2026.12.28.13';
+const APP_BUILD='2026.12.28.14';
 const fastSections=['dashboard','insights','movimentos','orcamento','investimentos','metas','categorias'];
 let sectionDirty=new Set(fastSections),loadTiming=null;
 function renderActiveSection(section=document.querySelector('.section.active')?.id||'dashboard'){
@@ -4852,6 +4853,17 @@ function smLimits(store){
  }).sort((a,b)=>(b.limit>0)-(a.limit>0)||(a.limit?b.spent/b.limit-a.spent/a.limit:0)||b.spent-a.spent||b.average-a.average||a.cat.localeCompare(b.cat));
  const on=rows.filter(r=>r.limit),limit=exSum(on,r=>r.limit),spent=exSum(on,r=>r.spent);return {rows,months:months.length,limit,spent,left:exCents(limit-spent),used:percent(spent,limit),tone:tone(spent,limit)};
 }
+// What each spending still being typed does to the limit of its category this month. One entry after the other: the
+// second already counts the first. Only what falls in this month counts, so a purchase in parts weighs one part.
+function smLimitPreview(store,items){
+ const month=store.today.slice(0,7),rows=new Map(smLimits(store).rows.filter(r=>r.limit).map(r=>[r.cat,r.spent])),limits=new Map(smValidLimits(store.limits).map(l=>[l.cat,l.value]));
+ return items.map(x=>{
+  if(!x||x.problem||x.kind!=='Despesa'||!rows.has(x.cat))return null;
+  const part=exSum(smExpand({...x,id:x.id||'x'}).filter(t=>t.date.slice(0,7)===month));if(!part)return null;
+  const before=rows.get(x.cat),spent=exCents(before+part),limit=limits.get(x.cat),left=exCents(limit-spent);rows.set(x.cat,spent);
+  return {cat:x.cat,limit,before,part,spent,left,split:x.installments>1,tone:left<0?'negative':spent>=limit*.8?'warning':'positive'};
+ });
+}
 function smSteps(store,options={}){
  const today=store.today,month=today.slice(0,7),habits=smHabits(store),f=smForecast(store,habits),steps=[],add=(weight,id,tone,icon,title,text,button,action)=>steps.push({weight,id,tone,icon,title,text,button,action}),br=d=>d.split('-').reverse().join('/'),list=(rows,n=3)=>rows.slice(0,n).map(r=>r.desc).join(', ')+(rows.length>n?' e mais '+(rows.length-n):'');
  if(store.inbox?.length)add(100,'inbox','progress','inbox',store.inbox.length+(store.inbox.length>1?' compras chegaram':' compra chegou')+' do celular','Só falta escolher a categoria. Da próxima vez o app já reconhece.','Resolver',{type:'inbox'});
@@ -5105,13 +5117,14 @@ function smartHtml(x,i){
     +'<details class="smart-more"'+(x.problem||x.open?' open':'')+'><summary>'+esc(x.problem?'Detalhes':smartSummary(x))+'<b>Ajustar</b></summary><div class="smart-tags"><select data-smart="kind" '+label('Tipo')+'>'+smartOptions([['Despesa','Gasto'],['Receita','Recebi'],['Aporte','Aporte'],['Resgate','Resgate']],x.kind)+'</select><select data-smart="cat" '+label('Categoria')+'>'+smartOptions(cats.map(c=>[c.name,shortCategory(c.name)]),x.cat,'Categoria…')+'</select><input type="date" data-smart="date" max="'+localToday()+'" value="'+esc(x.date)+'" '+label('Data')+'>'
     +(x.kind==='Despesa'?'<select data-smart="card" '+label('Pagamento')+'>'+smartOptions([['','Pix, débito ou dinheiro'],['Nubank','Cartão Nubank']],x.card)+'</select><select data-smart="installments" '+label('Parcelas')+'>'+smartOptions([...new Set([1,2,3,4,5,6,7,8,9,10,11,12,18,24,x.installments])].sort((a,b)=>a-b).map(n=>[String(n),n===1?'À vista':n+'x']),String(x.installments))+'</select>':'')
     +(x.kind==='Receita'&&goals.length?'<select data-smart="goalId" '+label('Meta')+'>'+smartOptions(goals.map(g=>[g.id,'Meta: '+g.name]),x.goalId,'Sem meta')+'</select>':'')+'</div></details>'
-    +'<p class="smart-note'+(x.problem||same?' warn':'')+'">'+esc([x.problem,same?'Já existe um igual neste dia. Salve só se for outro.':'',x.installments>1&&x.value>0?x.installments+' parcelas de '+BRL.format(smExpand({...x,id:'x'})[0].value)+', total '+BRL.format(x.value)+'.':'',x.card&&x.invoiceMonth?'Fatura de '+SM_MONTHS_LABEL[Number(x.invoiceMonth.slice(5))-1]+'.':''].filter(Boolean).join(' '))+'</p></article>';
+    +(x.kind==='Despesa'?'<div class="smart-cap" hidden></div>':'')+'<p class="smart-note'+(x.problem||same?' warn':'')+'">'+esc([x.problem,same?'Já existe um igual neste dia. Salve só se for outro.':'',x.installments>1&&x.value>0?x.installments+' parcelas de '+BRL.format(smExpand({...x,id:'x'})[0].value)+', total '+BRL.format(x.value)+'.':'',x.card&&x.invoiceMonth?'Fatura de '+SM_MONTHS_LABEL[Number(x.invoiceMonth.slice(5))-1]+'.':''].filter(Boolean).join(' '))+'</p></article>';
 }
 function renderSmart(){
   const all=smartAll(),total=all.length+smartDues.length,bad=[...all,...smartDues].filter(x=>x.problem).length;$('smartItems').innerHTML=all.map(smartHtml).join('')+smartDues.map(dueDraftHtml).join('');$('smartExamples').hidden=total>0;
   renderSmartLimit(all);$('smartSave').disabled=smartBusy||!total||bad>0;$('smartSave').textContent=bad?'Falta '+(bad>1?'completar '+bad:'um detalhe'):!all.length&&total?'Anotar'+(total>1?' '+total:''):smartDues.length?'Salvar tudo':all.length>1?'Salvar '+all.length+' lançamentos':'Salvar';
 }
 function renderSmartLimit(all){
+  renderSmartCaps(all);
   const ready=all.filter(x=>!x.problem&&x.kind==='Despesa'&&!data.transactions.some(t=>t.id===x.id)),box=$('smartLimit'),before=ready.length?weekLimit():null,after=before&&weekLimit(ready.flatMap(x=>smExpand({...x,id:x.id||'x'})));
   box.hidden=!after||after.left===before.left;if(box.hidden)return;box.dataset.tone=after.left<0?'warning':'positive';box.textContent=after.left<0?'Com isso, você passa '+BRL.format(-after.left)+' do limite da semana.':'Depois disso, ficam '+BRL.format(after.left)+' livres até '+limitUntil(after)+'.';
 }
@@ -5429,6 +5442,16 @@ function limitNotice(items){
   const month=localToday().slice(0,7),cats=new Set(items.filter(x=>x.date?.slice(0,7)===month).map(x=>x.cat)),rows=smLimits(smartStore()).rows.filter(r=>r.limit&&cats.has(r.cat));if(!rows.length)return '';
   const r=rows[0];return '. '+(r.left<0?shortCategory(r.cat)+' passou '+BRL.format(-r.left)+' do limite':r.left===0?shortCategory(r.cat)+' chegou ao limite':'Restam '+BRL.format(r.left)+' em '+shortCategory(r.cat));
 }
+// Before saving: the same limit, inside each spending that is being typed. It informs and never blocks.
+function renderSmartCaps(all){
+  const saved=new Set(data.transactions.map(t=>t.id)),list=smLimitPreview(smartStore(),all.map(x=>saved.has(x.id)?null:x));
+  $('smartItems').querySelectorAll('.smart-cap').forEach(box=>{
+    const r=list[Number(box.closest('[data-index]').dataset.index)];box.hidden=!r;if(!r)return box.replaceChildren();const full=Math.max(r.limit,r.spent);box.dataset.tone=r.tone;
+    box.innerHTML='<strong><span>'+(r.left<0?'Passa '+BRL.format(-r.left)+' do limite':r.left===0?'Usa todo o limite':'Depois deste, restam '+BRL.format(r.left))+'</span></strong><span class="limit-bar" aria-hidden="true"><i style="width:'+Math.min(100,r.before/full*100)+'%"></i><i style="width:'+r.part/full*100+'%"></i></span><small>'+esc(shortCategory(r.cat))+' em '+esc(limitMonthName())+': '+BRL.format(r.spent)+' de '+BRL.format(r.limit)+(r.split?'. Só a parcela de '+BRL.format(r.part)+' conta neste mês.':'')+'</small>';
+    box.firstChild.prepend(lucide.createElement(lucide.icons[r.left<0?'TriangleAlert':'Gauge'],{'aria-hidden':'true'}));
+  });
+}
+$('smartItems').addEventListener('input',e=>{if(e.target.dataset.smart!=='value')return;const i=Number(e.target.closest('[data-index]').dataset.index);renderSmartLimit(smartAll().map((x,n)=>n===i?smFinish({...x,value:smNumber(e.target.value)},smartStore()):x));});
 $('catLimitCard').addEventListener('click',e=>{const b=e.target.closest('[data-limit-cat]');if(b)openLimit(b.dataset.limitCat);});
 $('catLimitRange').addEventListener('input',e=>setLimitValue(Number(e.target.value)));
 $('catLimitValue').addEventListener('input',e=>setLimitValue(smNumber(e.target.value)||0,true));
