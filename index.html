@@ -1313,6 +1313,10 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
 .week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 8px}.week-days button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:74px;padding:9px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel-soft);color:var(--text);cursor:pointer;min-width:0}.week-days small{font-size:11px;color:var(--muted)}.week-days b{font-size:15px}.week-days span{font-size:11px;color:var(--muted);white-space:nowrap}.week-days [data-empty=true]{border-style:dashed;border-color:var(--primary);background:transparent}.week-days [data-empty=true] span{color:var(--primary);font-size:15px;line-height:1;font-weight:700}
 #weekBody h3{font-size:15px;margin:20px 0 6px}.week-point{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px;margin-top:12px;border-radius:16px;background:var(--warn-bg)}.week-point svg{width:19px;height:19px;color:var(--amber)}.week-point strong{display:block;font-size:14px;overflow-wrap:anywhere}.week-point small{font-size:12px;color:var(--muted)}.week-point .btn{min-height:44px}.week-cat{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}.week-cat small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.week-cat b{font-variant-numeric:tabular-nums;white-space:nowrap}#weekBody .notice{margin-top:16px}
 #weekModal .modal-actions{bottom:-24px;padding-bottom:24px;margin-bottom:-24px}@media(max-width:760px){#weekModal .modal-actions{bottom:-16px;padding-bottom:16px;margin-bottom:-16px}.week-days{gap:4px}.week-total>strong{font-size:30px}}
+/* Free amount this week */
+.limit-card{margin-bottom:18px;padding:16px 20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(110deg,var(--gain-bg),var(--panel-strong) 70%)}.limit-card[data-tone=warning]{background:linear-gradient(110deg,var(--warn-bg),var(--panel-strong) 70%)}.limit-card[data-tone=negative]{background:linear-gradient(110deg,var(--loss-bg),var(--panel-strong) 70%)}.limit-card>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;cursor:pointer;list-style:none;min-height:44px}.limit-card>summary::-webkit-details-marker{display:none}
+.limit-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:var(--panel-strong);border:1px solid var(--line);color:var(--green)}.limit-card[data-tone=warning] .limit-icon{color:var(--amber)}.limit-card[data-tone=negative] .limit-icon{color:var(--red)}.limit-icon svg{width:21px;height:21px}.limit-text small{display:block;font-size:13px;color:var(--muted)}.limit-text strong{font-size:25px;letter-spacing:-.7px;font-variant-numeric:tabular-nums;margin-right:10px}.limit-text em{font-style:normal;font-size:13px;color:var(--muted)}.limit-more{font-size:13px;color:var(--primary);font-weight:600}.limit-card[open] .limit-more{visibility:hidden}
+.limit-bar{grid-column:1/-1;height:7px;border-radius:7px;background:var(--line);overflow:hidden}.limit-bar i{display:block;height:100%;border-radius:7px;background:var(--green)}.limit-card[data-tone=warning] .limit-bar i{background:var(--amber)}.limit-card[data-tone=negative] .limit-bar i{background:var(--red)}#limitMath{margin:12px 0}.smart-limit{margin:0 0 6px;padding:12px 15px;border-radius:14px;font-size:13.5px;background:var(--gain-bg)}.smart-limit[data-tone=warning]{background:var(--warn-bg)}@media(max-width:760px){.limit-card{padding:14px 15px}.limit-text strong{display:block;margin:1px 0}}
 
 /* FINANCE_STYLE_END */
 </style>
@@ -1402,6 +1406,7 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
     <section id="dashboard" class="section active"><!-- WORKFLOW_OVERVIEW_START -->
 <div class="home-period"><div class="home-intro"><span class="home-dot"></span><span>Seu dinheiro, com clareza</span></div><label class="sr-only" for="storyMonth">Mês do resumo</label><select id="storyMonth" onchange="renderMonthlyStory()"></select></div>
 <section class="smart-home" aria-label="Lançar agora"><button type="button" class="smart-launch" onclick="openSmart()"><span class="smart-orb"><i data-lucide="sparkles"></i></span><span><b>O que aconteceu?</b><small>“50 mercado, 30 farmácia no Nubank”</small></span><i class="smart-go" data-lucide="arrow-right"></i></button><div id="smartHomeChips" class="smart-chips" aria-label="Lançamentos frequentes"></div></section>
+<details class="limit-card" id="weekLimitCard" hidden><summary><span class="limit-icon"><i data-lucide="gauge"></i></span><span class="limit-text"><small id="limitLabel"></small><strong id="limitValue"></strong><em id="limitNote"></em></span><b class="limit-more">Ver conta</b><span class="limit-bar" aria-hidden="true"><i id="limitBar"></i></span></summary><div id="limitMath"></div><button type="button" class="btn" onclick="adjustWeekIncome()">Ajustar receita do mês</button></details>
 <div class="home-balance" id="workflowBalanceCard" data-tone="neutral">
  <div class="balance-heading"><span class="balance-symbol"><i data-lucide="wallet"></i></span><small>Resultado do mês</small></div>
  <svg class="balance-art" viewBox="0 0 300 230" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="walletFace" x1="72" y1="82" x2="230" y2="215" gradientUnits="userSpaceOnUse"><stop stop-color="#A69AFF"/><stop offset="1" stop-color="#6B58D7"/></linearGradient><linearGradient id="walletCard" x1="82" y1="30" x2="197" y2="135" gradientUnits="userSpaceOnUse"><stop stop-color="#A5F3D8"/><stop offset="1" stop-color="#4EBAAB"/></linearGradient><linearGradient id="walletCoin" x1="200" y1="22" x2="246" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#FFEAB1"/><stop offset="1" stop-color="#EEAF54"/></linearGradient></defs><circle cx="161" cy="113" r="102" fill="#B9ACFF" fill-opacity=".07"/><circle cx="161" cy="113" r="81" stroke="#C7C0FF" stroke-opacity=".16" stroke-dasharray="3 8"/><ellipse cx="153" cy="211" rx="104" ry="12" fill="#0D1033" fill-opacity=".4"/><g transform="rotate(-12 143 103)"><rect x="78" y="41" width="142" height="105" rx="17" fill="#D8D2FF"/><rect x="78" y="41" width="142" height="105" rx="17" fill="url(#walletCard)"/><rect x="93" y="58" width="25" height="19" rx="5" fill="#E4FFF2" fill-opacity=".7"/><path d="M94 111h42m-42 11h25" stroke="#E4FFF2" stroke-width="5" stroke-linecap="round"/><circle cx="183" cy="68" r="11" fill="#D7FFF0" fill-opacity=".55"/><circle cx="198" cy="68" r="11" fill="#D7FFF0" fill-opacity=".32"/></g><path d="M65 101a19 19 0 0 1 19-19h133v104a20 20 0 0 1-20 20H85a20 20 0 0 1-20-20V101Z" fill="#5848AF"/><rect x="65" y="96" width="164" height="112" rx="21" fill="url(#walletFace)"/><path d="M81 111h124" stroke="#DAD3FF" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/><path d="M201 137h31v39h-31a19.5 19.5 0 0 1 0-39Z" fill="#CEC6FF"/><circle cx="204" cy="156" r="5" fill="#7762D7"/><path d="M84 183h38" stroke="#DAD3FF" stroke-width="4" stroke-linecap="round"/><circle cx="234" cy="49" r="26" fill="#BC7D36"/><circle cx="229" cy="45" r="26" fill="url(#walletCoin)"/><circle cx="229" cy="45" r="19" stroke="#FFF5D0" stroke-opacity=".7"/><path d="M233 36h-6a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8h-7m5-20v24" stroke="#A76524" stroke-width="2.5" stroke-linecap="round"/><path d="m49 58 3-8 3 8 8 3-8 3-3 8-3-8-8-3 8-3Zm200 91 2-6 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#C4B8FF"/><circle cx="264" cy="100" r="4" fill="#87DFC2"/></svg>
@@ -2128,6 +2133,7 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
 <div class="smart-field"><label class="sr-only" for="smartText">O que aconteceu</label><textarea id="smartText" rows="2" autocapitalize="sentences" enterkeyhint="done" placeholder="50 mercado, 30 farmácia no Nubank"></textarea><button type="button" id="smartMic" class="smart-mic" aria-label="Ditar" aria-pressed="false" hidden><i data-lucide="mic"></i></button></div>
 <div id="smartQuick" class="smart-chips"></div>
 <div id="smartItems" class="smart-items" aria-live="polite"></div>
+<p id="smartLimit" class="smart-limit" aria-live="polite" hidden></p>
 <div class="smart-examples" id="smartExamples"><button type="button" data-example="cadeira em 6x de 95 no Nubank">cadeira em 6x de 95 no Nubank</button><button type="button" data-example="ontem gasolina 100">ontem gasolina 100</button><button type="button" data-example="recebi 350 de comissão">recebi 350 de comissão</button></div>
 <div class="modal-actions"><button class="btn" type="button" onclick="closeModal('smartModal');openTx()">Formulário completo</button><button class="btn primary" type="button" id="smartSave" onclick="saveSmart()" disabled>Salvar</button></div></div></div>
 <div class="modal" id="billsModal"><div class="modal-card"><div class="modal-head"><div><h2>De todo mês</h2><p>O que costuma se repetir, pelo seu histórico. Marque o que já aconteceu.</p></div><button class="close-btn" onclick="closeModal('billsModal')" aria-label="Fechar">×</button></div><div id="billsList"></div><div class="modal-actions"><button class="btn" onclick="closeModal('billsModal')">Fechar</button><button class="btn primary" id="billsSave" onclick="saveMonthlyBills()" disabled>Registrar</button></div></div></div>
@@ -4354,7 +4360,7 @@ evolutionItems.push(['P46','Visão geral mais clara','Indicadores, metas e açõ
 evolutionItems.push(['P43','Revisão guiada da carteira','Veja os ativos pendentes e atualize posições em uma lista compacta, com conferência dos movimentos e salvamento sequencial.'],['P47','Assistente local com ações guiadas','Metas, recebimentos, carteira e custos do dia orientados pelas regras do próprio app.'],['P48','Dados atualizados ao retornar','Sincronização ao voltar para o app, sem substituir formulários abertos.']);
 dailyIdeas.push(['P49','Recebi uma parcela','Atalho em cada meta para preencher descrição e categoria do recebimento com menos toques.']);
 
-const APP_BUILD='2026.12.28.3';
+const APP_BUILD='2026.12.28.4';
 const fastSections=['dashboard','insights','movimentos','orcamento','investimentos','metas','categorias','evolucao'];
 let sectionDirty=new Set(fastSections),loadTiming=null;
 function renderActiveSection(section=document.querySelector('.section.active')?.id||'dashboard'){
@@ -4584,7 +4590,7 @@ function smHabits(store){
 function smForecast(store,habits=smHabits(store)){
  const month=store.today.slice(0,7),rows=store.transactions.filter(x=>x.date.slice(0,7)===month),total=(kind,future)=>exSum(rows.filter(x=>exKind(x)===kind&&(x.date>store.today)===future)),pending=habits.monthly.filter(h=>!h.done&&!h.automatic),planned=(store.recurrences||[]).filter(r=>r.active&&r.lastMonth!==month&&smMonthly(r.date,(Number(month.slice(0,4))-Number(r.date.slice(0,4)))*12+Number(month.slice(5))-Number(r.date.slice(5,7)))>store.today&&r.date.slice(0,7)<=month);
  const received=total('Receita',false),paid=total('Despesa',false),toReceive=exCents(total('Receita',true)+exSum(pending.filter(h=>h.kind==='Receita'))+exSum(planned.filter(r=>r.type==='Receita'))),toPay=exCents(total('Despesa',true)+exSum(pending.filter(h=>h.kind==='Despesa'))+exSum(planned.filter(r=>exKind(r)==='Despesa')));
- return {received,paid,toReceive,toPay,contribution:total('Aporte',false),balance:exCents(received+toReceive-paid-toPay),pending};
+ return {received,paid,toReceive,toPay,contribution:total('Aporte',false),balance:exCents(received+toReceive-paid-toPay),pending,planned};
 }
 function smGoalPace(store,g){
  const ids=new Set(g.receiptIds||[]),out=new Set(g.excludedReceiptIds||[]),term=exKey(g.keyword),rule=term||g.category||g.since,rows=store.transactions.filter(x=>x.type==='Receita'&&x.date<=store.today&&!out.has(x.id)&&(ids.has(x.id)||rule&&(!term||exKey(x.desc).includes(term))&&(!g.category||exKey(x.cat)===exKey(g.category))&&(!g.since||x.date>=g.since))).sort((a,b)=>a.date.localeCompare(b.date));
@@ -4594,6 +4600,16 @@ function smGoalPace(store,g){
 // Receipts whose description was already linked by hand to one goal but were left out.
 function smMissingLinks(store){
  return smGoals(store).flatMap(g=>{const names=smAliases(store,g),mine=new Set([...smGoalPace(store,g).rows.map(x=>x.id),...(g.excludedReceiptIds||[])]),others=new Set(smGoals(store).filter(o=>o!==g).flatMap(o=>o.receiptIds||[]));if(!names.length)return [];const rows=store.transactions.filter(x=>x.type==='Receita'&&x.date<=store.today&&names.includes(exKey(smPlain(x.desc)))&&!mine.has(x.id)&&!others.has(x.id)&&(!g.since||x.date>=g.since));return rows.length?[{goal:g,rows}]:[];});
+}
+// How much is still free this week. The day-to-day share of the month's income, minus what is already
+// committed (usual bills, instalments, scheduled entries) and spent before Monday, split by the days left.
+// The week's limit is set on its first day, so it does not move while the week goes by.
+function smWeekLimit(store,options){
+ const today=store.today,month=today.slice(0,7),first=month+'-01',last=smDate(exOffset(month,1)+'-01',-1),dow=new Date(today+'T12:00:00Z').getUTCDay(),monday=smDate(today,-((dow+6)%7)),from=monday<first?first:monday,sunday=smDate(monday,6),to=sunday>last?last:sunday;
+ const habits=smHabits(store),f=smForecast(store,habits),income=options.income>0?options.income:exCents(f.received+f.toReceive);if(!(income>0))return null;
+ const daily=x=>exKind(x)==='Despesa'&&options.groups.includes(x.group),usual=new Set(habits.monthly.filter(h=>h.kind==='Despesa').map(h=>exKey(h.desc))),bill=x=>x.installments>1||x.origin==='recurring'||x.date>today||!x.card&&usual.has(exKey(x.desc)),rows=store.transactions.filter(x=>x.date.slice(0,7)===month&&daily(x)),free=rows.filter(x=>!bill(x));
+ const cap=exCents(income*options.share/100),committed=exCents(exSum(rows.filter(bill))+exSum(f.pending.filter(h=>h.kind==='Despesa'&&options.groups.includes(h.group)))+exSum(f.planned.filter(daily))),before=exSum(free.filter(x=>x.date<from)),spent=exSum(free.filter(x=>x.date>=from)),open=exCents(cap-committed-before),days=smDays(from,last)+1,limit=exCents(Math.max(0,open)*(smDays(from,to)+1)/days),left=exCents(limit-spent),remaining=smDays(today,to)+1;
+ return {from,to,income,cap,committed,before,open,limit,spent,left,remaining,perDay:exCents(Math.max(0,left)/remaining),turns:to<sunday};
 }
 // Weekly closing. Weeks go from Monday to Sunday; the one to close is the last that has ended (Sunday counts).
 function smWeekStart(today,back=0){const day=new Date(today+'T12:00:00Z').getUTCDay();return smDate(today,-((day+6)%7)-(day?7:0)-7*back);}
@@ -4863,7 +4879,11 @@ function smartHtml(x,i){
 }
 function renderSmart(){
   const all=smartAll(),bad=all.filter(x=>x.problem).length;$('smartItems').innerHTML=all.map(smartHtml).join('');$('smartExamples').hidden=all.length>0;
-  $('smartSave').disabled=smartBusy||!all.length||bad>0;$('smartSave').textContent=bad?'Falta '+(bad>1?'completar '+bad:'um detalhe'):all.length>1?'Salvar '+all.length+' lançamentos':'Salvar';
+  renderSmartLimit(all);$('smartSave').disabled=smartBusy||!all.length||bad>0;$('smartSave').textContent=bad?'Falta '+(bad>1?'completar '+bad:'um detalhe'):all.length>1?'Salvar '+all.length+' lançamentos':'Salvar';
+}
+function renderSmartLimit(all){
+  const ready=all.filter(x=>!x.problem&&x.kind==='Despesa'&&!data.transactions.some(t=>t.id===x.id)),box=$('smartLimit'),before=ready.length?weekLimit():null,after=before&&weekLimit(ready.flatMap(x=>smExpand({...x,id:x.id||'x'})));
+  box.hidden=!after||after.left===before.left;if(box.hidden)return;box.dataset.tone=after.left<0?'warning':'positive';box.textContent=after.left<0?'Com isso, você passa '+BRL.format(-after.left)+' do limite da semana.':'Depois disso, ficam '+BRL.format(after.left)+' livres até '+limitUntil(after)+'.';
 }
 function changeSmart(i,field,value){
   freezeSmart();const x=smartItems[i];if(!x)return;if(!['desc','value'].includes(field)&&$('smartItems').querySelector('[data-index="'+i+'"] details')?.open&&!x.problem)x.open=true;
@@ -4941,12 +4961,25 @@ async function runStep(a){
 }
 function renderSmartHome(){
   if(!$('smartHomeChips'))return;const store=smartStore(),habits=smHabits(store),f=smForecast(store,habits),box=$('homeForecast'),current=$('storyMonth').value===localToday().slice(0,7);
-  renderSmartChips($('smartHomeChips'),habits.frequent.slice(0,6));renderSteps();
+  renderSmartChips($('smartHomeChips'),habits.frequent.slice(0,6));renderSteps();renderWeekLimit();
   const all=f.received+f.toReceive;box.hidden=!current||!(all+f.paid+f.toPay>0);if(box.hidden)return;
   const base=Math.max(all,f.paid+f.toPay,1);$('forecastValue').textContent=BRL.format(f.balance);$('forecastPaid').style.width=f.paid/base*100+'%';$('forecastDue').style.width=f.toPay/base*100+'%';
   $('forecastNote').textContent=[f.toReceive?'Ainda deve entrar '+BRL.format(f.toReceive):'',f.toPay?'ainda deve sair '+BRL.format(f.toPay):'',!f.toReceive&&!f.toPay?'Nada mais previsto pelo seu histórico':''].filter(Boolean).join(' · ')+'. Antes de aportes.';
 }
 const calmHomeBase=renderCalmHome;renderCalmHome=function(){calmHomeBase();renderSmartHome();};
+
+// Free amount until Sunday.
+function weekLimit(extra=[]){const store=smartStore(),month=store.today.slice(0,7),saved=getExpectedIncome(month,0);return smWeekLimit({...store,transactions:[...store.transactions,...extra]},{income:saved,groups:consumptionGroups,share:consumptionGroups.reduce((s,g)=>s+budgets[g],0)});}
+function limitUntil(w){return w.to===localToday()?'hoje':w.turns?'o fim do mês':'domingo';}
+function renderWeekLimit(){
+  const current=$('storyMonth').value===localToday().slice(0,7),w=current?weekLimit():null,card=$('weekLimitCard');card.hidden=!w;if(!w)return;
+  const over=w.left<0,used=w.limit?Math.min(100,w.spent/w.limit*100):100;card.dataset.tone=over?'negative':used>=80?'warning':'positive';
+  $('limitLabel').textContent=over?'Passou do limite da semana':'Livre para gastar até '+limitUntil(w);$('limitValue').textContent=BRL.format(Math.abs(w.left));
+  $('limitNote').textContent=w.open<=0?'O dia a dia deste mês já está todo comprometido.':over?'O limite era '+BRL.format(w.limit)+'.':w.remaining>1?'Cerca de '+BRL.format(w.perDay)+' por dia.':'De um limite de '+BRL.format(w.limit)+'.';$('limitBar').style.width=used+'%';
+  const line=(t,v,s='')=>'<div class="week-cat"><span>'+esc(t)+(s?'<small>'+esc(s)+'</small>':'')+'</span><b>'+(v<0?'− ':'')+BRL.format(Math.abs(v))+'</b></div>';
+  $('limitMath').innerHTML=line('Receita do mês',w.income,'o que entrou e costuma entrar, ou o valor que você informou')+line('Parte do dia a dia',w.cap,Math.round(w.cap/w.income*100)+'% do seu plano: '+consumptionGroups.map(shortGroup).join(', ').toLowerCase())+line('Contas do mês e parcelas',-w.committed,'pagas ou ainda a vencer')+line('Já gasto antes desta semana',-w.before)+line('Limite desta semana',w.limit,'o que sobra, dividido pelos dias até o fim do mês')+line('Gasto nesta semana',-w.spent);
+}
+function adjustWeekIncome(){$('period').value='all';openMonthSettings();}
 
 // Weekly closing.
 let weekBack=0,weekPick=new Map(),weekBusy=false,weekRequest='';
@@ -5008,7 +5041,7 @@ function demoSmart(fn,o,s){
 {const plus=document.createElement('button');plus.type='button';plus.className='nav-plus';plus.setAttribute('aria-label','Lançar');plus.innerHTML='<i data-lucide="plus"></i>';plus.onclick=()=>openSmart();document.querySelector('.bottom-nav [data-sec=orcamento]').after(plus);}
 $('newTxBtn').onclick=()=>openSmart();$('fab').onclick=()=>openSmart();
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if($('authScreen').hidden)openSmart();}});
-evolutionItems.push(['P69','Lançar por frase ou voz','Várias compras de uma vez, com categoria, data, cartão, parcelas e meta reconhecidos pelo seu histórico.'],['P72','Previsão do mês','Considera o que costuma entrar e sair e ainda não aconteceu.'],['P73','Caminhos a seguir','Próximas ações calculadas com seus dados, cada uma com um botão.'],['P74','Compras do Apple Pay','O iPhone envia cada compra; loja desconhecida espera sua categoria.'],['P77','Fechamento da semana','Mostra a semana, aponta o que pode ter faltado e confirma tudo de uma vez.']);
+evolutionItems.push(['P69','Lançar por frase ou voz','Várias compras de uma vez, com categoria, data, cartão, parcelas e meta reconhecidos pelo seu histórico.'],['P72','Previsão do mês','Considera o que costuma entrar e sair e ainda não aconteceu.'],['P73','Caminhos a seguir','Próximas ações calculadas com seus dados, cada uma com um botão.'],['P74','Compras do Apple Pay','O iPhone envia cada compra; loja desconhecida espera sua categoria.'],['P77','Fechamento da semana','Mostra a semana, aponta o que pode ter faltado e confirma tudo de uma vez.'],['P78','Limite da semana','Quanto ainda está livre até domingo, já descontando contas e parcelas.']);
 $('authSite').hidden=!!window.P360_SITE;
 
 // Access: the password is turned into a key on the device; only that key is sent.
