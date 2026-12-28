@@ -1366,11 +1366,12 @@ body:has(#undoBar:not([hidden])) #status{margin-bottom:84px}#catLimitCard{margin
 body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area-inset-bottom))}body:has(#duesModal.open) #status{z-index:1201}
 @media(max-width:760px){.dues-board[data-open=true]~.modal-actions{display:none}body:has(#duesModal.open) .dues-board[data-open=true] .due-detail{margin-bottom:6px}}
 
-.home-forecast .forecast-open{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 16px;border:1px solid #ffffff33;border-radius:12px;background:#ffffff14;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.home-forecast .forecast-open svg{width:17px;height:17px}.calm-ui .home-forecast #forecastNote{display:block;line-height:1.5}
+.home-forecast .forecast-open{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 16px;border:1px solid #ffffff33;border-radius:12px;background:#ffffff14;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.home-forecast .forecast-open svg{width:17px;height:17px}.calm-ui .home-forecast #forecastNote,.calm-ui .home-forecast #nextNote{display:block;line-height:1.5}
 .forecast-total{padding:4px 0 16px}.forecast-total small{display:block;font-size:14px;color:var(--muted)}.forecast-total strong{font-size:33px;line-height:1.2;letter-spacing:-.7px;color:var(--green);overflow-wrap:anywhere}.forecast-total[data-tone=negative] strong{color:var(--red)}
-.forecast-line,.forecast-part>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}.forecast-part>summary{cursor:pointer;list-style:none}.forecast-part>summary::-webkit-details-marker{display:none}.forecast-part>summary>span::after{content:"▾";display:inline-block;margin-left:7px;color:var(--muted);transition:transform .15s}.forecast-part:not([open])>summary>span::after{transform:rotate(-90deg)}.forecast-line small,.forecast-part>summary small{font-size:13px;color:var(--muted)}.forecast-line b,.forecast-part>summary b,.forecast-item b{white-space:nowrap;font-variant-numeric:tabular-nums}.forecast-after{font-weight:700}
+.forecast-line,.forecast-part>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}.forecast-part>summary{cursor:pointer;list-style:none}.forecast-part>summary::-webkit-details-marker{display:none}.forecast-part>summary>span::after{content:"▾";display:inline-block;width:1.2em;height:1.2em;line-height:1.2em;text-align:center;margin-left:4px;color:var(--muted);transition:transform .15s}.forecast-part:not([open])>summary>span::after{transform:rotate(-90deg)}.forecast-line small,.forecast-part>summary small{font-size:13px;color:var(--muted)}.forecast-line b,.forecast-part>summary b,.forecast-item b{white-space:nowrap;font-variant-numeric:tabular-nums}.forecast-after{font-weight:700}
 .forecast-item{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:56px;padding:8px 10px 8px 14px;margin-bottom:6px;border:0;border-radius:12px;background:var(--panel-soft);color:var(--text);font:inherit;text-align:left;cursor:pointer}.forecast-item span{min-width:0}.forecast-item strong{display:block;font-size:14.5px;overflow-wrap:anywhere}.forecast-item small{font-size:13px;color:var(--muted);line-height:1.4}.forecast-item b{font-size:14.5px}#forecastBody h3{font-size:14px;color:var(--muted);margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}#forecastBody .entry-hint{margin-top:14px}@media(prefers-reduced-motion:reduce){.forecast-part>summary>span::after{transition:none}}
 #forecastModal .modal-actions{bottom:-24px;padding-bottom:24px;margin-bottom:-24px}@media(max-width:760px){#forecastModal .modal-actions{bottom:-18px;padding-bottom:18px;margin-bottom:-18px}}
+.forecast-months{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 16px}.forecast-months .btn{min-height:44px;justify-content:center}.forecast-months .btn[aria-pressed=true]{background:var(--primary-soft,#7b61df22);border-color:var(--primary);color:var(--text);font-weight:700}div.forecast-item{cursor:default}.forecast-total small+strong+small{margin-top:4px}.check-label.forecast-use{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}.forecast-use input{width:22px;height:22px;flex:none}.calm-ui .check-label.forecast-use{font-size:15px;margin:0;color:var(--text);font-weight:400}.forecast-use span{min-width:0}.forecast-use small{display:block;font-size:13px;font-weight:400;color:var(--muted)}.forecast-line>span,.forecast-part>summary>span{min-width:0;overflow-wrap:anywhere}.forecast-part>summary small{white-space:nowrap}
 
 /* FINANCE_STYLE_END */
 </style>
@@ -1475,6 +1476,7 @@ body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area
  <span class="balance-health" id="balanceHealth"></span>
  <div class="home-in-out"><div class="income-tile"><span class="flow-symbol"><i data-lucide="arrow-down-left"></i></span><div><small>Receitas</small><b id="workflowIncome"></b></div></div><div class="expense-tile"><span class="flow-symbol"><i data-lucide="arrow-up-right"></i></span><div><small>Despesas</small><b id="workflowExpense"></b></div></div></div>
  <div class="home-forecast" id="homeForecast" hidden><div><small>Previsão para fechar o mês</small><b id="forecastValue"></b></div><div class="forecast-bar" aria-hidden="true"><i class="paid" id="forecastPaid"></i><i class="due" id="forecastDue"></i></div><small id="forecastNote"></small><button type="button" class="forecast-open" onclick="openForecast()">Ver detalhes<i data-lucide="arrow-right"></i></button></div>
+ <div class="home-forecast" id="homeNext" hidden><div><small id="nextLabel"></small><b id="nextValue"></b></div><div class="forecast-bar" aria-hidden="true"><i class="paid" id="nextBar"></i></div><small id="nextNote"></small><button type="button" class="forecast-open" id="nextOpen" onclick="openForecast(true)">Ver próximo mês<i data-lucide="arrow-right"></i></button></div>
  <p id="workflowBalanceHint">Receitas menos despesas. Aportes separados.</p>
 </div>
 <nav class="home-actions" aria-label="Ações principais"><button class="primary" onclick="openDues()"><span class="action-symbol"><i data-lucide="calendar-check"></i></span><span>Contas<small>A pagar e a receber</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="openNubank()"><span class="action-symbol"><i data-lucide="credit-card"></i></span><span>Fatura<small>Cartão Nubank</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="nav('investimentos')"><span class="action-symbol"><i data-lucide="landmark"></i></span><span>Carteira<small>Seus investimentos</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button><button onclick="nav('metas')"><span class="action-symbol"><i data-lucide="target"></i></span><span>Metas<small>Acompanhar objetivos</small></span><i class="action-arrow" data-lucide="arrow-up-right"></i></button></nav>
@@ -2188,6 +2190,7 @@ body:has(#duesModal.open) #undoBar{z-index:1200;bottom:calc(96px + env(safe-area
 <div class="modal-actions"><button class="btn" onclick="closeModal('xpModal')">Cancelar</button><button class="btn primary" id="xpSave" onclick="saveXpImport()" disabled>Atualizar carteira</button></div></div></div>
 
 <div class="modal" id="forecastModal"><div class="modal-card"><div class="modal-head"><div><h2 id="forecastTitle">Previsão do mês</h2><p>De onde vem cada valor.</p></div><button class="close-btn" onclick="closeModal('forecastModal')" aria-label="Fechar">×</button></div>
+<div class="forecast-months" role="group" aria-label="Mês da previsão"><button type="button" class="btn" data-forecast-tab="now" aria-pressed="true">Este mês</button><button type="button" class="btn" data-forecast-tab="next" aria-pressed="false">Próximo mês</button></div>
 <div id="forecastBody"></div>
 <div class="modal-actions"><button class="btn" type="button" onclick="closeModal('forecastModal')">Fechar</button><button class="btn primary" type="button" onclick="closeModal('forecastModal');openDues()">Abrir Contas</button></div></div></div>
 <div class="modal" id="duesModal"><div class="modal-card"><div class="modal-head"><div><h2>Contas</h2><p>O que você tem a pagar e quem te deve.</p></div><button class="close-btn" onclick="closeModal('duesModal')" aria-label="Fechar">×</button></div>
@@ -4421,7 +4424,7 @@ $('autoRefreshEnabled').checked=safeGet('p360AutoRefresh')!=='off';
 window.addEventListener('focus',workflowAutoRefresh);document.addEventListener('visibilitychange',workflowAutoRefresh);
 $('workflowAnalytics').ontoggle=()=>{if($('workflowAnalytics').open)requestAnimationFrame(()=>Object.values(charts).forEach(c=>c.resize()));};
 
-const APP_BUILD='2026.12.28.9';
+const APP_BUILD='2026.12.28.10';
 const fastSections=['dashboard','insights','movimentos','orcamento','investimentos','metas','categorias'];
 let sectionDirty=new Set(fastSections),loadTiming=null;
 function renderActiveSection(section=document.querySelector('.section.active')?.id||'dashboard'){
@@ -4674,6 +4677,20 @@ function smForecast(store,habits=smHabits(store)){
  });
  lines.sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name));const ahead=kind=>exSum(lines.filter(l=>l.kind===kind)),received=total('Receita'),paid=total('Despesa'),toReceive=ahead('Receita'),toPay=ahead('Despesa');
  return {received,paid,toReceive,toPay,contribution:total('Aporte'),balance:exCents(received+toReceive-paid-toPay),pending,planned,lines,away};
+}
+// What next month already owes before it starts. Purchases stay in the month they were made, so the invoice is not here.
+function smNextMonth(store,habits=smHabits(store)){
+ const month=store.today.slice(0,7),next=exOffset(month,1),days=Number(smClamp(next,31).slice(8)),two=x=>['Receita','Despesa'].includes(exKind(x)),rows=store.transactions.filter(x=>x.date.slice(0,7)===next&&two(x)),posted=new Set(rows.filter(x=>!(x.installments>1)).map(x=>exKind(x)+'|'+exKey(x.desc))),lines=[],away=[];
+ rows.forEach(x=>lines.push({src:x.installments>1?'parcel':'dated',id:x.id,kind:exKind(x),name:x.desc,date:x.date,value:x.value,part:x.installment||0,parts:x.installments||0}));
+ habits.monthly.filter(h=>!h.automatic&&['Receita','Despesa'].includes(h.kind)&&!posted.has(h.kind+'|'+exKey(h.desc))&&!smDueNoted(store,h.desc,next,h.kind==='Receita'?'receber':'pagar')).forEach(h=>lines.push({src:'usual',id:h.id,kind:h.kind,name:h.desc,date:smClamp(next,h.day),value:h.value}));
+ const planned=(store.recurrences||[]).filter(r=>r.active&&two(r)&&!(r.lastMonth>=next)&&smClamp(next,Number(r.date.slice(8)))>=r.date);planned.forEach(r=>lines.push({src:'auto',id:r.id,kind:exKind(r),name:r.desc,date:smClamp(next,Number(r.date.slice(8))),value:r.value}));
+ (store.dues||[]).forEach(d=>{const value=smDueState(store,d).left,kind=SM_DUE_KINDS[d.kind];if(!value||d.date&&d.date.slice(0,7)!==next)return;
+  const why=!d.date?'undated':planned.some(r=>exKind(r)===kind&&exKey(r.desc)===exKey(d.name))?'auto':'';if(why)away.push({id:d.id,kind,name:d.name,value,why});else lines.push({src:'note',id:d.id,kind,name:d.name,date:d.date,value});});
+ lines.sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name));
+ // Everyday spending: the last full months, without the bills, parcels and automatic entries already listed above.
+ const bills=new Set(habits.monthly.filter(h=>h.kind==='Despesa').map(h=>exKey(h.desc))),paid=new Set((store.dues||[]).flatMap(d=>d.payments||[])),spent=store.transactions.filter(x=>exKind(x)==='Despesa'),past=[1,2,3].map(n=>exOffset(month,-n)).filter(m=>spent.some(x=>x.date.slice(0,7)===m)),usual=past.length?exCents(exSum(spent.filter(x=>past.includes(x.date.slice(0,7))&&!(x.installments>1)&&x.origin!=='recurring'&&!paid.has(x.id)&&(x.card||!bills.has(exKey(x.desc)))))/past.length):0;
+ const income=exSum(lines.filter(l=>l.kind==='Receita')),committed=exSum(lines.filter(l=>l.kind==='Despesa')),free=exCents(income-committed);
+ return {month:next,days,income,committed,free,perDay:exCents(Math.max(0,free)/days),usual,months:past.length,after:exCents(free-usual),lines,away};
 }
 function smGoalPace(store,g){
  const ids=new Set(g.receiptIds||[]),out=new Set(g.excludedReceiptIds||[]),term=exKey(g.keyword),rule=term||g.category||g.since,rows=store.transactions.filter(x=>x.type==='Receita'&&x.date<=store.today&&!out.has(x.id)&&(ids.has(x.id)||rule&&(!term||exKey(x.desc).includes(term))&&(!g.category||exKey(x.cat)===exKey(g.category))&&(!g.since||x.date>=g.since))).sort((a,b)=>a.date.localeCompare(b.date));
@@ -5126,10 +5143,10 @@ async function runStep(a){
 }
 function renderSmartHome(){
   if(!$('smartHomeChips'))return;const store=smartStore(),habits=smHabits(store),f=smForecast(store,habits),box=$('homeForecast'),current=$('storyMonth').value===localToday().slice(0,7);
-  renderSmartChips($('smartHomeChips'),habits.frequent.slice(0,6));renderSteps();renderWeekLimit();
+  renderSmartChips($('smartHomeChips'),habits.frequent.slice(0,6));renderSteps();renderWeekLimit();renderNextCard(current);
   const all=f.received+f.toReceive;box.hidden=!current||!(all+f.paid+f.toPay>0);if(box.hidden)return;
   const base=Math.max(all,f.paid+f.toPay,1),notes=f.lines.filter(l=>l.src==='note').length;$('forecastValue').textContent=BRL.format(f.balance);$('forecastPaid').style.width=f.paid/base*100+'%';$('forecastDue').style.width=f.toPay/base*100+'%';
-  $('forecastNote').textContent=[f.toReceive?'Ainda deve entrar '+BRL.format(f.toReceive):'',f.toPay?'ainda deve sair '+BRL.format(f.toPay):'',!f.toReceive&&!f.toPay?'Nada mais previsto este mês':''].filter(Boolean).join(' · ')+'. '+(notes?'Inclui '+(notes>1?notes+' contas anotadas':'1 conta anotada')+'. ':'')+'Antes de aportes.';
+  const note=[f.toReceive?'Ainda deve entrar '+BRL.format(f.toReceive):'',f.toPay?'ainda deve sair '+BRL.format(f.toPay):'',!f.toReceive&&!f.toPay?'Nada mais previsto este mês':''].filter(Boolean).join(' · ');$('forecastNote').textContent=note[0].toUpperCase()+note.slice(1)+'. '+(notes?'Inclui '+(notes>1?notes+' contas anotadas':'1 conta anotada')+'. ':'')+'Antes de aportes.';
 }
 const calmHomeBase=renderCalmHome;renderCalmHome=function(){calmHomeBase();renderSmartHome();};
 
@@ -5434,29 +5451,58 @@ $('duesModal').addEventListener('click',e=>{
 $('duesModal').addEventListener('input',e=>{if(e.target.id==='dueAmount')showDueAmount();else if(e.target.id==='dueRange'){const r=dueRow();setDueAmount(Math.min(r.left,Number(e.target.value)));}});
 
 // The month forecast, line by line: what already happened, what is still expected and what was left out.
+let forecastNext=false,forecastUsual=false;
+const monthLabel=(n=0)=>{const s=new Date(exOffset(localToday().slice(0,7),n)+'-15T12:00:00').toLocaleDateString('pt-BR',{month:'long'});return s[0].toUpperCase()+s.slice(1);};
 function forecastWhen(l){
   const day=dayShort(l.date),late=l.date<localToday();
-  return l.src==='note'?(l.kind==='Receita'?'combinado para '+day:(late?'venceu em ':'vence em ')+day)+' · anotado em Contas':l.src==='usual'?(late?'costuma ser dia '+Number(l.date.slice(8))+' e ainda não apareceu':'costuma ser em '+day):l.src==='auto'?(l.kind==='Receita'?'entra':'sai')+' sozinho em '+day:'já lançado para '+day;
+  return l.src==='parcel'?'parcela '+l.part+' de '+l.parts+' · '+day:l.src==='note'?(l.kind==='Receita'?'combinado para '+day:(late?'venceu em ':'vence em ')+day)+' · anotado em Contas':l.src==='usual'?(late?'costuma ser dia '+Number(l.date.slice(8))+' e ainda não apareceu':'costuma ser em '+day):l.src==='auto'?(l.kind==='Receita'?'entra':'sai')+' sozinho em '+day:'já lançado para '+day;
 }
-function forecastSection(title,total,sign,lines){
-  const rows=lines.map(l=>'<button type="button" class="forecast-item" '+(l.src==='note'?'data-forecast-due="'+esc(l.id)+'"':l.src==='dated'?'data-forecast-tx="'+esc(l.id)+'"':l.src==='usual'&&l.kind==='Despesa'?'data-forecast-usual="'+esc(l.id)+'"':'data-forecast-month="'+l.src+'"')+'><span><strong>'+esc(l.name)+'</strong><small>'+esc(forecastWhen(l))+'</small></span><b>'+BRL.format(l.value)+'</b></button>').join('');
+function forecastSection(title,total,sign,lines,open=true){
+  const text=l=>'<span><strong>'+esc(l.name)+'</strong><small>'+esc(forecastWhen(l))+'</small></span><b>'+BRL.format(l.value)+'</b>',rows=lines.map(l=>forecastNext&&l.src==='usual'?'<div class="forecast-item">'+text(l)+'</div>':'<button type="button" class="forecast-item" '+(l.src==='note'?'data-forecast-due="'+esc(l.id)+'"':l.src==='dated'||l.src==='parcel'?'data-forecast-tx="'+esc(l.id)+'"':l.src==='usual'&&l.kind==='Despesa'?'data-forecast-usual="'+esc(l.id)+'"':'data-forecast-month="'+l.src+'"')+'>'+text(l)+'</button>').join('');
   const head='<span>'+title+(lines.length?' <small>'+lines.length+(lines.length>1?' itens':' item')+'</small>':'')+'</span><b>'+(total?sign+' ':'')+BRL.format(total)+'</b>';
-  return lines.length?'<details class="forecast-part"'+(lines.length<=6?' open':'')+'><summary>'+head+'</summary>'+rows+'</details>':'<div class="forecast-line">'+head+'</div>';
+  return lines.length?'<details class="forecast-part"'+(open&&lines.length<=6?' open':'')+'><summary>'+head+'</summary>'+rows+'</details>':'<div class="forecast-line">'+head+'</div>';
 }
-function openForecast(){renderForecast();openModal('forecastModal');}
+function forecastAway(rows,why){
+  return rows.length?'<h3>Fora desta previsão</h3>'+rows.map(a=>'<button type="button" class="forecast-item" data-forecast-due="'+esc(a.id)+'"><span><strong>'+esc(a.name)+'</strong><small>'+why[a.why]+(a.why==='auto'?'':' · toque para '+(a.why==='undated'?'pôr uma data':'combinar outra'))+'</small></span><b>'+BRL.format(a.value)+'</b></button>').join(''):'';
+}
+function openForecast(next=false){forecastNext=next;renderForecast();openModal('forecastModal');}
 function renderForecast(){
+  document.querySelectorAll('[data-forecast-tab]').forEach(b=>{const next=b.dataset.forecastTab==='next';b.textContent=monthLabel(next?1:0);b.setAttribute('aria-pressed',String(next===forecastNext));});
+  if(forecastNext)renderNextMonth();else renderThisMonth();
+}
+function nextTotal(n){
+  const name=monthLabel(1).toLowerCase(),use=forecastUsual&&n.usual>0,v=use?n.after:n.free,label=v<0?(use?'Deve faltar em ':'Já falta em '):use?'Deve sobrar em ':'Livre para o dia a dia em ';
+  return '<div class="forecast-total" data-tone="'+(v<0?'negative':'positive')+'"><small>'+label+name+'</small><strong>'+BRL.format(Math.abs(v))+'</strong><small>'+(use?'Depois das contas e do gasto de costume':v<0?'As contas passam do que deve entrar':'Cerca de '+BRL.format(n.perDay)+' por dia')+'</small></div>';
+}
+function renderNextMonth(){
+  const n=smNextMonth(smartStore()),out=src=>n.lines.filter(l=>l.kind==='Despesa'&&src.includes(l.src)),part=(title,rows,sign,open)=>rows.length||sign==='+'?forecastSection(title,exSum(rows),sign,rows,open):'';
+  $('forecastBody').innerHTML=(n.lines.length?'<div id="forecastTop" aria-live="polite" aria-atomic="true">'+nextTotal(n)+'</div>'
+    +part('Deve entrar',n.lines.filter(l=>l.kind==='Receita'),'+',false)+part('Contas de todo mês',out(['usual']),'−',false)+part('Parcelas já lançadas',out(['parcel']),'−',true)+part('Lançamentos automáticos',out(['auto']),'−',true)+part('Anotado em Contas',out(['note']),'−',true)+part('Já lançado com data',out(['dated']),'−',true)
+    +(n.usual?'<label class="check-label forecast-use"><input type="checkbox" id="forecastUse"'+(forecastUsual?' checked':'')+'><span>Descontar meu gasto de costume<small>'+(n.months>1?'média dos últimos '+n.months+' meses completos: ':'gasto do último mês completo: ')+BRL.format(n.usual)+'</small></span></label>':'')
+    :'<p class="due-empty">Ainda não há nada previsto para '+monthLabel(1).toLowerCase()+'. O que você anotar em Contas com data nesse mês aparece aqui.</p>')
+    +forecastAway(n.away,{undated:'sem data combinada',auto:'já conta como lançamento automático'})
+    +'<p class="entry-hint">As compras contam no mês em que foram feitas. Por isso a fatura que vence em '+monthLabel(1).toLowerCase()+' não entra aqui, nem o saldo do banco.</p>';
+}
+function renderNextCard(current){
+  const box=$('homeNext'),today=localToday();box.hidden=true;if(!current||today<=smDate(exOffset(today.slice(0,7),1)+'-01',-11))return;
+  const n=smNextMonth(smartStore());if(!n.committed)return;box.hidden=false;const share=n.income?Math.round(n.committed/n.income*100):0;
+  $('nextLabel').textContent=monthLabel(1)+' já tem comprometido';$('nextValue').textContent=BRL.format(n.committed);$('nextBar').style.width=(n.income?Math.min(100,share):100)+'%';
+  $('nextNote').textContent=n.income?share+'% do que deve entrar. '+(n.free<0?'Já falta ':'Livre: ')+BRL.format(Math.abs(n.free))+'.':'Ainda não há receita prevista.';$('nextOpen').firstChild.textContent='Ver '+monthLabel(1).toLowerCase();
+}
+function renderThisMonth(){
   const f=smForecast(smartStore()),line=(t,v,sign)=>'<div class="forecast-line"><span>'+t+'</span><b>'+(v?sign+' ':'')+BRL.format(v)+'</b></div>',after=exCents(f.balance-f.contribution),why={undated:'sem data combinada',late:'já passou da data combinada',auto:'já conta como lançamento automático'};
-  $('forecastTitle').textContent='Previsão de '+limitMonthName();
   $('forecastBody').innerHTML='<div class="forecast-total" data-tone="'+(f.balance<0?'negative':'positive')+'"><small>'+(f.balance<0?'Deve faltar no fim do mês':'Deve sobrar no fim do mês')+'</small><strong>'+BRL.format(Math.abs(f.balance))+'</strong></div>'
     +line('Já entrou',f.received,'+')+forecastSection('Ainda deve entrar',f.toReceive,'+',f.lines.filter(l=>l.kind==='Receita'))+line('Já saiu',f.paid,'−')+forecastSection('Ainda deve sair',f.toPay,'−',f.lines.filter(l=>l.kind==='Despesa'))
     +(f.contribution?line('Aportes já feitos',f.contribution,'−')+'<div class="forecast-line forecast-after"><span>'+(after<0?'Falta depois dos aportes':'Sobra depois dos aportes')+'</span><b>'+BRL.format(Math.abs(after))+'</b></div>':'')
-    +(f.away.length?'<h3>Fora desta previsão</h3>'+f.away.map(a=>'<button type="button" class="forecast-item" data-forecast-due="'+esc(a.id)+'"><span><strong>'+esc(a.name)+'</strong><small>'+why[a.why]+(a.why==='auto'?'':' · toque para '+(a.why==='undated'?'pôr uma data':'combinar outra'))+'</small></span><b>'+BRL.format(a.value)+'</b></button>').join(''):'')
+    +forecastAway(f.away,why)
     +'<p class="entry-hint">Usa o que está lançado, o que costuma se repetir e o que você anotou em Contas. Gastos novos do dia a dia ainda vão diminuir este valor, e o saldo do banco não entra aqui.</p>';
 }
 $('forecastBody').addEventListener('click',e=>{
   const d=e.target.closest('.forecast-item')?.dataset;if(!d)return;closeModal('forecastModal');
   if(d.forecastDue)openDues('nota:'+d.forecastDue);else if(d.forecastTx)openTx(d.forecastTx);else if(d.forecastUsual)openDues('mes:'+localToday().slice(0,7)+d.forecastUsual);else if(d.forecastMonth==='auto')nav('movimentos');else openMonthlyBills();
 });
+$('forecastBody').addEventListener('change',e=>{if(e.target.id!=='forecastUse')return;forecastUsual=e.target.checked;$('forecastTop').innerHTML=nextTotal(smNextMonth(smartStore()));});
+document.querySelector('.forecast-months').addEventListener('click',e=>{const b=e.target.closest('[data-forecast-tab]');if(!b)return;forecastNext=b.dataset.forecastTab==='next';renderForecast();});
 
 // Access: the password is turned into a key on the device; only that key is sent.
 const AUTH_ITER=600000;let authToken=safeGet('p360Sessao','')||sessionGet(),authMode='entrar',authInfo=null,authBusy=false;
