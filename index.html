@@ -1307,6 +1307,12 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
 @media(prefers-reduced-motion:reduce){.smart-mic[aria-pressed=true]{animation:none}}
 .calm-ui .modal-head .close-btn{min-width:44px;min-height:44px}
 .smart-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:4px;font-size:13px;color:var(--muted);cursor:pointer;list-style:none}.smart-more>summary::-webkit-details-marker{display:none}.smart-more>summary b{color:var(--primary);font-weight:600;flex:none}.smart-more[open]>summary b{visibility:hidden}.smart-more .smart-tags{margin-top:2px}.smart-item .smart-note:empty{display:none}
+/* Weekly closing */
+.week-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 14px}.week-nav strong{min-width:150px;text-align:center;font-size:16px}.week-nav button{width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--panel-soft);color:var(--text);display:grid;place-items:center;cursor:pointer}.week-nav button:disabled{opacity:.35;cursor:default}.week-nav svg{width:19px;height:19px}
+.week-total{padding:20px;border-radius:20px;background:linear-gradient(135deg,#352a58,#584080);color:#fff}.week-total>small{color:#d6cdea;font-size:13px}.week-total>strong{display:block;font-size:34px;letter-spacing:-1px;margin:4px 0;font-variant-numeric:tabular-nums}.week-total p{margin:0;font-size:13.5px;color:#e6def6}.week-total p[data-tone=positive]{color:#8ff0cd}.week-total p[data-tone=warning]{color:#ffd894}.week-total>div{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13px;color:#d6cdea}.week-total b{color:#fff;font-variant-numeric:tabular-nums}
+.week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 8px}.week-days button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:74px;padding:9px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel-soft);color:var(--text);cursor:pointer;min-width:0}.week-days small{font-size:11px;color:var(--muted)}.week-days b{font-size:15px}.week-days span{font-size:11px;color:var(--muted);white-space:nowrap}.week-days [data-empty=true]{border-style:dashed;border-color:var(--primary);background:transparent}.week-days [data-empty=true] span{color:var(--primary);font-size:15px;line-height:1;font-weight:700}
+#weekBody h3{font-size:15px;margin:20px 0 6px}.week-point{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px;margin-top:12px;border-radius:16px;background:var(--warn-bg)}.week-point svg{width:19px;height:19px;color:var(--amber)}.week-point strong{display:block;font-size:14px;overflow-wrap:anywhere}.week-point small{font-size:12px;color:var(--muted)}.week-point .btn{min-height:44px}.week-cat{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}.week-cat small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.week-cat b{font-variant-numeric:tabular-nums;white-space:nowrap}#weekBody .notice{margin-top:16px}
+#weekModal .modal-actions{bottom:-24px;padding-bottom:24px;margin-bottom:-24px}@media(max-width:760px){#weekModal .modal-actions{bottom:-16px;padding-bottom:16px;margin-bottom:-16px}.week-days{gap:4px}.week-total>strong{font-size:30px}}
 
 /* FINANCE_STYLE_END */
 </style>
@@ -1411,7 +1417,7 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
 <button class="home-alert" id="homeBudgetAlert" onclick="nav('orcamento')" hidden></button>
 <div class="home-secondary"><article class="card home-recent"><div class="card-head"><div><h3>Últimos registros</h3><p class="sub">Do mais recente para o primeiro</p></div><button class="btn" onclick="nav('movimentos')">Ver todos <i data-lucide="arrow-right"></i></button></div><div id="homeRecent"></div></article><button class="home-wealth" onclick="nav('investimentos')"><span class="wealth-heading"><i data-lucide="layers"></i><small>Patrimônio na carteira</small></span><svg class="wealth-art" viewBox="0 0 160 125" fill="none" aria-hidden="true" focusable="false"><ellipse cx="84" cy="111" rx="61" ry="9" fill="#8471CE" fill-opacity=".12"/><path d="M97 95V47" stroke="#469B86" stroke-width="4" stroke-linecap="round"/><path d="M96 71c-24 0-34-14-31-31 21-1 34 10 31 31Z" fill="#73C7AD"/><path d="M98 55c-1-24 10-36 29-35 1 21-8 35-29 35Z" fill="#A3E3C7"/><path d="m78 83 7 25h24l7-25H78Z" fill="#A299E3"/><path d="M32 89h44v17H32z" fill="#E9B65C"/><ellipse cx="54" cy="106" rx="22" ry="7" fill="#D39C47"/><ellipse cx="54" cy="89" rx="22" ry="7" fill="#FFE2A4"/><path d="M28 75h44v16H28z" fill="#E9B65C"/><ellipse cx="50" cy="91" rx="22" ry="7" fill="#D39C47"/><ellipse cx="50" cy="75" rx="22" ry="7" fill="#FFE2A4"/><path d="M34 61h44v15H34z" fill="#E9B65C"/><ellipse cx="56" cy="76" rx="22" ry="7" fill="#D39C47"/><ellipse cx="56" cy="61" rx="22" ry="7" fill="#FFE9BA"/><path d="m28 25 2-6 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#A299E3"/></svg><strong id="workflowWealth"></strong><span id="workflowWealthHint"></span><span class="home-open">Explorar carteira <i data-lucide="arrow-right"></i></span></button></div>
 <details class="home-fold" id="homeMonthDetails"><summary><span class="fold-icon"><i data-lucide="chart-no-axes-combined"></i></span>Entender o resultado do mês</summary><article id="monthlyStoryCard"><div id="monthlyStory"></div></article></details>
-<details class="home-fold" id="homeFollowup"><summary><span class="fold-icon"><i data-lucide="flag"></i></span>Metas e conferência</summary><div class="home-followup"><article><div class="card-head"><h3>Metas</h3><button class="btn" onclick="nav('metas')">Abrir metas</button></div><p class="entry-hint" id="workflowGoalsCount"></p><div id="overviewGoals" class="overview-goals"></div></article><article id="monthlyReviewCard"><h3>Conferência opcional</h3><div id="monthlyReviewSummary"></div><button class="btn" onclick="openMonthReview()">Abrir conferência</button></article></div></details>
+<details class="home-fold" id="homeFollowup"><summary><span class="fold-icon"><i data-lucide="flag"></i></span>Metas e conferência</summary><div class="home-followup"><article><div class="card-head"><h3>Metas</h3><button class="btn" onclick="openWeek()">Fechar semana</button> <button class="btn" onclick="nav('metas')">Abrir metas</button></div><p class="entry-hint" id="workflowGoalsCount"></p><div id="overviewGoals" class="overview-goals"></div></article><article id="monthlyReviewCard"><h3>Conferência opcional</h3><div id="monthlyReviewSummary"></div><button class="btn" onclick="openMonthReview()">Abrir conferência</button></article></div></details>
 <details class="home-fold" id="homePreferences"><summary><span class="fold-icon"><i data-lucide="sliders-horizontal"></i></span>Atualização e preferências</summary><p id="workflowAssetsCount" class="entry-hint"></p><label class="check-label"><input type="checkbox" id="autoRefreshEnabled" onchange="safeSet('p360AutoRefresh',this.checked?'on':'off')">Atualizar ao voltar ao app</label><p id="workflowSyncStatus" class="entry-hint"></p><button class="btn" onclick="load()">Atualizar agora</button> <button class="btn" onclick="openPhone()">Receber compras do iPhone</button></details>
 
 <!-- WORKFLOW_OVERVIEW_END --><details id="workflowAnalytics" class="workflow-analytics home-fold"><summary><span class="fold-icon"><i data-lucide="chart-pie"></i></span>Análises e orçamento</summary><p class="notice" id="cashBreakdown"></p><div class="notice" id="dashboardAlerts" hidden></div>
@@ -1853,7 +1859,7 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
           <div class="toolbar">
             <div class="search-box">
               <i data-lucide="search"></i>
-              <input id="search" placeholder="Buscar descrição, categoria ou grupo...">
+              <input id="search" placeholder="Buscar descrição, categoria ou data...">
             </div>
             <select id="movType">
               <option value="all">Todos os tipos</option>
@@ -2115,6 +2121,9 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
 <p id="xpStatus" class="notice" role="status" hidden></p><div id="xpPreview"></div>
 <div class="modal-actions"><button class="btn" onclick="closeModal('xpModal')">Cancelar</button><button class="btn primary" id="xpSave" onclick="saveXpImport()" disabled>Atualizar carteira</button></div></div></div>
 
+<div class="modal" id="weekModal"><div class="modal-card"><div class="modal-head"><div><h2>Fechamento da semana</h2><p>Veja o que passou, complete o que faltou e confirme.</p></div><button class="close-btn" onclick="closeModal('weekModal')" aria-label="Fechar">×</button></div>
+<div class="week-nav"><button type="button" id="weekBack" aria-label="Semana anterior"><i data-lucide="chevron-left"></i></button><strong id="weekLabel" aria-live="polite"></strong><button type="button" id="weekNext" aria-label="Próxima semana"><i data-lucide="chevron-right"></i></button></div>
+<div id="weekBody"></div><div class="modal-actions"><button class="btn" type="button" onclick="openSmart()">Falta algo</button><button class="btn primary" type="button" id="weekSave" onclick="saveWeek()"></button></div></div></div>
 <div class="modal" id="smartModal"><div class="modal-card smart-card-modal"><div class="modal-head"><div><h2 id="smartTitle">O que aconteceu?</h2><p>Escreva ou dite do seu jeito. Pode mandar várias coisas juntas.</p></div><button class="close-btn" onclick="closeModal('smartModal')" aria-label="Fechar">×</button></div>
 <div class="smart-field"><label class="sr-only" for="smartText">O que aconteceu</label><textarea id="smartText" rows="2" autocapitalize="sentences" enterkeyhint="done" placeholder="50 mercado, 30 farmácia no Nubank"></textarea><button type="button" id="smartMic" class="smart-mic" aria-label="Ditar" aria-pressed="false" hidden><i data-lucide="mic"></i></button></div>
 <div id="smartQuick" class="smart-chips"></div>
@@ -2126,7 +2135,8 @@ body.calm-ui.light{--bg:#f5f5fb;--bg-soft:#f5f5fb;--panel:#fff;--panel-strong:#f
 <div id="phoneKeyBox" hidden><label for="phoneUrl">Endereço</label><div class="copy-row"><input id="phoneUrl" readonly><button class="btn" type="button" data-copy="phoneUrl">Copiar</button></div><label for="phoneKey">Chave (aparece só agora)</label><div class="copy-row"><input id="phoneKey" readonly><button class="btn" type="button" data-copy="phoneKey">Copiar</button></div><p class="entry-hint">A chave só adiciona lançamentos. Com ela ninguém vê, altera ou apaga seus dados.</p></div>
 <div class="actions"><button class="btn primary" type="button" id="phoneCreate" onclick="createPhoneKey()">Gerar chave</button><button class="btn danger" type="button" id="phoneRemove" onclick="removePhoneKey()" hidden>Desligar</button></div>
 <details class="calm-option" open><summary>1. Compras no Apple Pay</summary><ol class="phone-steps"><li>No iPhone, abra <b>Atalhos</b> → <b>Automação</b> → <b>+</b> → <b>Transação</b> (em alguns iPhones, <b>Carteira</b>).</li><li>Escolha seus cartões e marque <b>Executar Imediatamente</b>.</li><li>Crie um atalho em branco e adicione a ação <b>Obter Conteúdo da URL</b>. Cole o endereço acima.</li><li>Em <b>Mostrar Mais</b>, mude o método para <b>POST</b> e o corpo para <b>JSON</b>. Adicione 4 campos de texto:<ul><li><b>chave</b>: cole a chave</li><li><b>local</b>: Entrada do Atalho → Comerciante</li><li><b>valor</b>: Entrada do Atalho → Valor</li><li><b>cartao</b>: Entrada do Atalho → Cartão ou Passe</li></ul></li></ol><p class="entry-hint">Faça uma compra pequena para testar. Quem avisa o iPhone é o banco do cartão: há relatos de cartões, inclusive Nubank, que atrasam ou não avisam. Se for o seu caso, use a Siri abaixo e a fatura do mês; o que já chegou não é repetido.</p></details>
-<details class="calm-option"><summary>2. Lançar falando com a Siri</summary><ol class="phone-steps"><li>Em <b>Atalhos</b>, crie um atalho chamado <b>Lançar gasto</b>.</li><li>Adicione <b>Ditar Texto</b> e depois <b>Obter Conteúdo da URL</b>, com o mesmo endereço, <b>POST</b> e <b>JSON</b>.</li><li>Dois campos de texto: <b>chave</b> com a chave e <b>texto</b> com o Texto Ditado.</li><li>Adicione <b>Obter Valor do Dicionário</b> com a chave <b>mensagem</b> e depois <b>Falar Texto</b>.</li><li>Pronto: diga “E aí Siri, Lançar gasto” e fale “cinquenta reais de mercado”.</li></ol></details></div></div>
+<details class="calm-option"><summary>2. Lançar falando com a Siri</summary><ol class="phone-steps"><li>Em <b>Atalhos</b>, crie um atalho chamado <b>Lançar gasto</b>.</li><li>Adicione <b>Ditar Texto</b> e depois <b>Obter Conteúdo da URL</b>, com o mesmo endereço, <b>POST</b> e <b>JSON</b>.</li><li>Dois campos de texto: <b>chave</b> com a chave e <b>texto</b> com o Texto Ditado.</li><li>Adicione <b>Obter Valor do Dicionário</b> com a chave <b>mensagem</b> e depois <b>Falar Texto</b>.</li><li>Pronto: diga “E aí Siri, Lançar gasto” e fale “cinquenta reais de mercado”.</li></ol></details>
+<details class="calm-option"><summary>3. Lembrete de domingo</summary><ol class="phone-steps"><li>Em <b>Atalhos</b> → <b>Automação</b> → <b>+</b>, escolha <b>Hora do Dia</b>.</li><li>Marque <b>Semanalmente</b>, só domingo, no horário que preferir, e <b>Executar Imediatamente</b>.</li><li>Adicione a ação <b>Mostrar Notificação</b> com o texto “Feche a semana no Plano 360”.</li></ol></details></div></div>
 <div id="undoBar" class="undo-bar" role="status" hidden><span id="undoText"></span><button type="button" id="undoBtn">Desfazer</button></div>
 
 <div id="authScreen" class="auth-screen" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden><form id="authForm" class="auth-card" autocomplete="on"><span class="auth-badge" aria-hidden="true"><i data-lucide="lock-keyhole"></i></span><h1 id="authTitle">Plano 360</h1><p id="authText"></p>
@@ -2397,7 +2407,7 @@ function demoRpc(fn,arg){
   const find=(key,id)=>{const i=s[key].findIndex(x=>x.id===id);if(i<0)throw new Error('Registro não encontrado.');return i;};
   if(fn==='getAppData')generateDemoRecurrences(s);
   else if(['saveQuickCostBatch','saveCategoryRule','deleteCategoryRule','savePortfolioClosing','deletePortfolioClosing','saveMonthReview'].includes(fn)){const result=demoExplore(fn,arg,s);safeSet('p360DemoV1',JSON.stringify(s));return result;}
-  else if(['saveSmartBatch','undoSmartBatch','linkReceipts','dismissInbox'].includes(fn)){const result=demoSmart(fn,arg,s);safeSet('p360DemoV1',JSON.stringify(s));return result;}
+  else if(['saveSmartBatch','undoSmartBatch','linkReceipts','dismissInbox','closeWeek'].includes(fn)){const result=demoSmart(fn,arg,s);safeSet('p360DemoV1',JSON.stringify(s));return result;}
   else if(fn==='saveAssetBatch')arg.items.forEach(o=>demoFinance('saveAsset',o,s));
   else if(['saveAsset','saveClinic','saveNubankBatch','linkClinicReceipts'].includes(fn)){demoFinance(fn,arg,s);}
   else if(fn==='saveTransaction'){
@@ -2967,7 +2977,7 @@ function visibleTransactions(){
   return filtered()
     .filter(x=>{
       const typeOk = mt==='all' || txKind(x)===mt;
-      const hay = `${x.desc} ${x.cat} ${x.group} ${x.card||''} ${x.invoiceMonth||''}`.toLowerCase();
+      const hay = `${x.desc} ${x.cat} ${x.group} ${x.card||''} ${x.invoiceMonth||''} ${dateBR(x.date)}`.toLowerCase();
       return typeOk && hay.includes(q);
     })
     .reverse(); // A leitura mantém a ordem de cadastro das linhas; inverta só a lista filtrada.
@@ -3400,7 +3410,7 @@ function openModal(id){
   el.querySelectorAll('.form-error').forEach(b=>b.remove());
   refreshIcons();requestAnimationFrame(()=>el.querySelector('input:not([type="hidden"]):not([readonly]),select,button')?.focus());
 }
-function closeModal(id){const idle={quickCostsModal:()=>!quickCostsBusy,smartModal:()=>!smartBusy,billsModal:()=>!billsBusy,phoneModal:()=>true}[id];if(idle?.()){$(id).classList.remove('open');modalReturnFocus.get(id)?.focus();return;}if($(id).querySelector('button:disabled')) return;$(id).classList.remove('open');modalReturnFocus.get(id)?.focus();}
+function closeModal(id){const idle={quickCostsModal:()=>!quickCostsBusy,smartModal:()=>!smartBusy,weekModal:()=>!weekBusy,billsModal:()=>!billsBusy,phoneModal:()=>true}[id];if(idle?.()){$(id).classList.remove('open');modalReturnFocus.get(id)?.focus();return;}if($(id).querySelector('button:disabled')) return;$(id).classList.remove('open');modalReturnFocus.get(id)?.focus();}
 
 function openTx(id=''){
   const x = data.transactions.find(t=>String(t.id)===String(id));
@@ -4344,7 +4354,7 @@ evolutionItems.push(['P46','Visão geral mais clara','Indicadores, metas e açõ
 evolutionItems.push(['P43','Revisão guiada da carteira','Veja os ativos pendentes e atualize posições em uma lista compacta, com conferência dos movimentos e salvamento sequencial.'],['P47','Assistente local com ações guiadas','Metas, recebimentos, carteira e custos do dia orientados pelas regras do próprio app.'],['P48','Dados atualizados ao retornar','Sincronização ao voltar para o app, sem substituir formulários abertos.']);
 dailyIdeas.push(['P49','Recebi uma parcela','Atalho em cada meta para preencher descrição e categoria do recebimento com menos toques.']);
 
-const APP_BUILD='2026.12.28.2';
+const APP_BUILD='2026.12.28.3';
 const fastSections=['dashboard','insights','movimentos','orcamento','investimentos','metas','categorias','evolucao'];
 let sectionDirty=new Set(fastSections),loadTiming=null;
 function renderActiveSection(section=document.querySelector('.section.active')?.id||'dashboard'){
@@ -4585,11 +4595,28 @@ function smGoalPace(store,g){
 function smMissingLinks(store){
  return smGoals(store).flatMap(g=>{const names=smAliases(store,g),mine=new Set([...smGoalPace(store,g).rows.map(x=>x.id),...(g.excludedReceiptIds||[])]),others=new Set(smGoals(store).filter(o=>o!==g).flatMap(o=>o.receiptIds||[]));if(!names.length)return [];const rows=store.transactions.filter(x=>x.type==='Receita'&&x.date<=store.today&&names.includes(exKey(smPlain(x.desc)))&&!mine.has(x.id)&&!others.has(x.id)&&(!g.since||x.date>=g.since));return rows.length?[{goal:g,rows}]:[];});
 }
+// Weekly closing. Weeks go from Monday to Sunday; the one to close is the last that has ended (Sunday counts).
+function smWeekStart(today,back=0){const day=new Date(today+'T12:00:00Z').getUTCDay();return smDate(today,-((day+6)%7)-(day?7:0)-7*back);}
+function smWeekLabel(start){const end=smDate(start,6),d=x=>x.slice(8)+'/'+x.slice(5,7);return (start.slice(5,7)===end.slice(5,7)?start.slice(8):d(start))+' a '+d(end);}
+function smWeekTotals(store,start){const end=smDate(start,6),rows=store.transactions.filter(x=>x.date>=start&&x.date<=end),total=k=>exSum(rows.filter(x=>exKind(x)===k));return {rows,received:total('Receita'),spent:total('Despesa'),contribution:total('Aporte'),count:rows.length};}
+function smWeekClosing(store,start){return (store.weekClosings||[]).find(w=>w.week===start);}
+function smWeekStreak(store,start){let n=0;while(smWeekClosing(store,smDate(start,-7*n)))n++;return n;}
+function smWeek(store,start){
+ const end=smDate(start,6),t=smWeekTotals(store,start),first=store.transactions.reduce((d,x)=>x.date<d?x.date:d,'9999'),before=[1,2,3,4].map(n=>smDate(start,-7*n)).filter(w=>w>=first),average=pick=>before.length>=2?exCents(before.reduce((s,w)=>s+pick(smWeekTotals(store,w)),0)/before.length):null;
+ const spentBy=(rows,cat)=>exSum(rows.filter(x=>exKind(x)==='Despesa'&&x.cat===cat)),cats=[...new Set(t.rows.filter(x=>exKind(x)==='Despesa').map(x=>x.cat))].map(cat=>({cat,value:spentBy(t.rows,cat),usual:average(w=>spentBy(w.rows,cat))})).sort((a,b)=>b.value-a.value);
+ const days=[0,1,2,3,4,5,6].map(n=>{const date=smDate(start,n),rows=t.rows.filter(x=>x.date===date);return {date,count:rows.length,spent:exSum(rows.filter(x=>exKind(x)==='Despesa'))};});
+ // A week may touch two months: each one is checked with its own usual entries.
+ const months=[...new Set([start.slice(0,7),end.slice(0,7)])],bills=months.flatMap(m=>smHabits({...store,today:m===store.today.slice(0,7)?store.today:smDate(exOffset(m,1)+'-01',-1)}).monthly).filter(h=>!h.done&&!h.automatic&&h.due>=start&&h.due<=end);
+ const same=new Map();t.rows.filter(x=>!(x.installments>1)).forEach(x=>{const k=[x.date,exKind(x),exKey(x.desc),Math.round(x.value*100)].join('|');same.set(k,[...(same.get(k)||[]),x]);});
+ const closing=smWeekClosing(store,start);
+ return {start,end,...t,usual:average(w=>w.spent),cats,days,bills,repeated:[...same.values()].filter(r=>r.length>1).map(r=>({desc:r[0].desc,value:r[0].value,date:r[0].date,count:r.length})),closing,changed:!!closing&&(closing.count!==t.count||closing.spent!==t.spent||closing.received!==t.received||closing.contribution!==t.contribution)};
+}
 function smSteps(store,options={}){
  const today=store.today,month=today.slice(0,7),habits=smHabits(store),f=smForecast(store,habits),steps=[],add=(weight,id,tone,icon,title,text,button,action)=>steps.push({weight,id,tone,icon,title,text,button,action}),br=d=>d.split('-').reverse().join('/'),list=(rows,n=3)=>rows.slice(0,n).map(r=>r.desc).join(', ')+(rows.length>n?' e mais '+(rows.length-n):'');
  if(store.inbox?.length)add(100,'inbox','progress','inbox',store.inbox.length+(store.inbox.length>1?' compras chegaram':' compra chegou')+' do celular','Só falta escolher a categoria. Da próxima vez o app já reconhece.','Resolver',{type:'inbox'});
  const closing=smClosingDay(store);
  if(closing){const closed=Number(today.slice(8))>closing?month:exOffset(month,-1),rows=store.transactions.filter(x=>x.card==='Nubank'&&x.invoiceMonth===closed);if(!rows.some(x=>!(x.installments>1)))add(95,'fatura-'+closed,'warning','credit-card','A fatura de '+SM_MONTHS_LABEL[Number(closed.slice(5))-1]+' ainda não entrou','Fechou por volta do dia '+closing+'. Sem ela, os gastos do mês aparecem menores do que foram.','Importar fatura',{type:'invoice',month:closed});}
+ const monday=smWeekStart(today);if(!smWeekClosing(store,monday)){const w=smWeek(store,monday);if(w.count||w.bills.length){const check=w.bills.length+w.repeated.length+(store.inbox||[]).length;add(90,'semana-'+monday,'progress','calendar-range','Feche a semana de '+smWeekLabel(monday),'Você gastou '+smMoney(w.spent)+'. '+(check?check+(check>1?' pontos':' ponto')+' para conferir.':'Nada pendente: é só confirmar.'),'Fechar semana',{type:'week'});}}
  const late=f.pending.filter(h=>h.due<=today),coming=f.pending.filter(h=>h.due>today);
  if(late.length)add(85,'contas-'+month,'warning','calendar-check',late.length+(late.length>1?' lançamentos de todo mês não apareceram':' lançamento de todo mês não apareceu'),list(late)+'. Se já aconteceram, registre todos de uma vez.','Conferir',{type:'bills'});
  else if(coming.length)add(40,'proximas-'+month,'progress','calendar-clock','Ainda este mês: '+list(coming,2),'Somam '+smMoney(exSum(coming))+' e já entram na previsão do mês.','Ver',{type:'bills'});
@@ -4609,7 +4636,7 @@ function smSteps(store,options={}){
 const SM_MONTHS_LABEL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 
 let quickCosts={items:[],requestId:''},quickCostsBusy=false,ruleBusy=false,closingBusy=false,closingId='',closingEvidence='',reviewBusy=false,reviewEvidence='';
-function exploreDefaults(s){s.categoryRules??=[];s.portfolioClosings??=[];s.monthReviews??=[];return s;}
+function exploreDefaults(s){s.categoryRules??=[];s.portfolioClosings??=[];s.monthReviews??=[];s.weekClosings??=[];return s;}
 function renderExplore(section){exploreDefaults(data);if(section==='dashboard'){setupStoryMonth();renderMonthlyStory();}if(section==='movimentos'){syncCalmFilters();if(!$('nextInvoicesMonth').value)$('nextInvoicesMonth').value=localToday().slice(0,7);renderNextInvoices();}if(section==='investimentos')renderPortfolioClosings();}
 function quickCostsKey(){return isDemo?'p360DemoCostDraft':'p360CostDraft';}
 let costDraftWarned=false;
@@ -4852,7 +4879,7 @@ $('smartText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!
 $('smartExamples').onclick=e=>{const b=e.target.closest('[data-example]');if(b){$('smartText').value=b.dataset.example;readSmart();$('smartText').focus();}};
 function mergeSmart(r){
   if(!r)return;if(r.transactions){const have=new Set(data.transactions.map(x=>x.id));r.transactions.forEach(x=>{if(!have.has(x.id))data.transactions.push(x);});}
-  if(r.goals)data.goals=r.goals;if(r.inbox)data.inbox=r.inbox;applyReceiptGoals(data);setupFilters();render();
+  if(r.goals)data.goals=r.goals;if(r.inbox)data.inbox=r.inbox;if(r.weekClosings)data.weekClosings=r.weekClosings;applyReceiptGoals(data);setupFilters();render();if($('weekModal').classList.contains('open')){renderWeek();refreshIcons();}
 }
 async function saveSmart(){
   if(smartBusy)return;readSmart();const all=smartAll();if(!all.length||all.some(x=>x.problem))return;
@@ -4907,9 +4934,9 @@ function renderSteps(){
   $('stepList').onclick=e=>{const go=e.target.closest('[data-step]'),later=e.target.closest('[data-step-later]');if(go)runStep(shown[go.dataset.step].action);else if(later){const h=Object.fromEntries(Object.entries(stepsHidden()).filter(([,d])=>d>=localToday()));h[shown[later.dataset.stepLater].id]=smDate(localToday(),7);safeSet('p360StepsHidden',JSON.stringify(h));renderSteps();refreshIcons();}};
 }
 async function runStep(a){
-  if(a.type==='inbox')openInbox();else if(a.type==='bills')openMonthlyBills();else if(a.type==='xp')openXpImport();else if(a.type==='phone')openPhone();else if(a.type==='nav')nav(a.to);else if(a.type==='text')openSmart(a.text);else if(a.type==='receive')receiveGoal(a.goalId);else if(a.type==='goal'){nav('metas');openGoal(a.goalId);}
+  if(a.type==='week')openWeek();else if(a.type==='inbox')openInbox();else if(a.type==='bills')openMonthlyBills();else if(a.type==='xp')openXpImport();else if(a.type==='phone')openPhone();else if(a.type==='nav')nav(a.to);else if(a.type==='text')openSmart(a.text);else if(a.type==='receive')receiveGoal(a.goalId);else if(a.type==='goal'){nav('metas');openGoal(a.goalId);}
   else if(a.type==='invoice'){openNubank();if(!billDraft.items.length&&!billDraft.submitted){$('billMonth').value=a.month;saveBillDraft();renderBill();}}
-  else if(a.type==='category'){nav('movimentos');$('search').value=shortCategory(a.cat)===a.cat.replace(/^\([DR]\)\s*/,'')?shortCategory(a.cat):a.cat.replace(/^\([DR]\)\s*/,'');$('search').oninput();}
+  else if(a.type==='category')showLedger(a.cat);
   else if(a.type==='link'){try{mergeSmart(await rpc('linkReceipts',{goalId:a.goalId,ids:a.ids}));toast('Recebimento vinculado à meta');}catch(e){alert(e.message||e);}}
 }
 function renderSmartHome(){
@@ -4921,6 +4948,48 @@ function renderSmartHome(){
 }
 const calmHomeBase=renderCalmHome;renderCalmHome=function(){calmHomeBase();renderSmartHome();};
 
+// Weekly closing.
+let weekBack=0,weekPick=new Map(),weekBusy=false,weekRequest='';
+const weekDays=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+function openWeek(){if(!data.categories.length)return toast('Aguarde os dados carregarem.');weekBack=0;weekPick.clear();weekRequest='';renderWeek();openModal('weekModal');}
+function moveWeek(n){weekBack=Math.max(0,Math.min(52,weekBack+n));weekPick.clear();weekRequest='';renderWeek();refreshIcons();}
+function weekCompact(v){return v>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':String(Math.round(v));}
+function weekBills(w){return w.bills.map(h=>{const key=h.id+'|'+h.due,state=weekPick.get(key)||{on:true,value:h.value};weekPick.set(key,state);return {...h,key,state};});}
+function renderWeek(){
+  const store=smartStore(),start=smWeekStart(store.today,weekBack),w=smWeek(store,start),bills=weekBills(w),closed=w.closing&&!w.changed,inbox=data.inbox||[],empty=w.days.filter(d=>!d.count),diff=w.usual===null?null:exCents(w.spent-w.usual),streak=smWeekStreak(store,start);
+  $('weekLabel').textContent=smWeekLabel(start);$('weekNext').disabled=!weekBack;
+  const usual=diff===null?'Com mais semanas registradas, o app compara com o seu normal.':Math.abs(diff)<Math.max(20,w.usual*.05)?'Dentro do seu normal.':BRL.format(Math.abs(diff))+(diff>0?' a mais':' a menos')+' que a média das semanas anteriores.';
+  const point=(icon,title,text,button,action)=>'<div class="week-point"><i data-lucide="'+icon+'"></i><div><strong>'+esc(title)+'</strong><small>'+esc(text)+'</small></div>'+(button?'<button type="button" class="btn" data-week-do="'+action+'">'+esc(button)+'</button>':'')+'</div>';
+  $('weekBody').innerHTML='<div class="week-total"><small>Você gastou</small><strong>'+BRL.format(w.spent)+'</strong><p data-tone="'+(diff===null||Math.abs(diff)<Math.max(20,w.usual*.05)?'neutral':diff>0?'warning':'positive')+'">'+esc(usual)+'</p><div><span>Entrou <b>'+BRL.format(w.received)+'</b></span>'+(w.contribution?'<span>Aportou <b>'+BRL.format(w.contribution)+'</b></span>':'')+'<span>Lançamentos <b>'+w.count+'</b></span></div></div>'
+    +'<div class="week-days">'+w.days.map((d,i)=>'<button type="button" data-week-day="'+d.date+'" data-empty="'+!d.count+'" aria-label="'+weekDays[i]+', '+dateBR(d.date)+': '+(d.count?d.count+' lançamento(s), gastos de '+BRL.format(d.spent):'nada lançado. Completar')+'"><small>'+weekDays[i]+'</small><b>'+d.date.slice(8)+'</b><span>'+(!d.count?'+':d.spent?weekCompact(d.spent):'✓')+'</span></button>').join('')+'</div>'
+    +(empty.length&&!closed?'<p class="entry-hint">'+(empty.length>1?empty.length+' dias sem lançamentos. Teve algo neles?':'Um dia sem lançamentos. Teve algo nele?')+' Toque no dia para completar.</p>':'')
+    +(bills.length?'<h3>Costuma cair nesta semana</h3>'+bills.map((h,i)=>'<div class="bill-row"><input type="checkbox" data-week-bill="'+i+'" '+(h.state.on?'checked':'')+' aria-label="Registrar '+esc(h.desc)+'"><div><strong>'+esc(h.desc)+'</strong><small>dia '+h.due.slice(8)+' · '+esc(h.kind==='Despesa'?shortCategory(h.cat):h.kind)+'</small></div><input inputmode="decimal" data-week-value="'+i+'" value="'+smartNumber(h.state.value)+'" aria-label="Valor de '+esc(h.desc)+'"></div>').join('')+'<p class="entry-hint">Desmarque o que não aconteceu.</p>':'')
+    +(inbox.length?point('inbox',inbox.length+(inbox.length>1?' compras do celular sem categoria':' compra do celular sem categoria'),'Escolha a categoria antes de fechar.','Resolver','inbox'):'')
+    +w.repeated.map((r,i)=>point('copy',r.desc+' aparece '+r.count+' vezes',dateBR(r.date)+', '+BRL.format(r.value)+' cada. Pode estar certo.','Ver','same-'+i)).join('')
+    +(w.cats.length?'<h3>Onde foi o dinheiro</h3>'+w.cats.slice(0,3).map(c=>{const over=c.usual===null?null:exCents(c.value-c.usual);return '<div class="week-cat"><span>'+esc(shortCategory(c.cat))+(over!==null&&Math.abs(over)>=20?'<small>'+BRL.format(Math.abs(over))+(over>0?' acima':' abaixo')+' do normal</small>':'')+'</span><b>'+BRL.format(c.value)+'</b></div>';}).join(''):'')
+    +(w.closing?'<p class="notice">'+(w.changed?'Esta semana mudou depois de fechada. Confira e feche de novo.':'Semana fechada.'+(streak>1?' '+streak+' semanas seguidas em dia.':''))+'</p>':'');
+  renderWeekButton(bills,w);
+}
+function renderWeekButton(bills,w){const n=bills.filter(h=>h.state.on).length;$('weekSave').disabled=weekBusy||!!w.closing&&!w.changed&&!n;$('weekSave').textContent=weekBusy?'Fechando…':n?'Registrar '+n+' e fechar':w.closing&&!w.changed?'Semana fechada':'Fechar semana';}
+function weekNow(){const store=smartStore(),w=smWeek(store,smWeekStart(store.today,weekBack));return {store,w,bills:weekBills(w)};}
+$('weekBack').onclick=()=>moveWeek(1);$('weekNext').onclick=()=>moveWeek(-1);
+$('weekBody').addEventListener('change',e=>{const d=e.target.dataset,{w,bills}=weekNow();if(d.weekBill!==undefined)bills[d.weekBill].state.on=e.target.checked;else if(d.weekValue!==undefined)bills[d.weekValue].state.value=smNumber(e.target.value);weekRequest='';renderWeekButton(bills,w);});
+$('weekBody').addEventListener('click',e=>{
+  const day=e.target.closest('[data-week-day]')?.dataset.weekDay,act=e.target.closest('[data-week-do]')?.dataset.weekDo;
+  if(day){const {w}=weekNow();if(w.days.find(d=>d.date===day).count)showLedger(dateBR(day));else openSmart(day.split('-').reverse().slice(0,2).join('/')+' ');}
+  else if(act==='inbox')openInbox();else if(act)showLedger(weekNow().w.repeated[Number(act.slice(5))].desc);
+});
+function showLedger(text){closeModal('weekModal');['period','type','group','movType'].forEach(id=>$(id).value='all');nav('movimentos');$('search').value=text;$('search').oninput();}
+async function saveWeek(){
+  if(weekBusy)return;const {store,w,bills}=weekNow(),pick=bills.filter(h=>h.state.on);if(pick.some(h=>!(h.state.value>0)))return alert('Confira os valores marcados.');
+  if((data.inbox||[]).length&&!confirm('Ainda há compra do celular sem categoria. Fechar mesmo assim?'))return;
+  // The same request is repeated after a lost answer, so nothing is recorded twice.
+  weekRequest||=newClientId();const items=pick.map((h,i)=>({id:'sm-sem-'+weekRequest+'-'+i,kind:h.kind,desc:h.desc,cat:h.cat,value:h.state.value,date:h.due,installments:1,card:'',invoiceMonth:'',goalId:h.kind==='Receita'?smGoalFor(store,h.desc)?.goal.id||'':''}));
+  weekBusy=true;renderWeekButton(bills,w);
+  try{const r=await rpc('closeWeek',{week:w.start,requestId:weekRequest,items,count:w.count,spent:w.spent,received:w.received});weekBusy=false;weekRequest='';weekPick.clear();closeModal('weekModal');mergeSmart(r);const n=smWeekStreak(smartStore(),w.start);showUndo('Semana fechada'+(n>1?'. '+n+' seguidas em dia':'')+(items.length?' · '+items.length+(items.length>1?' lançamentos registrados':' lançamento registrado'):''),null);}
+  catch(e){}finally{weekBusy=false;const now=weekNow();renderWeekButton(now.bills,now.w);}
+}
+
 function phoneState(c){$('phoneState').textContent=isDemo?'Disponível no app conectado à sua planilha.':c?.ativa?'Ligado.'+(c.ultima?' Última chegada em '+new Date(c.ultima).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'.':' Nenhuma compra chegou ainda.'):'Desligado. Gere a chave e siga os passos no iPhone.';$('phoneRemove').hidden=!c?.ativa;$('phoneCreate').textContent=c?.ativa?'Gerar outra chave':'Gerar chave';$('phoneCreate').disabled=isDemo;}
 async function openPhone(){$('phoneKeyBox').hidden=true;$('phoneKey').value='';phoneState(data.capture);openModal('phoneModal');if(!isDemo)try{data.capture=await serverCall('situacaoCaptura',[]);phoneState(data.capture);}catch(e){}}
 async function createPhoneKey(){if(data.capture?.ativa&&!confirm('A chave atual deixa de funcionar e o Atalho precisa receber a nova. Continuar?'))return;try{const r=await rpc('criarChaveCaptura');data.capture={ativa:true,ultima:''};phoneState(data.capture);$('phoneUrl').value=smartApi;$('phoneKey').value=r.chave;$('phoneKeyBox').hidden=false;}catch(e){}}
@@ -4930,6 +4999,7 @@ $('phoneModal').addEventListener('click',async e=>{const id=e.target.dataset.cop
 function demoSmart(fn,o,s){
   s.inbox??=[];
   if(fn==='saveSmartBatch'){const rows=[];o.items.forEach(x=>{const c=s.categories.find(c=>c.name===x.cat);smExpand({...x,group:c.group}).forEach(p=>{if(!s.transactions.some(t=>t.id===p.id)){s.transactions.push(p);rows.push(p);}});if(x.goalId){const g=s.goals.find(g=>g.id===x.goalId);g.receiptIds=[...new Set([...(g.receiptIds||[]),x.id])];}});s.inbox=s.inbox.filter(x=>!(o.inboxIds||[]).includes(x.id));return JSON.parse(JSON.stringify({transactions:rows,goals:s.goals,inbox:s.inbox}));}
+  if(fn==='closeWeek'){exploreDefaults(s);const r=o.items.length?demoSmart('saveSmartBatch',{items:o.items},s):{transactions:[],goals:s.goals},t=smWeekTotals(s,o.week);s.weekClosings=s.weekClosings.filter(w=>w.week!==o.week);s.weekClosings.push({id:'semana-'+o.week,week:o.week,received:t.received,spent:t.spent,contribution:t.contribution,count:t.count});return JSON.parse(JSON.stringify({transactions:r.transactions,goals:r.goals,weekClosings:s.weekClosings}));}
   if(fn==='undoSmartBatch'){s.transactions=s.transactions.filter(x=>!o.ids.includes(x.id));s.goals.forEach(g=>{if(g.receiptIds)g.receiptIds=g.receiptIds.filter(id=>!o.ids.includes(id));});}
   else if(fn==='linkReceipts'){const g=s.goals.find(g=>g.id===o.goalId);g.receiptIds=[...new Set([...(g.receiptIds||[]),...o.ids])];}
   else if(fn==='dismissInbox'){s.inbox=s.inbox.filter(x=>x.id!==o);return {inbox:s.inbox};}
@@ -4938,7 +5008,7 @@ function demoSmart(fn,o,s){
 {const plus=document.createElement('button');plus.type='button';plus.className='nav-plus';plus.setAttribute('aria-label','Lançar');plus.innerHTML='<i data-lucide="plus"></i>';plus.onclick=()=>openSmart();document.querySelector('.bottom-nav [data-sec=orcamento]').after(plus);}
 $('newTxBtn').onclick=()=>openSmart();$('fab').onclick=()=>openSmart();
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if($('authScreen').hidden)openSmart();}});
-evolutionItems.push(['P69','Lançar por frase ou voz','Várias compras de uma vez, com categoria, data, cartão, parcelas e meta reconhecidos pelo seu histórico.'],['P72','Previsão do mês','Considera o que costuma entrar e sair e ainda não aconteceu.'],['P73','Caminhos a seguir','Próximas ações calculadas com seus dados, cada uma com um botão.'],['P74','Compras do Apple Pay','O iPhone envia cada compra; loja desconhecida espera sua categoria.']);
+evolutionItems.push(['P69','Lançar por frase ou voz','Várias compras de uma vez, com categoria, data, cartão, parcelas e meta reconhecidos pelo seu histórico.'],['P72','Previsão do mês','Considera o que costuma entrar e sair e ainda não aconteceu.'],['P73','Caminhos a seguir','Próximas ações calculadas com seus dados, cada uma com um botão.'],['P74','Compras do Apple Pay','O iPhone envia cada compra; loja desconhecida espera sua categoria.'],['P77','Fechamento da semana','Mostra a semana, aponta o que pode ter faltado e confirma tudo de uma vez.']);
 $('authSite').hidden=!!window.P360_SITE;
 
 // Access: the password is turned into a key on the device; only that key is sent.
